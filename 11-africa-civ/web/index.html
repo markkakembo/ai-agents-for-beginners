@@ -153,6 +153,7 @@ tr:hover td { background: var(--panel-2); cursor: pointer; }
   <div class="ctl"><input id="search" type="search" list="places" placeholder="Find city or civ"><datalist id="places"></datalist></div>
   <div class="spacer"></div>
   <button class="btn primary" id="openAdvisors">Advisors</button>
+  <button class="btn" id="openLand">Landscape</button>
   <button class="btn" id="openWonders">Wonders</button>
   <button class="btn" id="openExplorer">Explorer</button>
   <button class="btn" id="openSources" aria-label="Sources and rules">?</button>
@@ -183,11 +184,11 @@ tr:hover td { background: var(--panel-2); cursor: pointer; }
 // ------------------------------------------------------------------ state
 const $ = s => document.querySelector(s);
 const S3 = Math.sqrt(3);
-let META, HEX, CIVS, REGS, CITIES, PTS, SOURCES;
+let META, HEX, CIVS, REGS, CITIES, PTS, SOURCES, LM;
 let N, D, HX, HY, keyToHex, regById = {}, civByIso = {}, cityByHex = new Map();
 const view = { cx: 0, cy: 0, s: 0.1 };
 let W = 0, H = 0, DPR = 1, cache = null, cacheLens = null, sel = null, curLens = null;
-const layersOn = { cities: true, wonders: true, power: false, mines: false, airports: false, ports: false, quakes: false, institutions: false, borders: true };
+const layersOn = { cities: true, wonders: false, hotspots: true, rivers: true, lakes: true, rifts: true, forests: false, ebola: false, power: false, mines: false, airports: false, ports: false, quakes: false, institutions: false, borders: true };
 const canvas = $("#map"), ctx = canvas.getContext("2d");
 
 const fmt = (v, d = 0) => v == null || Number.isNaN(v) ? "—" : Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 });
@@ -256,6 +257,21 @@ function buildLenses() {
   add({ id: "science", group: "Science", name: "Science: papers per million", val: i => { const c = civ(i); return c.works_2025 && c.pop ? c.works_2025 / c.pop * 1e6 : null; }, log: true, ramp: R.blue, dom: [5, 2000], unit: "/m", src: "OpenAlex 2025" });
   add({ id: "health", group: "Health", name: "Life expectancy", val: civNum("life_exp"), ramp: R.seq, dom: [52, 78], unit: " yrs", src: "World Bank WDI" });
   add({ id: "clinics", group: "Health", name: "Health facilities /100k", val: i => reg(i)?.health_per_100k ?? null, log: true, ramp: R.seq, dom: [0.5, 60], unit: "", src: "WHO-KEMRI public facilities (SSA only)" });
+  const dhs = k => i => { const v = HEX.dhs[k][i]; return v < 0 ? null : v / 10; };
+  const dhsMeta = Object.fromEntries(META.dhs.map(d => [d.key, d]));
+  add({ id: "hiv", group: "Epidemics", name: "HIV prevalence", val: i => { const w = HEX.dhs.hiv_w[i], m = HEX.dhs.hiv_m[i]; if (w >= 0 && m >= 0) return (w + m) / 20; const c = civ(i).hiv_prev; return typeof c === "number" ? c : null; }, log: true, ramp: R.heat, dom: [0.2, 25], unit: "%", src: "DHS/AIS subnational survey (mean of women & men); WDI national where no survey" });
+  add({ id: "pfpr", group: "Epidemics", name: "Malaria: parasite rate", val: i => HEX.pf[i] < 0 ? null : HEX.pf[i] / 10, ramp: R.heat, dom: [0, 60], unit: "% PfPR", src: "Malaria Atlas Project, P. falciparum 2–10 yr olds, latest year" });
+  add({ id: "malaria_rdt", group: "Epidemics", name: "Malaria: child RDT positivity", val: dhs("malaria_rdt"), ramp: R.heat, dom: [0, 60], unit: "%", src: "DHS / Malaria Indicator Surveys, subnational" });
+  add({ id: "itn", group: "Epidemics", name: "Bed-net coverage", val: dhs("itn"), ramp: R.seq, dom: [10, 95], unit: "%", src: "DHS / MIS: households with an ITN" });
+  add({ id: "cholera", group: "Epidemics", name: "Cholera 2020–24", val: i => { const c = civ(i); return c.cholera_2020_24 && c.pop ? c.cholera_2020_24 / c.pop * 1e5 : (c.cholera ? 0.01 : null); }, log: true, ramp: R.heat, dom: [0.5, 500], unit: "/100k", src: "WHO reported cases via OWID" });
+  add({ id: "mpox", group: "Epidemics", name: "Mpox since 2022", val: i => { const c = civ(i); return c.mpox_cases && c.pop ? c.mpox_cases / c.pop * 1e6 : (c.mpox ? 0.01 : null); }, log: true, ramp: R.heat, dom: [0.1, 1000], unit: "/m", src: "WHO confirmed cases via OWID" });
+  add({ id: "ebola", group: "Epidemics", name: "Ebola outbreaks since 1976", val: i => civ(i).ebola_outbreaks || null, ramp: R.heat, dom: [0, 16], unit: "", src: "WHO/CDC outbreak records (compiled); turn on the Ebola layer for sites" });
+  add({ id: "tb", group: "Epidemics", name: "Tuberculosis incidence", val: civNum("tb_inc"), log: true, ramp: R.heat, dom: [20, 700], unit: "/100k", src: "World Bank WDI (WHO)" });
+  for (const [k, lab, rp, dm] of [["stunting", "Child stunting", R.heat, [5, 55]], ["u5m", "Under-5 mortality", R.heat, [20, 200]], ["vacc", "Children fully vaccinated", R.seq, [10, 95]],
+    ["water", "Improved drinking water", R.blue, [30, 100]], ["elec", "Electricity (households)", R.seq, [0, 100]], ["women_sec", "Women with secondary+ schooling", R.blue, [0, 80]],
+    ["mobile_w", "Women owning a phone", R.blue, [10, 95]], ["poorest", "In national poorest fifth", R.heat, [0, 70]], ["tfr", "Fertility (DHS)", R.heat, [2, 8]]]) {
+    add({ id: "dhs_" + k, group: "Household surveys (DHS)", name: lab, val: dhs(k), ramp: rp, dom: dm, unit: dhsMeta[k].unit === "%" ? "%" : " " + dhsMeta[k].unit, src: `DHS Program, latest survey per country since 2010 (${dhsMeta[k].countries} countries)` });
+  }
   add({ id: "conflict", group: "Hazards", name: "Conflict deaths (12 mo)", val: i => { const r = reg(i); return r && r.conflict_fatal != null && r.pop ? r.conflict_fatal / r.pop * 1e5 : null; }, log: true, ramp: R.heat, dom: [0.1, 100], unit: "/100k", src: "ACLED via HDX, by admin-1" });
   add({ id: "quakes", group: "Hazards", name: "Disasters: seismic energy", val: i => HEX.qe[i] || null, ramp: R.heat, dom: [0, 3], unit: " log", src: "USGS ComCat M4.5+, 1975–2026" });
   add({ id: "inform", group: "Hazards", name: "INFORM crisis risk", val: i => civ(i).inform?.risk ?? null, ramp: R.heat, dom: [2, 8], unit: "/10", src: "EC JRC / OCHA INFORM 2025" });
@@ -383,6 +399,7 @@ function paint() {
     if (view.s > 0.45) strokeSegs(ADMB, "rgba(255,245,220,.22)", 0.8);
     strokeSegs(BORD, "rgba(250,240,215,.75)", view.s > 0.5 ? 1.8 : 1.1);
   }
+  drawLandmarks();
   if (view.s < 0.5 && META.labels) drawLabels();
   drawPoints();
   if (layersOn.cities) drawCities();
@@ -390,6 +407,113 @@ function paint() {
     const [sx, sy] = toScreen(HX[sel], HY[sel]);
     ctx.strokeStyle = "#ffd77a"; ctx.lineWidth = 2.5; ctx.beginPath(); hexPath(ctx, sx, sy, Math.max(6, D / S3 * view.s)); ctx.stroke();
   }
+}
+function polyline(c, close) {
+  for (let k = 0; k < c.length; k += 2) { const [x, y] = toScreen(c[k], c[k + 1]); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  if (close) ctx.closePath();
+}
+function visible(c) { const [x0, y1] = toWorld(-50, -50), [x1, y0] = toWorld(W + 50, H + 50); for (let k = 0; k < c.length; k += 2) if (c[k] > x0 && c[k] < x1 && c[k + 1] > y0 && c[k + 1] < y1) return true; return false; }
+let FORSEG = null, HOTSEG = null, forestSet = null;
+function clusterSegs(groups) {
+  const dirs = [[1, 0, 0], [0, 1, 60], [-1, 1, 120], [-1, 0, 180], [0, -1, 240], [1, -1, 300]], Rr = D / S3, out = [];
+  for (const ids of groups) {
+    const set = new Set(ids);
+    for (const i of ids) for (const [dq, dr, ang] of dirs) {
+      const j = keyToHex.get((HEX.q[i] + dq) * 100000 + HEX.r[i] + dr);
+      if (j !== undefined && set.has(j)) continue;
+      const a0 = (ang - 30) * Math.PI / 180, a1 = (ang + 30) * Math.PI / 180;
+      out.push(HX[i] + Rr * Math.cos(a0), HY[i] + Rr * Math.sin(a0), HX[i] + Rr * Math.cos(a1), HY[i] + Rr * Math.sin(a1));
+    }
+  }
+  return new Float32Array(out);
+}
+function drawLandmarks() {
+  ctx.save();
+  if (layersOn.rifts) {
+    for (const r of LM.rifts) {
+      if (r.kind === "valley") {
+        ctx.fillStyle = "rgba(150,60,40,.18)"; ctx.strokeStyle = "rgba(255,140,100,.75)"; ctx.lineWidth = 1.3; ctx.setLineDash([6, 4]);
+        for (const ring of r.rings) { ctx.beginPath(); polyline(ring, true); ctx.fill(); ctx.stroke(); }
+        ctx.setLineDash([]);
+      } else {
+        ctx.strokeStyle = "rgba(255,100,70,.9)"; ctx.lineWidth = 2; ctx.setLineDash([2, 3]); ctx.beginPath(); polyline(r.c); ctx.stroke(); ctx.setLineDash([]);
+      }
+    }
+  }
+  if (layersOn.forests) {
+    strokeSegs(FORSEG, "rgba(150,230,150,.85)", view.s > 0.5 ? 2 : 1.2);
+    if (view.s > 0.55) {
+      ctx.fillStyle = "rgba(10,40,18,.55)";
+      const [wx0, wy1] = toWorld(-20, -20), [wx1, wy0] = toWorld(W + 20, H + 20), t = Math.max(3, D * view.s * 0.18);
+      ctx.beginPath();
+      for (const i of forestSet) {
+        if (HX[i] < wx0 || HX[i] > wx1 || HY[i] < wy0 || HY[i] > wy1) continue;
+        const [sx, sy] = toScreen(HX[i], HY[i]);
+        ctx.moveTo(sx, sy - t); ctx.lineTo(sx + t * .8, sy + t * .7); ctx.lineTo(sx - t * .8, sy + t * .7); ctx.closePath();
+      }
+      ctx.fill();
+    }
+  }
+  if (layersOn.lakes) {
+    for (const l of LM.lakes) {
+      if (!l.great && view.s < 0.12 && l.area_km2 < 3000) continue;
+      ctx.fillStyle = "#2b7aa8"; ctx.strokeStyle = l.great ? "#bfe6ff" : "rgba(190,230,255,.6)"; ctx.lineWidth = l.great ? 1.6 : 0.8;
+      for (const ring of l.rings) { if (!visible(ring)) continue; ctx.beginPath(); polyline(ring, true); ctx.fill(); ctx.stroke(); }
+    }
+  }
+  if (layersOn.rivers) {
+    ctx.strokeStyle = "#5fb0e0"; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (const r of LM.rivers) {
+      if (r.lake) continue;
+      const maxRank = view.s < 0.12 ? 3 : view.s < 0.3 ? 5 : 7;
+      if (r.rank > maxRank || !visible(r.c)) continue;
+      ctx.lineWidth = r.rank <= 2 ? 2.2 : r.rank <= 4 ? 1.5 : 0.9;
+      ctx.beginPath(); polyline(r.c); ctx.stroke();
+    }
+  }
+  if (layersOn.hotspots) {
+    ctx.shadowColor = "#ff9d4d"; ctx.shadowBlur = 8;
+    strokeSegs(HOTSEG, "rgba(255,170,90,.95)", view.s > 0.5 ? 2.4 : 1.6);
+    ctx.shadowBlur = 0;
+  }
+  // labels
+  ctx.textAlign = "center";
+  if (layersOn.lakes) for (const l of LM.lakes) {
+    if (!(l.great || (view.s > 0.3 && l.area_km2 > 1500))) continue;
+    const [sx, sy] = toScreen(l.x, l.y);
+    ctx.font = `italic 600 ${l.great ? 12 : 10}px Cinzel, Georgia, serif`; ctx.fillStyle = "#d9f1ff"; ctx.fillText(l.name, sx, sy + 4);
+  }
+  if (layersOn.rivers && view.s > 0.14) {
+    const done = new Set();
+    ctx.font = "italic 11px Inter, sans-serif"; ctx.fillStyle = "#9fd6f5";
+    for (const r of [...LM.rivers].sort((a, b) => b.c.length - a.c.length)) {
+      if (r.lake || !r.name || done.has(r.name) || r.rank > (view.s < 0.3 ? 4 : 7) || !visible(r.c)) continue;
+      done.add(r.name);
+      const k = Math.floor(r.c.length / 4) * 2, [sx, sy] = toScreen(r.c[k], r.c[k + 1]);
+      ctx.fillText(r.name, sx, sy - 5);
+    }
+  }
+  if (layersOn.rifts) for (const r of LM.rifts) if (r.kind === "valley") {
+    const [sx, sy] = toScreen(r.x, r.y); ctx.font = "italic 600 11px Cinzel, Georgia, serif"; ctx.fillStyle = "#ffb39a"; ctx.fillText(r.name, sx + 70, sy);
+  }
+  if (layersOn.forests) for (const f of LM.forests.slice(0, view.s < 0.12 ? 4 : 12)) {
+    const [sx, sy] = toScreen(f.x, f.y); ctx.font = "italic 600 11px Cinzel, Georgia, serif"; ctx.fillStyle = "#c8f5c8";
+    ctx.fillText(f.name, sx, sy); ctx.font = "10px JetBrains Mono, monospace"; ctx.fillText(fmt(f.area_km2) + " km²", sx, sy + 12);
+  }
+  if (layersOn.hotspots) for (const h of LM.hotspots.slice(0, view.s < 0.12 ? 10 : 30)) {
+    const [sx, sy] = toScreen(h.x, h.y);
+    const txt = `${h.name} · ${people(h.pop)}`;
+    ctx.font = "600 10px Inter, sans-serif"; const w = ctx.measureText(txt).width + 10;
+    ctx.fillStyle = "rgba(60,25,5,.8)"; roundRect(sx - w / 2, sy + 10, w, 15, 7); ctx.fill();
+    ctx.fillStyle = "#ffc58f"; ctx.fillText(txt, sx, sy + 21);
+  }
+  if (layersOn.ebola) for (const o of PTS.ebola) {
+    const [sx, sy] = toScreen(o.x, o.y), r = 3 + Math.sqrt(o.cases || 1) / 6;
+    ctx.strokeStyle = "#ff4d6d"; ctx.fillStyle = "rgba(255,77,109,.25)"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(sx, sy, Math.min(r, 30), 0, 7); ctx.fill(); ctx.stroke();
+    if (view.s > 0.3) { ctx.font = "10px Inter, sans-serif"; ctx.fillStyle = "#ffb3c1"; ctx.fillText(`${o.year ?? ""} ${o.place !== "country" ? o.place : ""}`, sx, sy - r - 3); }
+  }
+  ctx.restore();
 }
 function strokeSegs(a, col, lw) {
   ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
@@ -494,7 +618,7 @@ function renderLegend() {
   $("#lgBody").innerHTML = h;
 }
 function renderLayers() {
-  const names = { cities: "Cities", wonders: "Wonders", borders: "Borders", power: "Power plants", mines: "Mines", airports: "Airports", ports: "Ports", quakes: "Quakes M6+", institutions: "Universities" };
+  const names = { cities: "Cities", hotspots: "Dense areas", rivers: "Rivers", lakes: "Lakes", rifts: "Rift valleys", forests: "Forests", wonders: "Wonders", borders: "Borders", ebola: "Ebola outbreaks", power: "Power plants", mines: "Mines", airports: "Airports", ports: "Ports", quakes: "Quakes M6+", institutions: "Universities" };
   $("#layers").innerHTML = Object.keys(names).map(k => `<label><input type="checkbox" id="ly-${k}" ${layersOn[k] ? "checked" : ""}>${names[k]}</label>`).join("");
   for (const k of Object.keys(names)) $("#ly-" + k).onchange = e => { layersOn[k] = e.target.checked; draw(); };
 }
@@ -543,7 +667,16 @@ function renderInspector() {
       <dt>Conflict events · deaths</dt><dd>${r.conflict_events == null ? "—" : fmt(r.conflict_events) + " · " + fmt(r.conflict_fatal)}</dd>
       <dt>Quakes M4.5+ since 1975</dt><dd>${fmt(r.quakes)}</dd>
     </dl>` : ""}
+    ${healthBlock(i)}
     <p class="note">Yields follow published rules — open “?” for the rulebook. Gold below country level is modelled from population share.</p>`;
+}
+function healthBlock(i) {
+  const rows = META.dhs.map(d => { const v = HEX.dhs[d.key][i]; return v < 0 ? "" : `<dt>${esc(d.label)}</dt><dd>${(v / 10).toFixed(1)}${d.unit === "%" ? "%" : " " + esc(d.unit)}</dd>`; }).join("");
+  const sv = civ(i).dhs_surveys || {};
+  const yrs = [...new Set(Object.values(sv))].join(", ");
+  const pf = HEX.pf[i] >= 0 ? `<dt>Malaria parasite rate (MAP)</dt><dd>${(HEX.pf[i] / 10).toFixed(1)}%</dd>` : "";
+  if (!rows && !pf) return "";
+  return `<div class="sec">Health & household surveys</div><dl class="kv">${pf}${rows}</dl>${rows ? `<p class="note">DHS values are for the survey region containing this tile (${esc(yrs)}).</p>` : ""}`;
 }
 const DIST_C = { "Government Plaza": "#ffd77a", "Campus": "#b9a3ff", "Harbor": "#5fb4d9", "Aerodrome": "#9ad0f5", "Industrial Zone": "#f2a44e", "Mine": "#c98f5a", "Theater Square": "#f0c66b", "Commercial Hub": "#d9a441", "Preserve": "#7fd39b" };
 function cityView(ct, c, r) {
@@ -589,6 +722,12 @@ function civView(c) {
       ${row("Faith", esc(f))}
       ${row("World Heritage mapped", c.whs)}${row("Power plants (GPPD)", fmt(c.power_mw_gppd) + " MW")}
       ${row("Major mineral deposits", c.mines)}${row("Papers (2025)", fmt(c.works_2025))}
+      ${row("HIV prevalence (adults)", c.hiv_prev == null ? "—" : c.hiv_prev.toFixed(1) + "%")}
+      ${row("TB incidence", c.tb_inc == null ? "—" : fmt(c.tb_inc) + " /100k")}
+      ${row("Cholera cases 2020–24", c.cholera ? fmt(c.cholera_2020_24) : "none reported")}
+      ${row("Mpox cases since 2022", c.mpox ? fmt(c.mpox_cases) : "—")}
+      ${row("Ebola outbreaks", c.ebola_outbreaks ? c.ebola_outbreaks + " (" + fmt(c.ebola_cases) + " cases)" : "none")}
+      ${row("DHS surveys", Object.keys(c.dhs_surveys || {}).length ? esc([...new Set(Object.values(c.dhs_surveys))].join(", ")) : "none since 2010")}
     </dl>
     <p class="note">${esc(c.pop_source || "")}</p>
     <button class="btn primary" id="toAdv" style="margin-top:8px">Hear the ${esc(c.name)} council →</button>`;
@@ -620,6 +759,28 @@ function openWonders() {
       <p class="note" style="margin-top:0">${esc(rules[k] || "")}</p>
       <div class="sources">${ws.map(w => `<div class="source" data-x="${w.x}" data-y="${w.y}" data-h="${w.h}" style="cursor:pointer"><b>${esc(w.name)}</b>${esc(civByIso[w.iso]?.name || w.iso)} · ${esc(w.detail)}</div>`).join("")}</div>`).join("")}</div>`,
     () => document.querySelectorAll("#sheet .source[data-h]").forEach(el => el.onclick = () => { closeModal(); flyTo(+el.dataset.x, +el.dataset.y, 1.2); select(+el.dataset.h, "hex"); }));
+}
+function openLand() {
+  const card = (o, sub) => `<div class="source" data-x="${o.x}" data-y="${o.y}" data-h="${o.h ?? ""}" style="cursor:pointer"><b>${esc(o.name)}</b>${sub}</div>`;
+  const big = LM.lakes.filter(l => l.great).sort((a, b) => b.area_km2 - a.area_km2);
+  const rivers = {}; for (const r of LM.rivers) if (r.name && !r.lake && r.rank <= 3) { const L = r.c.length; if (!rivers[r.name] || rivers[r.name].c.length < L) rivers[r.name] = r; }
+  openModal(`<header><h2>Landscape</h2><span class="sub">Where people crowd, where forests stand, and the water and rifts that shape both. Tap any card to fly there.</span></header>
+    <div class="content">
+      <div class="sec" style="color:#ffb070">Dense areas · ≥300 people/km², ≥1.5 m people</div>
+      <p class="note" style="margin-top:0">Connected hexes above 300 people per km² (Meta HRSL calibrated to UN WPP 2024).</p>
+      <div class="sources">${LM.hotspots.slice(0, 30).map(h => card(h, `${civByIso[h.iso]?.name || h.iso} · ${people(h.pop)} people on ${fmt(h.area_km2)} km² · ${fmt(h.density)}/km²`)).join("")}</div>
+      <div class="sec" style="color:#9be39b">Forest blocks · tree cover ≥50%, ≥65,000 km²</div>
+      <p class="note" style="margin-top:0">Connected hexes where ESA WorldCover 2021 sees at least half tree cover.</p>
+      <div class="sources">${LM.forests.map(f => card(f, `${f.countries.map(c => civByIso[c]?.name || c).join(", ")} · ${fmt(f.area_km2)} km² · ${f.tree_pct}% tree cover`)).join("")}</div>
+      <div class="sec" style="color:#9fd6f5">African Great Lakes</div>
+      <div class="sources">${big.map(l => card(l, `${fmt(l.area_km2)} km² on the map`)).join("")}</div>
+      <div class="sec" style="color:#9fd6f5">Great rivers</div>
+      <div class="sources">${Object.values(rivers).map(r => { const k = Math.floor(r.c.length / 4) * 2; return card({ name: r.name, x: r.c[k], y: r.c[k + 1] }, `Natural Earth scale rank ${r.rank}`); }).join("")}</div>
+      <div class="sec" style="color:#ffb39a">Rift valleys</div>
+      <div class="sources">${LM.rifts.filter(r => r.kind === "valley").map(r => card(r, "Great Rift Valley (Natural Earth); dashed red line = Nubia–Somalia plate boundary (PB2002)")).join("")}</div>
+    </div>`, () => document.querySelectorAll("#sheet .source[data-x]").forEach(el => el.onclick = () => {
+      closeModal(); for (const k of ["hotspots", "forests", "lakes", "rivers", "rifts"]) layersOn[k] = true; renderLayers();
+      flyTo(+el.dataset.x, +el.dataset.y, 0.3); if (el.dataset.h !== "") select(+el.dataset.h, "hex"); }));
 }
 function openSources() {
   const groups = { african: "African institutions", international: "International organisations", "open-geo": "Open geodata" };
@@ -653,13 +814,17 @@ const EXP = {
     u5_mort: "Under-5 mortality", uhc_index: "UHC index", iiag: "Ibrahim governance", fertility: "Fertility", pop_0_14: "Age 0–14 %",
     urban_pct: "Urban %", agri_gdp: "Agriculture % GDP", manuf_gdp: "Manufacturing % GDP", resource_rents: "Resource rents % GDP",
     mil_gdp: "Military % GDP", works_2025: "Papers 2025", conflict_fatal: "Conflict deaths (12mo)", census_gap_pct: "Census vs UN %",
-    power_mw_gppd: "Power plants MW", mines: "Major deposits", whs: "World Heritage", crop_pct: "Cropland %", desert_pct: "Desert %" },
+    power_mw_gppd: "Power plants MW", mines: "Major deposits", whs: "World Heritage", crop_pct: "Cropland %", desert_pct: "Desert %",
+    hiv_prev: "HIV prevalence %", tb_inc: "TB /100k", cholera_2020_24: "Cholera cases 2020–24", mpox_cases: "Mpox cases", ebola_outbreaks: "Ebola outbreaks", forest_cover_pct: "Forest cover %" },
   },
   regions: { label: "Regions (859)", rows: () => REGS, name: r => `${r.name}, ${civByIso[r.iso]?.name || r.iso}`, cols: {
     pop: "Population", density: "Density /km²", area_km2: "Area km²", gdp_musd: "Modelled GDP US$m", elev_m: "Elevation m",
     crop_pct: "Cropland %", forest_pct: "Forest %", desert_pct: "Desert %", built_pct: "Built-up %", power_mw: "Power MW",
     mines: "Major deposits", airports: "Airports", health_fac: "Health facilities", health_per_100k: "Facilities /100k",
-    conflict_events: "Conflict events", conflict_fatal: "Conflict deaths", quakes: "Quakes M4.5+", sci_cites: "Research citations" } },
+    conflict_events: "Conflict events", conflict_fatal: "Conflict deaths", quakes: "Quakes M4.5+", sci_cites: "Research citations",
+    pfpr: "Malaria parasite rate %", dhs_hiv_w: "HIV women % (DHS)", dhs_hiv_m: "HIV men % (DHS)", dhs_malaria_rdt: "Malaria RDT+ % (DHS)", dhs_itn: "Bed nets % (DHS)",
+    dhs_stunting: "Stunting % (DHS)", dhs_u5m: "Under-5 mortality (DHS)", dhs_vacc: "Fully vaccinated % (DHS)", dhs_water: "Improved water % (DHS)",
+    dhs_elec: "Electricity % (DHS)", dhs_women_sec: "Women secondary+ % (DHS)", dhs_mobile_w: "Women own phone % (DHS)", dhs_poorest: "Poorest fifth % (DHS)", dhs_tfr: "Fertility (DHS)" } },
 };
 let expState = { set: "civs", x: "gdp_pc_ppp", y: "life_exp", sort: "pop", dir: -1 };
 function openExplorer() {
@@ -783,7 +948,7 @@ window.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#mod
 // ------------------------------------------------------------------ boot
 async function boot() {
   const get = f => fetch("data/" + f).then(r => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
-  [META, HEX, CIVS, REGS, CITIES, PTS, SOURCES] = await Promise.all(["meta.json", "hexes.json", "countries.json", "regions.json", "cities.json", "points.json", "sources.json"].map(get));
+  [META, HEX, CIVS, REGS, CITIES, PTS, SOURCES, LM] = await Promise.all(["meta.json", "hexes.json", "countries.json", "regions.json", "cities.json", "points.json", "sources.json", "landmarks.json"].map(get));
   N = HEX.n; D = META.spacing_km;
   HX = new Float32Array(N); HY = new Float32Array(N); keyToHex = new Map();
   BB = [Infinity, Infinity, -Infinity, -Infinity];
@@ -796,6 +961,8 @@ async function boot() {
   CIVS.forEach(c => civByIso[c.iso] = c);
   CITIES.forEach(c => { if (!cityByHex.has(c.h)) cityByHex.set(c.h, c); });
   politicalColors(); buildBorders();
+  FORSEG = clusterSegs(LM.forests.map(f => f.ids)); HOTSEG = clusterSegs(LM.hotspots.map(h => h.ids));
+  forestSet = LM.forests.flatMap(f => f.ids);
   LENSES = buildLenses();
   const groups = [...new Set(LENSES.map(l => l.group))];
   $("#lens").innerHTML = groups.map(g => `<optgroup label="${g}">${LENSES.filter(l => l.group === g).map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join("")}</optgroup>`).join("");
@@ -817,6 +984,7 @@ async function boot() {
   };
   $("#openAdvisors").onclick = () => openAdvisors();
   $("#openWonders").onclick = openWonders;
+  $("#openLand").onclick = openLand;
   $("#openExplorer").onclick = openExplorer;
   $("#openSources").onclick = openSources;
   $("#closeInspector").onclick = () => select(null);

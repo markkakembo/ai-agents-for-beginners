@@ -16,7 +16,8 @@
 | **Civs** | 55: the 54 AU/UN member states plus Western Sahara (SADR). Somaliland is folded into Somalia, matching the AU position |
 | **Regions** | 859 admin-1 units (states, provinces, wilayas, counties). This is Africa's equivalent of US counties |
 | **Cities** | City View for the 500 largest metros, with districts derived from real infrastructure |
-| **Lenses** | 27 lenses: political, AU regions, trade blocs, AfCFTA, governance, terrain, elevation, cropland, forest, density, youth, census-vs-UN, faith, gold (GDP), wealth, growth, poverty, electricity, production, internet, degrees, science, life expectancy, clinics, conflict, seismic, crisis risk |
+| **Lenses** | 44 lenses: political, AU regions, trade blocs, AfCFTA, governance, terrain, elevation, cropland, forest, density, youth, census-vs-UN, faith, gold (GDP), wealth, growth, poverty, electricity, production, internet, degrees, science, life expectancy, clinics, conflict, seismic, crisis risk, plus **8 epidemic lenses** (HIV, malaria parasite rate, malaria RDT positivity, bed nets, cholera, mpox, Ebola, TB) and **9 subnational household-survey (DHS) lenses** (stunting, under-5 mortality, vaccination, water, electricity, women's schooling, women's phone ownership, poorest wealth fifth, fertility) |
+| **Landscape** | Overlays for rivers, lakes (the seven African Great Lakes highlighted), the Great Rift Valley's two branches plus the Nubia–Somalia plate boundary, named forest blocks, and glowing outlines around dense-population clusters. The **Landscape** panel lists them all with fly-to |
 | **Advisors** | Nine (Economic, Science, Security, Culture, Faith, Agriculture, Energy & Industry, Health, Diplomatic), and every sentence cites its source |
 | **Explorer** | Any indicator × any indicator for 55 civs or 859 regions: scatter plot (auto log axes, Pearson r) + sortable table, linked to the map |
 | **Wonders** | 185, chosen by published rules (UNESCO sites, Great Libraries, Great Dams, Great Peaks, Great Lakes, Great Mines) |
@@ -49,6 +50,14 @@ Johannesburg is a *Knowledge capital* with a gold Mine district. The full rulebo
 | AfCFTA Secretariat | Signatures, ratifications, deposits | AfCFTA lens |
 | Mo Ibrahim Foundation | Ibrahim Index of African Governance (2022 ed.) | Governance lens |
 | KEMRI-Wellcome / WHO (Maina et al. 2019) | 98,745 geolocated public health facilities in SSA | Clinics lens, City View |
+| National statistics offices with the DHS Program (ICF/USAID) | Demographic & Health, Malaria Indicator and AIDS Indicator Surveys, by survey region | 13 subnational health and household lenses, mapped through each survey's own region polygons |
+
+**Epidemics**: Malaria Atlas Project (*P. falciparum* parasite rate surface, latest year) · WHO cholera reports and
+mpox confirmed cases (via Our World in Data) · WHO/CDC Ebola outbreak records since 1976 (compiled list, geocoded to the
+named town or province) · World Bank/WHO HIV prevalence and TB incidence.
+
+**Landforms**: Natural Earth rivers, lakes and Great Rift Valley regions · PB2002 plate boundaries (Bird 2003) for the
+Nubia–Somalia rift line.
 
 **International organisations**: World Bank WDI (37 indicators) · WHO Global Health Observatory · ACLED (via HDX) ·
 INFORM Risk 2025 (EC JRC / OCHA) · UNESCO World Heritage List · Pew Research Center · USGS (earthquake catalogue, major
@@ -122,7 +131,11 @@ Network hosts the pipeline needs: `api.worldbank.org`, `ghoapi.azureedge.net`, `
 4. HRSL population has no coverage of Sudan or Morocco and only partial coverage of Somalia and Western Sahara. There the
    spatial pattern comes from ESA WorldCover settlement classes (flagged per country).
 5. The power plant database runs to about 2021, so GERD and other recent megaprojects may be missing.
-6. IMF WEO projections were not used because the IMF API refused automated clients. Growth and inflation come from the World Bank.
+6. DHS values come from each country's latest survey since 2010, so vintages differ across borders (2014 next to 2023).
+   Countries without a recent DHS, MIS or AIS (most of North Africa, Somalia, Eritrea, Libya) show no subnational value.
+7. Cholera counts are cases reported to WHO, which are heavily under-reported. Ebola outbreaks without a named place are
+   pinned to the country's most populous area.
+8. IMF WEO projections were not used because the IMF API refused automated clients. Growth and inflation come from the World Bank.
 
 ## Extending it
 

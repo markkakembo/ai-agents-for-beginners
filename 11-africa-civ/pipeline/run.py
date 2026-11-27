@@ -27,9 +27,11 @@ from afciv.scouts import (AfricaScout, FaithScout, HazardScout, HeritageScout,  
 from afciv.translator import (DISTRICT_RULES, TERRAIN, TERRAIN_RULES,  # noqa: E402
                               WONDER_RULES, YIELD_RULES, Translator)
 from afciv.verifier import Verifier                                  # noqa: E402
+from afciv.epidemics import DHS_IND, DHSScout, EpidemicScout          # noqa: E402
+from afciv.landmarks import Geographer                               # noqa: E402
 
 AGENTS = [Verifier, AdvisorCouncil, Translator, Reconciler, Cartographer, StatsScout, AfricaScout,
-          FaithScout, InfraScout, HazardScout, KnowledgeScout, HeritageScout]
+          FaithScout, InfraScout, HazardScout, KnowledgeScout, HeritageScout, DHSScout, EpidemicScout, Geographer]
 
 
 def plan(agents):
@@ -77,6 +79,11 @@ def export(bb):
         crop=(H["LC"]["crop"] * 100).round().astype(int).tolist(),
         tree=(H["LC"]["tree"] * 100).round().astype(int).tolist(),
     )
+    def q10(a):
+        a = np.asarray(a, float)
+        return np.where(np.isfinite(a), np.round(a * 10), -1).astype(int).tolist()
+    hexes["dhs"] = {k: q10(v) for k, v in bb["dhs"]["values"].items()}
+    hexes["pf"] = q10(bb["epidemics"]["malaria_pfpr"])
     (WEB_DATA / "hexes.json").write_text(json.dumps(hexes, separators=(",", ":")))
 
     # countries
@@ -84,6 +91,14 @@ def export(bb):
     countries = []
     for c in iso_list:
         row = {k: v for k, v in C[c].items() if not isinstance(v, float) or not np.isnan(v)}
+        E = bb["epidemics"]
+        row["cholera"] = E["cholera"].get(c)
+        row["cholera_2020_24"] = (E["cholera"].get(c) or {}).get("cases_2020_24")
+        row["mpox"] = E["mpox"].get(c)
+        row["mpox_cases"] = (E["mpox"].get(c) or {}).get("cases")
+        row["ebola_outbreaks"] = sum(1 for o in E["ebola"] if o["iso"] == c)
+        row["ebola_cases"] = sum(o["cases"] or 0 for o in E["ebola"] if o["iso"] == c)
+        row["dhs_surveys"] = bb["dhs"]["surveys"].get(c, {})
         row.update(iso=c, name=COUNTRIES[c][0], briefings=bb["briefings"][c], years=bb["stat_years"].get(c, {}),
                    calibration=bb["calibration"].get(c))
         countries.append(row)
@@ -91,6 +106,16 @@ def export(bb):
 
     # admin-1 regions
     regs = bb["regions"]
+    adm, popw = g["adm"], H["pop"]
+    A = len(g["adm_names"])
+    layers = dict(bb["dhs"]["values"], pfpr=bb["epidemics"]["malaria_pfpr"])
+    for k, v in layers.items():
+        v = np.asarray(v, float)
+        ok = (adm >= 0) & np.isfinite(v)
+        num = np.bincount(adm[ok], v[ok] * popw[ok], A)
+        den = np.bincount(adm[ok], popw[ok], A)
+        for r in regs:
+            r["dhs_" + k if k != "pfpr" else "pfpr"] = round(float(num[r["id"]] / den[r["id"]]), 1) if den[r["id"]] > 0 else None
     (WEB_DATA / "regions.json").write_text(json.dumps(regs, ensure_ascii=False))
 
     # points
@@ -122,6 +147,12 @@ def export(bb):
         x, y = xy_km([w["lon"]], [w["lat"]])
         wonders.append(dict(w, x=round(float(x[0]), 1), y=round(float(y[0]), 1)))
     points["wonders"] = wonders
+    eb = []
+    for o in bb["epidemics"]["ebola"]:
+        x, y = xy_km([o["lon"]], [o["lat"]])
+        eb.append(dict(o, x=round(float(x[0]), 1), y=round(float(y[0]), 1)))
+    points["ebola"] = eb
+    (WEB_DATA / "landmarks.json").write_text(json.dumps(bb["landmarks"], ensure_ascii=False, separators=(",", ":")))
     (WEB_DATA / "points.json").write_text(json.dumps(points, ensure_ascii=False, default=float))
     (WEB_DATA / "cities.json").write_text(json.dumps(bb["cities"], ensure_ascii=False, default=float))
 
@@ -150,6 +181,7 @@ def export(bb):
                    population="Population pattern from Meta HRSL (ESA WorldCover where HRSL is missing), scaled so each country sums "
                               "to the World Bank/UN WPP 2024 estimate; the national statistics office figure is shown alongside."),
         advisors=[dict(key=k, title=t, yield_=y) for k, t, y in ADVISORS],
+        dhs=[dict(key=k, id=v[0], label=v[1], unit=v[2], bad=v[3], countries=bb["dhs"]["coverage"].get(k, 0)) for k, v in DHS_IND.items()],
         verdict=bb["verdict"], labels=labels,
         reports={k: v for k, v in bb["reports"].items()},
     )

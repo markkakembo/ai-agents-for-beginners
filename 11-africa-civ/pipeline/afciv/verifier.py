@@ -61,6 +61,11 @@ class Verifier(Agent):
                            f"World Heritage sites geocoded for {len(whs)} of {len(ISO)} civs (per-country list pages differ in format).",
                            "Power plants are WRI GPPD v1.3 (to ~2021): GERD and other recent megaprojects may be missing.",
                            "City populations are Natural Earth (UN World Urbanization Prospects vintage), not 2026 figures.",
+                           "DHS subnational values come from the latest survey since 2010 in each country (vintages differ, "
+                           "e.g. 2014 vs 2023) and cover only countries that ran a DHS/MIS/AIS; North Africa is largely absent.",
+                           "Ebola outbreaks are placed at the named town/province where the outbreak record names one, else at the "
+                           "country's most populous area.",
+                           "Cholera counts are cases reported to WHO; under-reporting is large and varies by country.",
                            "IMF WEO projections were not used: the IMF API refused automated requests from this sandbox.",
                        ])
         self.bb["verdict"] = verdict

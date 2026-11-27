@@ -44,7 +44,7 @@ def ordinal(n):
 class AdvisorCouncil(Agent):
     name = "advisors"
     role = "Write nine cited briefings per civ (country)."
-    needs = ("countries", "cities", "wonders")
+    needs = ("countries", "cities", "wonders", "dhs", "epidemics")
     makes = ("briefings",)
 
     def run(self):
@@ -190,6 +190,25 @@ class AdvisorCouncil(Agent):
             L.append((f"Malaria incidence: {c['malaria_inc']:.0f} per 1,000 at risk.", "who"))
         if c.get("health_fac"):
             L.append((f"{c['health_fac']:,} public health facilities are geolocated.", "health_fac"))
+        if c.get("hiv_prev") is not None:
+            L.append((f"HIV prevalence among adults is {c['hiv_prev']:.1f}%{self.yr(iso, 'hiv_prev')}{self.r(iso, 'hiv_prev')}.", "wdi"))
+        if c.get("tb_inc") is not None:
+            L.append((f"Tuberculosis strikes {c['tb_inc']:.0f} per 100,000 a year.", "wdi"))
+        E = self.bb["epidemics"]
+        ch = E["cholera"].get(iso)
+        if ch and ch["cases_2020_24"]:
+            L.append((f"Cholera: {ch['cases_2020_24']:,} reported cases 2020–2024 (peak {ch['peak_cases']:,} in {ch['peak_year']}).", "cholera"))
+        mp = E["mpox"].get(iso)
+        if mp and mp["cases"]:
+            L.append((f"Mpox: {mp['cases']:,} confirmed cases and {mp['deaths']:,} deaths since 2022.", "mpox"))
+        eb = [o for o in E["ebola"] if o["iso"] == iso]
+        if eb:
+            L.append((f"Ebola has struck {len(eb)} time{'s' if len(eb) > 1 else ''} since 1976 "
+                      f"({sum(o['cases'] or 0 for o in eb):,.0f} cases, {sum(o['deaths'] or 0 for o in eb):,.0f} deaths).", "ebola"))
+        sv = self.bb["dhs"]["surveys"].get(iso, {})
+        if sv:
+            yrs = sorted({v[:4] for v in sv.values()})
+            L.append((f"Household surveys map our provinces ({', '.join(yrs)}): open the DHS lenses to see them.", "dhs"))
         return L
 
     def diplomacy(self, iso, c):

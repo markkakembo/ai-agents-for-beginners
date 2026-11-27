@@ -120,6 +120,8 @@ WDI = {
     "NY.GDP.MKTP.KD.ZG": ("growth", "Real GDP growth", "%"),
     "FP.CPI.TOTL.ZG": ("inflation", "Inflation (CPI)", "%"),
     "GC.DOD.TOTL.GD.ZS": ("debt_gdp", "Central government debt, % GDP", "%"),
+    "SH.DYN.AIDS.ZS": ("hiv_prev", "HIV prevalence, adults 15-49", "%"),
+    "SH.TBS.INCD": ("tb_inc", "Tuberculosis incidence /100k", "per 100k"),
 }
 
 # IMF World Economic Outlook (DataMapper): code -> (key, label, unit)
