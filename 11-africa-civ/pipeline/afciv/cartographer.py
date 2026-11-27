@@ -106,8 +106,32 @@ class Cartographer(Agent):
                 np.savez_compressed(path, **data)
             grid.update(data)
         self.rivers_lakes(grid, idx)
+        self.register_sources(grid)
         self.report.coverage = {"hexes": n, "countries": len(set(grid["iso"]))}
         return self.report
+
+    def register_sources(self, g):
+        """Register raster/vector provenance every run (also when the grid comes from cache).
+        Record counts are the number of hexes each source covers."""
+        hexes = "records = hexes covered"
+        for rec, n in (
+            (SourceRecord("ne", "Natural Earth 1:10m vectors (admin-0/1, places, ports, rivers, lakes, regions, railways)",
+                          "Natural Earth", "open-geo", "https://www.naturalearthdata.com/",
+                          "Borders, admin-1 regions, cities, ports, rivers, lakes, deserts, peaks", "Public domain"),
+             len(g["adm_names"])),
+            (SourceRecord("terrain", "Terrain Tiles (terrarium, zoom 6)", "Mapzen / AWS Open Data (SRTM, GMTED2010, ETOPO1)",
+                          "open-geo", "https://registry.opendata.aws/terrain-tiles/", "Elevation and relief -> hills, mountains",
+                          "Mixed open licences", notes=hexes), int(np.isfinite(g["elev"]).sum())),
+            (SourceRecord("worldcover", "ESA WorldCover 10 m 2021 v200", "European Space Agency", "international",
+                          "https://esa-worldcover.org/", "Land cover -> terrain, cropland, forest", "CC BY 4.0", notes=hexes),
+             int((g["lc"].sum(1) > 0).sum())),
+            (SourceRecord("hrsl", "High Resolution Settlement Layer (population)", "Meta Data for Good / CIESIN Columbia University",
+                          "international", "https://dataforgood.facebook.com/dfg/tools/high-resolution-population-density-maps",
+                          "Where people live inside each country (totals calibrated to UN WPP 2024)", "CC BY 4.0", notes=hexes),
+             int((g["pop_raw"] > 0).sum())),
+        ):
+            LEDGER.register(rec)
+            LEDGER.count(rec.id, n)
 
     # ---------------------------------------------------------- grid
     def build_grid(self):

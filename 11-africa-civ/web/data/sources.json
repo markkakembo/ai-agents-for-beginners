@@ -33,7 +33,7 @@
   "license": "Free for non-commercial use with citation",
   "retrieved": "2026-11-27",
   "n_records": 570,
-  "notes": ""
+  "notes": "records = survey regions"
  },
  {
   "id": "iiag",
@@ -156,6 +156,18 @@
   "notes": ""
  },
  {
+  "id": "worldcover",
+  "name": "ESA WorldCover 10 m 2021 v200",
+  "publisher": "European Space Agency",
+  "kind": "international",
+  "url": "https://esa-worldcover.org/",
+  "used_for": "Land cover -> terrain, cropland, forest",
+  "license": "CC BY 4.0",
+  "retrieved": "2026-11-27",
+  "n_records": 55271,
+  "notes": "records = hexes covered"
+ },
+ {
   "id": "map",
   "name": "Plasmodium falciparum parasite rate (2-10 yr olds), 2026 release",
   "publisher": "Malaria Atlas Project (Telethon Kids Institute / Curtin University)",
@@ -164,8 +176,8 @@
   "used_for": "Hex-level malaria lens (latest modelled year)",
   "license": "CC BY 3.0",
   "retrieved": "2026-11-27",
-  "n_records": 0,
-  "notes": ""
+  "n_records": 35614,
+  "notes": "records = hexes covered"
  },
  {
   "id": "glottolog",
@@ -178,6 +190,18 @@
   "retrieved": "2026-11-27",
   "n_records": 3342,
   "notes": ""
+ },
+ {
+  "id": "hrsl",
+  "name": "High Resolution Settlement Layer (population)",
+  "publisher": "Meta Data for Good / CIESIN Columbia University",
+  "kind": "international",
+  "url": "https://dataforgood.facebook.com/dfg/tools/high-resolution-population-density-maps",
+  "used_for": "Where people live inside each country (totals calibrated to UN WPP 2024)",
+  "license": "CC BY 4.0",
+  "retrieved": "2026-11-27",
+  "n_records": 39491,
+  "notes": "records = hexes covered"
  },
  {
   "id": "owid_energy",
@@ -372,6 +396,30 @@
   "notes": ""
  },
  {
+  "id": "terrain",
+  "name": "Terrain Tiles (terrarium, zoom 6)",
+  "publisher": "Mapzen / AWS Open Data (SRTM, GMTED2010, ETOPO1)",
+  "kind": "open-geo",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "used_for": "Elevation and relief -> hills, mountains",
+  "license": "Mixed open licences",
+  "retrieved": "2026-11-27",
+  "n_records": 55277,
+  "notes": "records = hexes covered"
+ },
+ {
+  "id": "ne",
+  "name": "Natural Earth 1:10m vectors (admin-0/1, places, ports, rivers, lakes, regions, railways)",
+  "publisher": "Natural Earth",
+  "kind": "open-geo",
+  "url": "https://www.naturalearthdata.com/",
+  "used_for": "Borders, admin-1 regions, cities, ports, rivers, lakes, deserts, peaks",
+  "license": "Public domain",
+  "retrieved": "2026-11-27",
+  "n_records": 920,
+  "notes": ""
+ },
+ {
   "id": "pb2002",
   "name": "PB2002 plate boundary model (Bird 2003)",
   "publisher": "Peter Bird, UCLA (via fraxen/tectonicplates)",
@@ -392,8 +440,8 @@
   "used_for": "Locating Afrobarometer survey regions below admin-1",
   "license": "CC BY 4.0 / ODbL per country",
   "retrieved": "2026-11-27",
-  "n_records": 0,
-  "notes": ""
+  "n_records": 151,
+  "notes": "records = survey regions located"
  },
  {
   "id": "flags",

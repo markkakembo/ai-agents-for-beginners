@@ -222,6 +222,7 @@ def export(bb):
         dhs=[dict(key=k, id=v[0], label=v[1], unit=v[2], bad=v[3], countries=bb["dhs"]["coverage"].get(k, 0)) for k, v in DHS_IND.items()],
         verdict=bb["verdict"], labels=labels,
         reports={k: v for k, v in bb["reports"].items()},
+        agents=[dict(name=a.name, role=a.role, needs=list(a.needs), makes=list(a.makes)) for a in plan(AGENTS)],
     )
     (WEB_DATA / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, default=str))
     LEDGER.dump()

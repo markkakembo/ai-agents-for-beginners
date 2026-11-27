@@ -230,7 +230,8 @@ class Ethnographer(Agent):
                 recs[k]["gb"] = True
         unmatched = still
         self.hex_reg = hex_reg
-        LEDGER.count("afrobarometer", len(recs))
+        LEDGER.count("afrobarometer", len(recs), "records = survey regions")
+        LEDGER.count("geoboundaries", sum(1 for r in recs if r.get("gb")), "records = survey regions located")
         self.log(f"Afrobarometer: {len(recs)} survey regions in {len(done)} countries; "
                  f"{sum(1 for r in recs if r['adm'])} matched to admin-1, {sum(1 for r in recs if r.get('gb'))} via geoBoundaries, "
                  f"{len(unmatched)} unmatched")

@@ -38,7 +38,7 @@ def xy_km(lon, lat):
 
 class Reconciler(Agent):
     name = "reconciler"
-    role = "Align all sources to hexes / admin-1 / countries; calibrate population to official totals."
+    role = "Align all sources to hexes, admin-1 and countries; calibrate population to one vintage (UN WPP 2024)."
     needs = ("grid", "country_stats", "africa_inst", "points", "hazards", "science", "heritage")
     makes = ("hex", "regions", "countries")
 

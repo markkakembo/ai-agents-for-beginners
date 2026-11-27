@@ -183,7 +183,9 @@ class EpidemicScout(Agent):
         ok = (h >= 0) & np.isfinite(v)
         s = np.bincount(h[ok], v[ok], n)
         c = np.bincount(h[ok], None, n)
-        return np.where(c > 0, 100 * s / np.maximum(c, 1), np.nan).astype(np.float32)
+        out = np.where(c > 0, 100 * s / np.maximum(c, 1), np.nan).astype(np.float32)
+        LEDGER.count("map", int(np.isfinite(out).sum()), "records = hexes covered")
+        return out
 
     def _wcs(self, cov):
         # i/j are the grid axes of this coverage; ~5 km cells over the Africa bounding box

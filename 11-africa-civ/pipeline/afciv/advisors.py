@@ -43,7 +43,7 @@ def ordinal(n):
 
 class AdvisorCouncil(Agent):
     name = "advisors"
-    role = "Write nine cited briefings per civ (country)."
+    role = "Nine advisors write cited briefings per civ from the reconciled store."
     needs = ("countries", "cities", "wonders", "dhs", "epidemics", "almanac")
     makes = ("briefings",)
 
