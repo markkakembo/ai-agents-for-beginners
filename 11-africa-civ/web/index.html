@@ -1,0 +1,834 @@
+<title>Africa Civ</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a full-bleed hex map with a game HUD — top bar, legend bottom-left,
+   inspector on the right (bottom sheet on phones), modal councils on top.
+   Single visual world (night map); colours are set explicitly for both hosts. */
+:root {
+  --ocean: #0c2430; --ocean-2: #0f3140; --panel: #121c22; --panel-2: #1a2830;
+  --line: #2c3f48; --ink: #ece5d3; --muted: #9fb0b4; --brass: #d9a441;
+  --malachite: #3fa37a; --danger: #d0604f; --nodata: #3a454b;
+  --f-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--ocean); color: var(--ink); font: 14px/1.45 var(--f-body); overflow: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+#map { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; display: block; }
+#map.drag { cursor: grabbing; }
+button, select, input { font: inherit; color: inherit; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* top bar */
+.bar { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: linear-gradient(var(--panel), color-mix(in srgb, var(--panel) 88%, transparent)); border-bottom: 1px solid var(--line); }
+.brand { font: 700 18px/1 var(--f-display); letter-spacing: .08em; color: var(--brass); white-space: nowrap; }
+.brand small { display: block; font: 500 10px/1.4 var(--f-body); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.ctl { display: flex; align-items: center; gap: 6px; }
+.ctl label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+select, input[type=search] { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 0; }
+#lens { max-width: 230px; }
+#search { width: 190px; }
+.spacer { flex: 1; }
+.btn { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 11px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--brass); }
+.btn.primary { border-color: var(--brass); color: var(--brass); }
+
+/* legend */
+.legend { position: fixed; z-index: 4; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: 270px; max-width: calc(100vw - 24px); background: color-mix(in srgb, var(--panel) 94%, transparent);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.legend h3 { margin: 0 0 2px; font: 600 13px/1.3 var(--f-display); letter-spacing: .05em; color: var(--brass); }
+.legend .src { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.ramp { height: 10px; border-radius: 3px; }
+.ramp-l { display: flex; justify-content: space-between; font: 11px var(--f-data); color: var(--muted); margin-top: 2px; }
+.swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font-size: 12px; }
+.sw { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.sw i { width: 11px; height: 11px; border-radius: 2px; flex: none; }
+.sw span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layers { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; }
+.layers label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
+#legendToggle { display: none; }
+
+/* inspector */
+.inspector { position: fixed; z-index: 4; right: max(12px, env(safe-area-inset-right, 0px)); top: calc(72px + env(safe-area-inset-top, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 360px; max-width: calc(100vw - 24px);
+  background: color-mix(in srgb, var(--panel) 96%, transparent); border: 1px solid var(--line); border-radius: 10px;
+  display: flex; flex-direction: column; overflow: hidden; }
+.inspector header { padding: 12px 14px 8px; border-bottom: 1px solid var(--line); }
+.inspector h2 { margin: 0; font: 700 20px/1.2 var(--f-display); letter-spacing: .03em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 12px; }
+.nick { color: var(--brass); font-style: italic; }
+.tabs { display: flex; gap: 2px; padding: 6px 10px 0; border-bottom: 1px solid var(--line); }
+.tab { background: none; border: 0; padding: 6px 10px; border-bottom: 2px solid transparent; cursor: pointer; color: var(--muted); }
+.tab[aria-selected=true] { color: var(--ink); border-color: var(--brass); }
+.ibody { overflow-y: auto; padding: 10px 14px 16px; min-height: 0; }
+.close { position: absolute; right: 8px; top: 8px; background: none; border: 0; font-size: 20px; color: var(--muted); cursor: pointer; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; font-size: 13px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: right; font: 13px var(--f-data); font-variant-numeric: tabular-nums; }
+.sec { margin: 14px 0 6px; font: 600 11px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.yields { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; text-align: center; }
+.yields div { background: var(--panel-2); border-radius: 6px; padding: 6px 2px; }
+.yields b { display: block; font: 500 15px var(--f-data); }
+.yields span { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.district { display: grid; grid-template-columns: 24px 1fr; gap: 2px 8px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.district .ic { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--f-display); color: #10171b; }
+.district b { font-weight: 600; }
+.district p { grid-column: 2; margin: 0; color: var(--muted); font-size: 12px; }
+.list { margin: 0; padding-left: 18px; font-size: 13px; }
+.chip { display: inline-block; font: 10px var(--f-data); padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-left: 4px; vertical-align: 1px; cursor: pointer; }
+.chip:hover { border-color: var(--brass); color: var(--brass); }
+.note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.bars { display: grid; gap: 3px; }
+.barrow { display: grid; grid-template-columns: 92px 1fr 44px; gap: 6px; align-items: center; font-size: 12px; }
+.barrow .track { height: 8px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.barrow .fill { height: 100%; background: var(--malachite); }
+.barrow em { font: normal 11px var(--f-data); text-align: right; color: var(--muted); }
+
+/* modals */
+.modal { position: fixed; inset: 0; z-index: 8; background: rgba(5, 12, 16, .72); display: grid; place-items: center;
+  padding-block: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; width: min(1100px, 100%);
+  max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.sheet > header { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.sheet h2 { margin: 0; font: 700 22px/1.2 var(--f-display); color: var(--brass); letter-spacing: .04em; }
+.sheet .content { overflow: auto; padding: 16px 18px 20px; min-height: 0; }
+.council { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.advisor { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.advisor h4 { margin: 0 0 6px; font: 600 15px var(--f-display); display: flex; justify-content: space-between; gap: 8px; }
+.advisor h4 small { font: 500 10px var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.advisor p { margin: 0 0 6px; font-size: 13px; }
+.explorer { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; }
+#scatter { width: 100%; height: 420px; background: var(--ocean); border-radius: 8px; display: block; }
+.tablewrap { overflow: auto; max-height: 440px; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--panel-2); cursor: pointer; font-weight: 600; }
+td.n { text-align: right; font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+tr:hover td { background: var(--panel-2); cursor: pointer; }
+.sources { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.source { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+.source b { display: block; }
+.tag { font: 10px var(--f-data); text-transform: uppercase; letter-spacing: .08em; padding: 1px 6px; border-radius: 4px; }
+.tag.african { background: color-mix(in srgb, var(--malachite) 30%, transparent); color: #9ee0bf; }
+.tag.international { background: color-mix(in srgb, var(--brass) 25%, transparent); color: #f0cf8a; }
+.tag.open-geo { background: #2a3c4a; color: #a9c6d8; }
+.rules dt { font-weight: 600; margin-top: 8px; }
+.rules dd { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.tip { position: fixed; z-index: 6; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 12px; max-width: 260px; }
+.loading { position: fixed; inset: 0; display: grid; place-items: center; z-index: 9; background: var(--ocean); font: 600 16px var(--f-display); letter-spacing: .1em; color: var(--brass); }
+
+@media (max-width: 760px) {
+  #search { width: 120px; }
+  #lens { max-width: 160px; }
+  .brand small { display: none; }
+  .inspector { top: auto; left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); width: auto; max-width: none; height: 48vh; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .legend { width: auto; right: max(12px, env(safe-area-inset-right, 0px)); }
+  .legend.collapsed .lbody { display: none; }
+  #legendToggle { display: inline-block; float: right; }
+  .explorer { grid-template-columns: 1fr; }
+  #scatter { height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="loading" id="loading">Surveying the continent…</div>
+<canvas id="map" aria-label="Hex map of Africa"></canvas>
+
+<div class="bar">
+  <div class="brand">AFRICA CIV<small>55 civs · 55,279 hexes of 25 km · real data</small></div>
+  <div class="ctl"><label for="lens">Lens</label><select id="lens"></select></div>
+  <div class="ctl" id="recCtl" hidden><label for="rec">Bloc</label><select id="rec"></select></div>
+  <div class="ctl"><input id="search" type="search" list="places" placeholder="Find city or civ"><datalist id="places"></datalist></div>
+  <div class="spacer"></div>
+  <button class="btn primary" id="openAdvisors">Advisors</button>
+  <button class="btn" id="openWonders">Wonders</button>
+  <button class="btn" id="openExplorer">Explorer</button>
+  <button class="btn" id="openSources" aria-label="Sources and rules">?</button>
+</div>
+
+<div class="legend" id="legend">
+  <button class="btn" id="legendToggle" aria-label="Toggle legend">▾</button>
+  <h3 id="lgTitle"></h3>
+  <div class="lbody">
+    <div class="src" id="lgSrc"></div>
+    <div id="lgBody"></div>
+    <div class="layers" id="layers"></div>
+  </div>
+</div>
+
+<aside class="inspector" id="inspector" hidden>
+  <button class="close" id="closeInspector" aria-label="Close">×</button>
+  <header><h2 id="iTitle"></h2><div class="sub" id="iSub"></div></header>
+  <div class="tabs" role="tablist" id="iTabs"></div>
+  <div class="ibody" id="iBody"></div>
+</aside>
+
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+"use strict";
+// ------------------------------------------------------------------ state
+const $ = s => document.querySelector(s);
+const S3 = Math.sqrt(3);
+let META, HEX, CIVS, REGS, CITIES, PTS, SOURCES;
+let N, D, HX, HY, keyToHex, regById = {}, civByIso = {}, cityByHex = new Map();
+const view = { cx: 0, cy: 0, s: 0.1 };
+let W = 0, H = 0, DPR = 1, cache = null, cacheLens = null, sel = null, curLens = null;
+const layersOn = { cities: true, wonders: true, power: false, mines: false, airports: false, ports: false, quakes: false, institutions: false, borders: true };
+const canvas = $("#map"), ctx = canvas.getContext("2d");
+
+const fmt = (v, d = 0) => v == null || Number.isNaN(v) ? "—" : Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 });
+const big = v => v == null ? "—" : v >= 1e12 ? "$" + (v / 1e12).toFixed(2) + " tn" : v >= 1e9 ? "$" + (v / 1e9).toFixed(1) + " bn" : v >= 1e6 ? "$" + (v / 1e6).toFixed(0) + " m" : "$" + fmt(v);
+const people = v => v == null ? "—" : v >= 1e9 ? (v / 1e9).toFixed(2) + " bn" : v >= 1e6 ? (v / 1e6).toFixed(1) + " m" : v >= 1e3 ? (v / 1e3).toFixed(0) + "k" : fmt(v);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ------------------------------------------------------------------ colour
+function hex2rgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+function ramp(stops) {
+  const c = stops.map(hex2rgb);
+  return t => {
+    if (t == null || Number.isNaN(t)) return null;
+    t = Math.max(0, Math.min(1, t)) * (c.length - 1);
+    const i = Math.min(c.length - 2, Math.floor(t)), f = t - i;
+    return `rgb(${c[i].map((v, k) => Math.round(v + (c[i + 1][k] - v) * f)).join(",")})`;
+  };
+}
+const R = {
+  seq: ["#1d2b4f", "#245a7a", "#1f8a86", "#56b46a", "#c4d64e", "#fbefa0"],
+  gold: ["#24211b", "#5a4420", "#9a6d24", "#d6a23d", "#f6dc8c"],
+  heat: ["#1f2a36", "#5b2f4f", "#a23c45", "#e0703c", "#f7c56b"],
+  div: ["#b8473c", "#e49d6d", "#efe7d4", "#86bfae", "#2b7d6c"],
+  elev: ["#2f6b4a", "#7fa35a", "#d8c785", "#b2865a", "#7d6656", "#e8e4df"],
+  blue: ["#16303c", "#21587a", "#3c8dbd", "#8cc6e6", "#e3f3fb"],
+};
+const NODATA = "#3a454b";
+const TERRAIN_C = { "Grassland": "#7ea548", "Plains": "#b9a85f", "Desert": "#e2c993", "Floodplains": "#a7bb5c", "Forest": "#3e6e3a",
+  "Rainforest": "#245a33", "Marsh": "#5f8573", "Mangrove": "#47705a", "Lake": "#3b7ea6", "Mountains": "#8c8178", "Snow": "#edf1f2", "Urban sprawl": "#b0a49a" };
+const REGION_C = { North: "#c98b4a", West: "#4f9a6b", Central: "#3f7d9e", East: "#b25d6a", Southern: "#8b7bb8" };
+const POL = ["#c9874e", "#5e9c6e", "#4b84a8", "#b8606b", "#8f7fc0", "#c3b157", "#5aa8a0", "#a96fa0", "#7f9a4a", "#d0866f", "#6d8fbf", "#b49270"];
+const FAITH_C = { christian: "#5b86c4", muslim: "#3fa98c", unaffiliated: "#9aa3a8", other: "#c99550", hindu: "#d07f5a", buddhist: "#c9b25a", jewish: "#8f7fc0" };
+const AFCFTA_C = { "state party": "#3fa37a", "ratified": "#a3c46b", "signed": "#e2b44a", "not signed": "#c4574a" };
+let polColor = [];
+
+// ------------------------------------------------------------------ lenses
+function quant(arr, p) { const a = arr.filter(v => v != null && isFinite(v)).sort((x, y) => x - y); return a.length ? a[Math.floor(p * (a.length - 1))] : 0; }
+const civ = i => CIVS[HEX.c[i]];
+const reg = i => regById[HEX.a[i]];
+function civNum(key) { return i => { const v = civ(i)[key]; return typeof v === "number" ? v : null; }; }
+
+function buildLenses() {
+  const L = [];
+  const add = o => L.push(o);
+  add({ id: "political", group: "Political", name: "Civilizations", cat: i => polColor[HEX.c[i]], legend: "political", src: "Natural Earth borders; 54 AU/UN states + Western Sahara" });
+  add({ id: "auregion", group: "Political", name: "AU regions", cat: i => REGION_C[civ(i).au_region], legend: { cats: REGION_C }, src: "African Union Commission" });
+  add({ id: "blocs", group: "Political", name: "Trade blocs (RECs)", cat: i => (META.recs[$("#rec").value] || []).includes(civ(i).iso) ? "#d9a441" : "#33424a", legend: "blocs", src: "African Union; REC treaties" });
+  add({ id: "afcfta", group: "Political", name: "AfCFTA status", cat: i => AFCFTA_C[civ(i).afcfta] || NODATA, legend: { cats: AFCFTA_C }, src: "AfCFTA Secretariat deposits (compiled)" });
+  add({ id: "governance", group: "Political", name: "Governance (Ibrahim Index)", val: civNum("iiag"), ramp: R.seq, dom: [25, 75], unit: "/100", src: "Mo Ibrahim Foundation IIAG 2022" });
+  add({ id: "terrain", group: "Land", name: "Terrain", cat: i => terrainColor(i), legend: { cats: TERRAIN_C }, src: "ESA WorldCover 2021 + Terrain Tiles + Natural Earth rivers" });
+  add({ id: "elev", group: "Land", name: "Elevation", val: i => HEX.e[i], ramp: R.elev, dom: [0, 3000], unit: " m", src: "AWS Terrain Tiles (SRTM/GMTED)" });
+  add({ id: "food", group: "Land", name: "Food: cropland", val: i => HEX.crop[i], ramp: R.seq, dom: [0, 60], unit: "% crop", src: "ESA WorldCover 2021" });
+  add({ id: "forest", group: "Land", name: "Forest cover", val: i => HEX.tree[i], ramp: ["#2a2a22", "#3f5a2f", "#3c7a3a", "#68ad55", "#bfe39a"], dom: [0, 100], unit: "%", src: "ESA WorldCover 2021" });
+  add({ id: "density", group: "People", name: "Population density", val: i => HEX.p[i] / 541, log: true, ramp: R.heat, dom: [1, 3000], unit: "/km²", src: "Meta HRSL calibrated to UN WPP 2024" });
+  add({ id: "youth", group: "People", name: "Youth (age 0–14)", val: civNum("pop_0_14"), ramp: R.seq, dom: [15, 50], unit: "%", src: "World Bank WDI" });
+  add({ id: "census", group: "People", name: "Census vs UN estimate", val: civNum("census_gap_pct"), ramp: R.div, dom: [-25, 25], unit: "%", src: "National statistics offices vs UN WPP 2024" });
+  add({ id: "faith", group: "People", name: "Faith (majority)", cat: i => faithColor(civ(i).faith), legend: { cats: { Christian: FAITH_C.christian, Muslim: FAITH_C.muslim, "Mixed (<60%)": "#7d8f86", "Folk & other": FAITH_C.other } }, src: "Pew Research Center 2020" });
+  add({ id: "gold", group: "Economy", name: "Gold: GDP per hex", val: i => HEX.gold[i], log: true, ramp: R.gold, dom: [1, 3000], unit: " US$m", src: "World Bank GDP split by population (modelled)" });
+  add({ id: "wealth", group: "Economy", name: "GDP per capita (PPP)", val: civNum("gdp_pc_ppp"), log: true, ramp: R.gold, dom: [800, 30000], unit: " int$", src: "World Bank WDI" });
+  add({ id: "growth", group: "Economy", name: "Real GDP growth", val: civNum("growth"), ramp: R.div, dom: [-6, 10], unit: "%", src: "World Bank WDI" });
+  add({ id: "poverty", group: "Economy", name: "Extreme poverty", val: civNum("poverty"), ramp: R.heat, dom: [0, 80], unit: "%", src: "World Bank WDI ($2.15/day)" });
+  add({ id: "electric", group: "Production", name: "Electricity access", val: civNum("elec_access"), ramp: R.seq, dom: [0, 100], unit: "%", src: "World Bank WDI" });
+  add({ id: "power", group: "Production", name: "Production: power + mines", val: i => HEX.prod[i] || null, ramp: R.heat, dom: [0, 14], unit: " pts", src: "WRI GPPD; USGS major deposits" });
+  add({ id: "internet", group: "Science", name: "Internet users", val: civNum("internet"), ramp: R.blue, dom: [0, 90], unit: "%", src: "World Bank WDI" });
+  add({ id: "tertiary", group: "Science", name: "Degrees: tertiary enrolment", val: civNum("tertiary_enrol"), ramp: R.blue, dom: [0, 45], unit: "%", src: "World Bank WDI (UNESCO UIS)" });
+  add({ id: "science", group: "Science", name: "Science: papers per million", val: i => { const c = civ(i); return c.works_2025 && c.pop ? c.works_2025 / c.pop * 1e6 : null; }, log: true, ramp: R.blue, dom: [5, 2000], unit: "/m", src: "OpenAlex 2025" });
+  add({ id: "health", group: "Health", name: "Life expectancy", val: civNum("life_exp"), ramp: R.seq, dom: [52, 78], unit: " yrs", src: "World Bank WDI" });
+  add({ id: "clinics", group: "Health", name: "Health facilities /100k", val: i => reg(i)?.health_per_100k ?? null, log: true, ramp: R.seq, dom: [0.5, 60], unit: "", src: "WHO-KEMRI public facilities (SSA only)" });
+  add({ id: "conflict", group: "Hazards", name: "Conflict deaths (12 mo)", val: i => { const r = reg(i); return r && r.conflict_fatal != null && r.pop ? r.conflict_fatal / r.pop * 1e5 : null; }, log: true, ramp: R.heat, dom: [0.1, 100], unit: "/100k", src: "ACLED via HDX, by admin-1" });
+  add({ id: "quakes", group: "Hazards", name: "Disasters: seismic energy", val: i => HEX.qe[i] || null, ramp: R.heat, dom: [0, 3], unit: " log", src: "USGS ComCat M4.5+, 1975–2026" });
+  add({ id: "inform", group: "Hazards", name: "INFORM crisis risk", val: i => civ(i).inform?.risk ?? null, ramp: R.heat, dom: [2, 8], unit: "/10", src: "EC JRC / OCHA INFORM 2025" });
+  return L;
+}
+function terrainColor(i) {
+  const t = META.terrain[HEX.t[i]];
+  let c = hex2rgb(TERRAIN_C[t]);
+  const f = HEX.f[i];
+  if (f & 4) c = c.map(v => v * 0.82);                        // hills
+  const rv = f & 3;
+  if (rv >= 2 && t !== "Lake") c = c.map((v, k) => v * 0.55 + [59, 126, 166][k] * 0.45);
+  else if (rv === 1 && t !== "Lake") c = c.map((v, k) => v * 0.8 + [59, 126, 166][k] * 0.2);
+  return `rgb(${c.map(Math.round).join(",")})`;
+}
+function faithColor(f) {
+  if (!f) return NODATA;
+  const top = Object.entries(f).sort((a, b) => b[1] - a[1])[0];
+  if (top[1] < 60) return "#7d8f86";
+  if (top[0] === "christian") return FAITH_C.christian;
+  if (top[0] === "muslim") return FAITH_C.muslim;
+  return FAITH_C.other;
+}
+let LENSES = [];
+function colorFn(L) {
+  if (L.cat) return L.cat;
+  const r = ramp(L.ramp), [a, b] = L.dom;
+  const la = Math.log10(Math.max(a, 1e-3)), lb = Math.log10(b);
+  return i => {
+    const v = L.val(i);
+    if (v == null || !isFinite(v)) return NODATA;
+    const t = L.log ? (Math.log10(Math.max(v, 1e-3)) - la) / (lb - la) : (v - a) / (b - a);
+    return r(t);
+  };
+}
+
+// ------------------------------------------------------------------ geometry
+function toScreen(x, y) { return [(x - view.cx) * view.s + W / 2, H / 2 - (y - view.cy) * view.s]; }
+function toWorld(px, py) { return [(px - W / 2) / view.s + view.cx, view.cy - (py - H / 2) / view.s]; }
+function hexAt(x, y) {
+  const r = y / (D * S3 / 2), q = x / D - r / 2;
+  let rx = Math.round(q), rz = Math.round(r), ry = Math.round(-q - r);
+  const dx = Math.abs(rx - q), dy = Math.abs(ry + q + r), dz = Math.abs(rz - r);
+  if (dx > dy && dx > dz) rx = -ry - rz; else if (!(dy > dz)) rz = -rx - ry;
+  return keyToHex.get(rx * 100000 + rz);
+}
+const CORN = [...Array(6)].map((_, k) => [Math.cos(Math.PI / 180 * (30 + 60 * k)), Math.sin(Math.PI / 180 * (30 + 60 * k))]);
+function hexPath(c, sx, sy, rad) {
+  c.moveTo(sx + rad * CORN[0][0], sy - rad * CORN[0][1]);
+  for (let k = 1; k < 6; k++) c.lineTo(sx + rad * CORN[k][0], sy - rad * CORN[k][1]);
+  c.closePath();
+}
+let BORD = null, ADMB = null;
+function buildBorders() {
+  // neighbour directions (axial) and their angle in degrees
+  const dirs = [[1, 0, 0], [0, 1, 60], [-1, 1, 120]];
+  const cb = [], ab = [], Rr = D / S3;
+  for (let i = 0; i < N; i++) {
+    for (const [dq, dr, ang] of dirs) {
+      const j = keyToHex.get((HEX.q[i] + dq) * 100000 + HEX.r[i] + dr);
+      const a0 = (ang - 30) * Math.PI / 180, a1 = (ang + 30) * Math.PI / 180;
+      const seg = [HX[i] + Rr * Math.cos(a0), HY[i] + Rr * Math.sin(a0), HX[i] + Rr * Math.cos(a1), HY[i] + Rr * Math.sin(a1)];
+      if (j === undefined) { cb.push(...seg); continue; }   // coastline
+      if (HEX.c[j] !== HEX.c[i]) cb.push(...seg);
+      else if (HEX.a[j] !== HEX.a[i]) ab.push(...seg);
+    }
+  }
+  BORD = new Float32Array(cb); ADMB = new Float32Array(ab);
+}
+function politicalColors() {
+  // greedy colouring so neighbouring civs differ
+  const nb = CIVS.map(() => new Set());
+  for (let i = 0; i < N; i++) for (const [dq, dr] of [[1, 0], [0, 1], [-1, 1]]) {
+    const j = keyToHex.get((HEX.q[i] + dq) * 100000 + HEX.r[i] + dr);
+    if (j !== undefined && HEX.c[j] !== HEX.c[i]) { nb[HEX.c[i]].add(HEX.c[j]); nb[HEX.c[j]].add(HEX.c[i]); }
+  }
+  const order = CIVS.map((_, k) => k).sort((a, b) => nb[b].size - nb[a].size);
+  polColor = [];
+  for (const k of order) {
+    const used = new Set([...nb[k]].map(j => polColor[j]).filter(Boolean));
+    polColor[k] = POL.find(c => !used.has(c)) || POL[k % POL.length];
+  }
+}
+
+// ------------------------------------------------------------------ render
+let BB;
+const CACHE_S = 0.3; // px per km in cached bitmap
+function renderCache() {
+  const cf = colorFn(curLens);
+  const w = Math.ceil((BB[2] - BB[0]) * CACHE_S) + 8, h = Math.ceil((BB[3] - BB[1]) * CACHE_S) + 8;
+  const oc = document.createElement("canvas"); oc.width = w; oc.height = h;
+  const c = oc.getContext("2d"), rad = D / S3 * CACHE_S + 0.6;
+  const groups = new Map();
+  for (let i = 0; i < N; i++) { const col = cf(i); if (!groups.has(col)) groups.set(col, []); groups.get(col).push(i); }
+  for (const [col, ids] of groups) {
+    c.fillStyle = col; c.beginPath();
+    for (const i of ids) hexPath(c, (HX[i] - BB[0]) * CACHE_S + 4, (BB[3] - HY[i]) * CACHE_S + 4, rad);
+    c.fill();
+  }
+  cache = oc; cacheLens = curLens.id + $("#rec").value;
+}
+let raf = 0;
+function draw() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); }
+function paint() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H));
+  g.addColorStop(0, "#113845"); g.addColorStop(1, "#0a1f29");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if (view.s < 0.55) {
+    if (cacheLens !== curLens.id + $("#rec").value) renderCache();
+    const [x0, y0] = toScreen(BB[0], BB[3]);
+    ctx.imageSmoothingEnabled = view.s < CACHE_S;
+    ctx.drawImage(cache, x0 - 4 * view.s / CACHE_S, y0 - 4 * view.s / CACHE_S, cache.width * view.s / CACHE_S, cache.height * view.s / CACHE_S);
+  } else {
+    const cf = colorFn(curLens), rad = D / S3 * view.s + 0.5;
+    const [wx0, wy1] = toWorld(-40, -40), [wx1, wy0] = toWorld(W + 40, H + 40);
+    for (let i = 0; i < N; i++) {
+      if (HX[i] < wx0 || HX[i] > wx1 || HY[i] < wy0 || HY[i] > wy1) continue;
+      const [sx, sy] = toScreen(HX[i], HY[i]);
+      ctx.fillStyle = cf(i); ctx.beginPath(); hexPath(ctx, sx, sy, rad); ctx.fill();
+      if (view.s > 1.6) { ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 1; ctx.stroke(); }
+    }
+  }
+  if (layersOn.borders) {
+    if (view.s > 0.45) strokeSegs(ADMB, "rgba(255,245,220,.22)", 0.8);
+    strokeSegs(BORD, "rgba(250,240,215,.75)", view.s > 0.5 ? 1.8 : 1.1);
+  }
+  if (view.s < 0.5 && META.labels) drawLabels();
+  drawPoints();
+  if (layersOn.cities) drawCities();
+  if (sel != null) {
+    const [sx, sy] = toScreen(HX[sel], HY[sel]);
+    ctx.strokeStyle = "#ffd77a"; ctx.lineWidth = 2.5; ctx.beginPath(); hexPath(ctx, sx, sy, Math.max(6, D / S3 * view.s)); ctx.stroke();
+  }
+}
+function strokeSegs(a, col, lw) {
+  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+  const [wx0, wy1] = toWorld(0, 0), [wx1, wy0] = toWorld(W, H);
+  for (let k = 0; k < a.length; k += 4) {
+    if (a[k] < wx0 - 30 || a[k] > wx1 + 30 || a[k + 1] < wy0 - 30 || a[k + 1] > wy1 + 30) continue;
+    const [x0, y0] = toScreen(a[k], a[k + 1]), [x1, y1] = toScreen(a[k + 2], a[k + 3]);
+    ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  }
+  ctx.stroke();
+}
+function drawLabels() {
+  ctx.font = "italic 600 12px Cinzel, Georgia, serif"; ctx.textAlign = "center";
+  for (const l of META.labels) {
+    if (l.rank > (view.s < 0.12 ? 2 : 4)) continue;
+    const [sx, sy] = toScreen(l.x, l.y);
+    ctx.fillStyle = "rgba(20,25,28,.45)"; ctx.fillText(l.name.toUpperCase(), sx + 1, sy + 1);
+    ctx.fillStyle = "rgba(255,248,230,.6)"; ctx.fillText(l.name.toUpperCase(), sx, sy);
+  }
+}
+const PT_STYLE = {
+  power: { c: "#f2c14e", sh: "bolt" }, mines: { c: "#c98f5a", sh: "sq" }, airports: { c: "#9ad0f5", sh: "tri" },
+  ports: { c: "#5fb4d9", sh: "anchor" }, quakes: { c: "#e66a4f", sh: "ring" }, institutions: { c: "#b9a3ff", sh: "dot" },
+};
+const WONDER_C = { "Natural Wonder": "#7fd39b", "Cultural Wonder": "#f0c66b", "Great Library": "#b9a3ff", "Great Dam": "#6cc0ea", "Great Peak": "#ffffff", "Great Lake": "#6cc0ea", "Great Mine": "#e0a06a" };
+function drawPoints() {
+  for (const k of Object.keys(PT_STYLE)) {
+    if (!layersOn[k]) continue;
+    const st = PT_STYLE[k];
+    for (const p of PTS[k]) {
+      const [sx, sy] = toScreen(p.x, p.y);
+      if (sx < -10 || sy < -10 || sx > W + 10 || sy > H + 10) continue;
+      let r = 3 + Math.min(4, view.s * 3);
+      if (k === "power") r = 2 + Math.sqrt(p.mw) / 9;
+      if (k === "quakes") r = (p.mag - 5) * 3.5;
+      ctx.fillStyle = st.c; ctx.strokeStyle = st.c; ctx.lineWidth = 1.5; ctx.beginPath();
+      if (st.sh === "sq") ctx.rect(sx - r * .7, sy - r * .7, r * 1.4, r * 1.4);
+      else if (st.sh === "tri") { ctx.moveTo(sx, sy - r); ctx.lineTo(sx + r, sy + r * .8); ctx.lineTo(sx - r, sy + r * .8); ctx.closePath(); }
+      else ctx.arc(sx, sy, r, 0, 7);
+      if (st.sh === "ring") ctx.stroke(); else { ctx.globalAlpha = .85; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.lineWidth = .7; ctx.stroke(); }
+    }
+  }
+  if (layersOn.wonders) {
+    for (const w of PTS.wonders) {
+      const [sx, sy] = toScreen(w.x, w.y);
+      if (sx < -10 || sy < -10 || sx > W + 10 || sy > H + 10) continue;
+      const r = 4 + Math.min(4, view.s * 4);
+      ctx.fillStyle = WONDER_C[w.kind]; ctx.strokeStyle = "#111"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(sx, sy - r); ctx.lineTo(sx + r, sy); ctx.lineTo(sx, sy + r); ctx.lineTo(sx - r, sy); ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (view.s > 0.9) { ctx.font = "11px Inter, sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "#f6efdc"; ctx.fillText(w.name, sx + r + 3, sy + 4); }
+    }
+  }
+}
+function drawCities() {
+  const lim = view.s < 0.09 ? 30 : view.s < 0.14 ? 60 : view.s < 0.25 ? 140 : view.s < 0.5 ? 300 : 500;
+  const occ = [];
+  ctx.textAlign = "left";
+  for (let k = 0; k < Math.min(lim, CITIES.length); k++) {
+    const c = CITIES[k];
+    const [sx, sy] = toScreen(c.x, c.y);
+    if (sx < -60 || sy < -20 || sx > W + 60 || sy > H + 20) continue;
+    const label = c.name, popTxt = people(c.pop);
+    ctx.font = `600 ${c.capital ? 12 : 11}px Inter, sans-serif`;
+    const tw = ctx.measureText(label).width + ctx.measureText(popTxt).width + 30;
+    const box = [sx - 10, sy - 9, sx + tw, sy + 9];
+    if (occ.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) {
+      ctx.fillStyle = "#f6efdc"; ctx.beginPath(); ctx.arc(sx, sy, 2.2, 0, 7); ctx.fill(); continue;
+    }
+    occ.push(box);
+    // Civ-style banner: civ colour pill with population badge
+    const civC = polColor[CIVS.findIndex(x => x.iso === c.iso)];
+    ctx.fillStyle = "rgba(10,16,20,.82)"; roundRect(sx - 9, sy - 9, tw + 9, 18, 9); ctx.fill();
+    ctx.fillStyle = civC; ctx.beginPath(); ctx.arc(sx, sy, 8, 0, 7); ctx.fill();
+    if (c.capital) { ctx.strokeStyle = "#ffd77a"; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.fillStyle = "#10171b"; ctx.font = "700 9px JetBrains Mono, monospace"; ctx.textAlign = "center";
+    ctx.fillText(Object.keys(c.districts).length, sx, sy + 3);
+    ctx.textAlign = "left"; ctx.font = `600 ${c.capital ? 12 : 11}px Inter, sans-serif`; ctx.fillStyle = "#f6efdc";
+    ctx.fillText(label, sx + 12, sy + 4);
+    const lw = ctx.measureText(label).width;
+    ctx.fillStyle = "#d9a441"; ctx.font = "500 10px JetBrains Mono, monospace";
+    ctx.fillText(popTxt, sx + 18 + lw, sy + 4);
+  }
+}
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+// ------------------------------------------------------------------ legend
+function renderLegend() {
+  const L = curLens;
+  $("#lgTitle").textContent = L.name;
+  $("#lgSrc").textContent = "Source: " + L.src;
+  let h = "";
+  if (L.legend === "political") h = `<div class="note">Each colour is a civ (neighbours always differ). Gold rings mark capitals; the number on a city banner counts its districts.</div>`;
+  else if (L.legend === "blocs") h = `<div class="swatches"><div class="sw"><i style="background:#d9a441"></i><span>Member of ${esc($("#rec").value)}</span></div><div class="sw"><i style="background:#33424a"></i><span>Not a member</span></div></div><div class="note">${esc(META.rec_notes[$("#rec").value] || "")}</div>`;
+  else if (L.legend?.cats) h = `<div class="swatches">${Object.entries(L.legend.cats).map(([k, c]) => `<div class="sw"><i style="background:${c}"></i><span>${esc(k)}</span></div>`).join("")}</div>`;
+  else {
+    const stops = L.ramp.map((c, k) => `${c} ${k / (L.ramp.length - 1) * 100}%`).join(",");
+    const [a, b] = L.dom, mid = L.log ? Math.sqrt(a * b) : (a + b) / 2;
+    h = `<div class="ramp" style="background:linear-gradient(90deg,${stops})"></div><div class="ramp-l"><span>${fmt(a, 1)}</span><span>${fmt(mid, 1)}</span><span>${fmt(b, 1)}${esc(L.unit)}</span></div>
+      <div class="swatches" style="margin-top:4px"><div class="sw"><i style="background:${NODATA}"></i><span>No data</span></div></div>`;
+  }
+  if (L.id === "terrain") h += `<div class="note">Darker = hills. Blue tint = river valley.</div>`;
+  $("#lgBody").innerHTML = h;
+}
+function renderLayers() {
+  const names = { cities: "Cities", wonders: "Wonders", borders: "Borders", power: "Power plants", mines: "Mines", airports: "Airports", ports: "Ports", quakes: "Quakes M6+", institutions: "Universities" };
+  $("#layers").innerHTML = Object.keys(names).map(k => `<label><input type="checkbox" id="ly-${k}" ${layersOn[k] ? "checked" : ""}>${names[k]}</label>`).join("");
+  for (const k of Object.keys(names)) $("#ly-" + k).onchange = e => { layersOn[k] = e.target.checked; draw(); };
+}
+
+// ------------------------------------------------------------------ inspector
+let iTab = "hex";
+function select(i, tab) {
+  sel = i;
+  if (i == null) { $("#inspector").hidden = true; draw(); return; }
+  const city = cityByHex.get(i);
+  iTab = tab || (city ? "city" : iTab === "city" ? "hex" : iTab);
+  $("#inspector").hidden = false;
+  renderInspector(); draw();
+}
+function renderInspector() {
+  const i = sel, c = civ(i), r = reg(i), city = cityByHex.get(i);
+  const tabs = [["hex", "Tile"], ...(city ? [["city", "City"]] : []), ["civ", "Civ"]];
+  $("#iTabs").innerHTML = tabs.map(([k, n]) => `<button class="tab" role="tab" aria-selected="${k === iTab}" data-t="${k}">${n}</button>`).join("");
+  $("#iTabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { iTab = b.dataset.t; renderInspector(); });
+  if (iTab === "city" && city) return cityView(city, c, r);
+  if (iTab === "civ") return civView(c);
+  const t = META.terrain[HEX.t[i]], f = HEX.f[i];
+  $("#iTitle").textContent = (f & 4 ? t + " Hills" : t);
+  $("#iSub").innerHTML = `${esc(r?.name || "")}, ${esc(c.name)} · ${HEX.e[i].toLocaleString()} m`;
+  const feats = [f & 3 ? ["", "Stream", "River", "Major river"][f & 3] : null, f & 8 ? "Railway" : null, f & 16 ? "Port" : null, f & 32 ? "Airport" : null, f & 64 ? "Mineral deposit" : null].filter(Boolean);
+  $("#iBody").innerHTML = `
+    <div class="yields">
+      <div><b>${HEX.food[i]}</b><span>Food</span></div><div><b>${HEX.prod[i]}</b><span>Prod</span></div>
+      <div><b>${HEX.gold[i] >= 100 ? fmt(HEX.gold[i]) : fmt(HEX.gold[i], 1)}</b><span>Gold $m</span></div>
+      <div><b>${HEX.sci[i]}</b><span>Science</span></div><div><b>${HEX.cul[i]}</b><span>Culture</span></div>
+    </div>
+    <div class="sec">This tile (≈541 km²)</div>
+    <dl class="kv">
+      <dt>Population</dt><dd>${fmt(HEX.p[i])}</dd>
+      <dt>Density</dt><dd>${fmt(HEX.p[i] / 541, 1)} /km²</dd>
+      <dt>Cropland · forest</dt><dd>${HEX.crop[i]}% · ${HEX.tree[i]}%</dd>
+      <dt>Installed power</dt><dd>${fmt(HEX.pw[i])} MW</dd>
+      <dt>Features</dt><dd>${feats.join(", ") || "—"}</dd>
+    </dl>
+    ${r ? `<div class="sec">${esc(r.name)} (admin-1)</div>
+    <dl class="kv">
+      <dt>Population</dt><dd>${people(r.pop)}</dd><dt>Area</dt><dd>${fmt(r.area_km2)} km²</dd>
+      <dt>Modelled GDP</dt><dd>${big(r.gdp_musd * 1e6)}</dd>
+      <dt>Power plants</dt><dd>${fmt(r.power_mw)} MW</dd><dt>Airports · ports</dt><dd>${r.airports} · ${r.ports}</dd>
+      <dt>Health facilities</dt><dd>${r.health_fac ? fmt(r.health_fac) : "—"}</dd>
+      <dt>Conflict events · deaths</dt><dd>${r.conflict_events == null ? "—" : fmt(r.conflict_events) + " · " + fmt(r.conflict_fatal)}</dd>
+      <dt>Quakes M4.5+ since 1975</dt><dd>${fmt(r.quakes)}</dd>
+    </dl>` : ""}
+    <p class="note">Yields follow published rules — open “?” for the rulebook. Gold below country level is modelled from population share.</p>`;
+}
+const DIST_C = { "Government Plaza": "#ffd77a", "Campus": "#b9a3ff", "Harbor": "#5fb4d9", "Aerodrome": "#9ad0f5", "Industrial Zone": "#f2a44e", "Mine": "#c98f5a", "Theater Square": "#f0c66b", "Commercial Hub": "#d9a441", "Preserve": "#7fd39b" };
+function cityView(ct, c, r) {
+  $("#iTitle").textContent = ct.name;
+  $("#iSub").innerHTML = `${ct.nickname ? `<span class="nick">“${esc(ct.nickname)}”</span> · ` : ""}${esc(c.name)}${ct.capital ? " · capital" : ""} · metro ${people(ct.pop)}`;
+  const d = Object.entries(ct.districts);
+  const wf = ct.workforce || {};
+  const bar = (k, v) => `<div class="barrow"><span>${k}</span><div class="track"><div class="fill" style="width:${v || 0}%"></div></div><em>${v == null ? "—" : v.toFixed(0) + "%"}</em></div>`;
+  $("#iBody").innerHTML = `
+    <div class="sec">Districts (${d.length})</div>
+    ${d.map(([k, v]) => `<div class="district"><span class="ic" style="background:${DIST_C[k] || "#999"}">${k[0]}</span><b>${esc(k)}</b><p>${esc(v)}</p></div>`).join("") || `<p class="note">No district rule fires for this city yet.</p>`}
+    <div class="sec">Citizens at work (${esc(c.name)}, ILO model)</div>
+    <div class="bars">${bar("Agriculture", wf.emp_agri)}${bar("Industry", wf.emp_ind)}${bar("Services", wf.emp_srv)}</div>
+    <p class="note">City-level occupation data is not published consistently across Africa, so the workforce shown is national.</p>
+    ${ct.institutions.length ? `<div class="sec">Seats of learning</div><ol class="list">${ct.institutions.map(x => `<li>${esc(x.name)} <span class="chip">${fmt(x.cites)} cites</span></li>`).join("")}</ol>` : ""}
+    ${ct.deposits.length ? `<div class="sec">Strategic resources (≤75 km)</div><ul class="list">${ct.deposits.map(x => `<li>${esc(x.name)} — ${esc(x.commodity)} <span class="chip">${x.km} km</span></li>`).join("")}</ul>` : ""}
+    ${ct.heritage.length ? `<div class="sec">Wonders nearby</div><ul class="list">${ct.heritage.map(x => `<li>${esc(x.name)} <span class="chip">${x.kind}, ${x.km} km</span></li>`).join("")}</ul>` : ""}
+    <div class="sec">Site</div>
+    <dl class="kv">
+      <dt>Terrain</dt><dd>${esc(ct.terrain)}</dd><dt>Elevation</dt><dd>${fmt(ct.elev)} m</dd>
+      <dt>River</dt><dd>${esc(ct.river || "—")}</dd>
+      <dt>Power ≤60 km</dt><dd>${fmt(ct.power_mw)} MW</dd><dt>Airports ≤40 km</dt><dd>${ct.n_airports}</dd>
+      <dt>Health facilities ≤20 km</dt><dd>${ct.health_20km == null ? "n/a" : fmt(ct.health_20km)}</dd>
+      <dt>Quakes ≤100 km (max)</dt><dd>${ct.quakes_100km}${ct.max_quake ? " (M" + ct.max_quake.toFixed(1) + ")" : ""}</dd>
+      <dt>Region conflict deaths</dt><dd>${r?.conflict_fatal == null ? "—" : fmt(r.conflict_fatal)}</dd>
+    </dl>`;
+}
+function civView(c) {
+  $("#iTitle").textContent = c.name;
+  $("#iSub").innerHTML = `${esc(c.au_region)} Africa · ${esc((c.recs || []).join(", ") || "no REC")}`;
+  const row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
+  const f = c.faith ? Object.entries(c.faith).sort((a, b) => b[1] - a[1]).filter(x => x[1] >= 1).map(([k, v]) => `${k} ${v.toFixed(0)}%`).join(", ") : "—";
+  $("#iBody").innerHTML = `
+    <dl class="kv">
+      ${row("Population (UN WPP 2024)", people(c.pop))}
+      ${row("National statistics figure", c.census_pop ? people(c.census_pop) + " <span class='chip'>" + esc(c.census_date) + "</span>" : "—")}
+      ${row("Census vs UN", c.census_gap_pct == null ? "—" : (c.census_gap_pct > 0 ? "+" : "") + c.census_gap_pct + "%")}
+      ${row("GDP", big(c.gdp_usd))}${row("GDP per capita PPP", c.gdp_pc_ppp ? fmt(c.gdp_pc_ppp) + " int$" : "—")}
+      ${row("Growth", c.growth == null ? "—" : c.growth.toFixed(1) + "%")}
+      ${row("Electricity access", c.elec_access == null ? "—" : c.elec_access.toFixed(0) + "%")}
+      ${row("Life expectancy", c.life_exp ? c.life_exp.toFixed(1) : "—")}
+      ${row("Ibrahim governance", c.iiag ?? "—")}${row("AfCFTA", esc(c.afcfta || "—"))}
+      ${row("Faith", esc(f))}
+      ${row("World Heritage mapped", c.whs)}${row("Power plants (GPPD)", fmt(c.power_mw_gppd) + " MW")}
+      ${row("Major mineral deposits", c.mines)}${row("Papers (2025)", fmt(c.works_2025))}
+    </dl>
+    <p class="note">${esc(c.pop_source || "")}</p>
+    <button class="btn primary" id="toAdv" style="margin-top:8px">Hear the ${esc(c.name)} council →</button>`;
+  $("#toAdv").onclick = () => openAdvisors(c.iso);
+}
+
+// ------------------------------------------------------------------ modals
+function openModal(html, after) { $("#sheet").innerHTML = `<button class="close" id="mClose" aria-label="Close">×</button>` + html; $("#modal").hidden = false; $("#mClose").onclick = closeModal; after && after(); }
+function closeModal() { $("#modal").hidden = true; }
+$("#modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
+const SRC_NAME = () => Object.fromEntries(SOURCES.map(s => [s.id, s]));
+function openAdvisors(iso) {
+  iso = iso || (sel != null ? civ(sel).iso : "NGA");
+  const opts = CIVS.map(c => `<option value="${c.iso}" ${c.iso === iso ? "selected" : ""}>${esc(c.name)}</option>`).join("");
+  const S = SRC_NAME();
+  const c = civByIso[iso];
+  const cards = META.advisors.map(a => `<div class="advisor"><h4>${esc(a.title)} <small>${esc(a.yield_)}</small></h4>
+     ${(c.briefings[a.key] || []).map(([t, s]) => `<p>${esc(t)}<span class="chip" title="${esc(S[s]?.name || s)} — ${esc(S[s]?.publisher || "")}">${esc(s)}</span></p>`).join("")}</div>`).join("");
+  openModal(`<header><h2>Council of ${esc(c.name)}</h2><select id="advCiv" aria-label="Choose civ">${opts}</select>
+      <span class="sub">Nine advisors. Every sentence names its source; nothing is generated beyond the data.</span></header>
+    <div class="content"><div class="council">${cards}</div></div>`, () => { $("#advCiv").onchange = e => openAdvisors(e.target.value); });
+}
+function openWonders() {
+  const kinds = {};
+  for (const w of PTS.wonders) (kinds[w.kind] ||= []).push(w);
+  const rules = META.rules.wonders;
+  openModal(`<header><h2>Wonders of Africa</h2><span class="sub">${PTS.wonders.length} wonders chosen by published rules</span></header>
+    <div class="content">${Object.entries(kinds).map(([k, ws]) => `<div class="sec" style="color:${WONDER_C[k]}">${esc(k)} · ${ws.length}</div>
+      <p class="note" style="margin-top:0">${esc(rules[k] || "")}</p>
+      <div class="sources">${ws.map(w => `<div class="source" data-x="${w.x}" data-y="${w.y}" data-h="${w.h}" style="cursor:pointer"><b>${esc(w.name)}</b>${esc(civByIso[w.iso]?.name || w.iso)} · ${esc(w.detail)}</div>`).join("")}</div>`).join("")}</div>`,
+    () => document.querySelectorAll("#sheet .source[data-h]").forEach(el => el.onclick = () => { closeModal(); flyTo(+el.dataset.x, +el.dataset.y, 1.2); select(+el.dataset.h, "hex"); }));
+}
+function openSources() {
+  const groups = { african: "African institutions", international: "International organisations", "open-geo": "Open geodata" };
+  const v = META.verdict;
+  openModal(`<header><h2>Sources & rulebook</h2><span class="sub">${SOURCES.length} sources · built ${esc(META.built)} by the agent pipeline in 11-africa-civ/pipeline</span></header>
+    <div class="content">
+    ${Object.entries(groups).map(([k, n]) => `<div class="sec">${n}</div><div class="sources">${SOURCES.filter(s => s.kind === k).map(s => `<div class="source"><span class="tag ${s.kind}">${esc(s.id)}</span>
+      <b>${esc(s.name)}</b>${esc(s.publisher)}<div class="note" style="margin-top:4px">${esc(s.used_for)}${s.n_records ? " · " + fmt(s.n_records) + " records" : ""}${s.notes ? " · " + esc(s.notes) : ""}</div>
+      <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--brass);font-size:12px">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 60))}</a></div>`).join("")}</div>`).join("")}
+    <div class="sec">Rulebook</div>
+    <dl class="rules">
+      <dt>Population</dt><dd>${esc(META.rules.population)}</dd>
+      <dt>Terrain</dt>${META.rules.terrain.map(r => `<dd>${esc(r)}</dd>`).join("")}
+      <dt>Yields</dt>${Object.entries(META.rules.yields).map(([k, r]) => `<dd><b>${k}</b>: ${esc(r)}</dd>`).join("")}
+      <dt>Districts</dt>${Object.entries(META.rules.districts).map(([k, r]) => `<dd><b>${k}</b>: ${esc(r)}</dd>`).join("")}
+      <dt>Wonders</dt>${Object.entries(META.rules.wonders).map(([k, r]) => `<dd><b>${k}</b>: ${esc(r)}</dd>`).join("")}
+    </dl>
+    <div class="sec">What this map does not know</div>
+    <ul class="list">${v.blind_spots.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+    <div class="sec">Verifier warnings</div>
+    <ul class="list">${v.soft.map(b => `<li>${esc(b)}</li>`).join("") || "<li>none</li>"}</ul>
+    <p class="note">Continental totals on the grid: ${people(v.population_total)} people, ${big(v.gdp_total)} GDP.</p>
+    </div>`);
+}
+
+// explorer
+const EXP = {
+  civs: { label: "Civs (55)", rows: () => CIVS, name: r => r.name, cols: {
+    pop: "Population", gdp_usd: "GDP (US$)", gdp_pc_ppp: "GDP per capita PPP", growth: "GDP growth %", poverty: "Poverty %",
+    elec_access: "Electricity access %", internet: "Internet %", tertiary_enrol: "Tertiary enrolment %", life_exp: "Life expectancy",
+    u5_mort: "Under-5 mortality", uhc_index: "UHC index", iiag: "Ibrahim governance", fertility: "Fertility", pop_0_14: "Age 0–14 %",
+    urban_pct: "Urban %", agri_gdp: "Agriculture % GDP", manuf_gdp: "Manufacturing % GDP", resource_rents: "Resource rents % GDP",
+    mil_gdp: "Military % GDP", works_2025: "Papers 2025", conflict_fatal: "Conflict deaths (12mo)", census_gap_pct: "Census vs UN %",
+    power_mw_gppd: "Power plants MW", mines: "Major deposits", whs: "World Heritage", crop_pct: "Cropland %", desert_pct: "Desert %" },
+  },
+  regions: { label: "Regions (859)", rows: () => REGS, name: r => `${r.name}, ${civByIso[r.iso]?.name || r.iso}`, cols: {
+    pop: "Population", density: "Density /km²", area_km2: "Area km²", gdp_musd: "Modelled GDP US$m", elev_m: "Elevation m",
+    crop_pct: "Cropland %", forest_pct: "Forest %", desert_pct: "Desert %", built_pct: "Built-up %", power_mw: "Power MW",
+    mines: "Major deposits", airports: "Airports", health_fac: "Health facilities", health_per_100k: "Facilities /100k",
+    conflict_events: "Conflict events", conflict_fatal: "Conflict deaths", quakes: "Quakes M4.5+", sci_cites: "Research citations" } },
+};
+let expState = { set: "civs", x: "gdp_pc_ppp", y: "life_exp", sort: "pop", dir: -1 };
+function openExplorer() {
+  const st = expState, E = EXP[st.set];
+  if (!E.cols[st.x]) st.x = Object.keys(E.cols)[1];
+  if (!E.cols[st.y]) st.y = Object.keys(E.cols)[0];
+  if (!E.cols[st.sort]) st.sort = "pop";
+  const opt = sel => Object.entries(E.cols).map(([k, n]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${esc(n)}</option>`).join("");
+  openModal(`<header><h2>Explorer</h2>
+      <select id="exSet" aria-label="Dataset">${Object.entries(EXP).map(([k, e]) => `<option value="${k}" ${k === st.set ? "selected" : ""}>${e.label}</option>`).join("")}</select>
+      <label class="sub">X <select id="exX">${opt(st.x)}</select></label><label class="sub">Y <select id="exY">${opt(st.y)}</select></label>
+      <span class="sub">Click any dot or row to jump to it on the map.</span></header>
+    <div class="content"><div class="explorer"><div style="min-width:0"><canvas id="scatter"></canvas><div class="note" id="exNote"></div></div>
+      <div class="tablewrap" style="min-width:0"><table id="exTable"></table></div></div></div>`, () => {
+    $("#exSet").onchange = e => { st.set = e.target.value; openExplorer(); };
+    $("#exX").onchange = e => { st.x = e.target.value; drawScatter(); };
+    $("#exY").onchange = e => { st.y = e.target.value; drawScatter(); };
+    drawScatter(); drawTable();
+  });
+}
+function goRow(r) {
+  closeModal();
+  if (expState.set === "civs") { const k = CIVS.indexOf(r); let best = -1, bp = -1; for (let i = 0; i < N; i++) if (HEX.c[i] === k && HEX.p[i] > bp) { bp = HEX.p[i]; best = i; } if (best >= 0) { flyTo(HX[best], HY[best], 0.35); select(best, "civ"); } }
+  else { let best = -1, bp = -1; for (let i = 0; i < N; i++) if (HEX.a[i] === r.id && HEX.p[i] > bp) { bp = HEX.p[i]; best = i; } if (best >= 0) { flyTo(HX[best], HY[best], 0.9); select(best, "hex"); } }
+}
+let scatterPts = [];
+function drawScatter() {
+  const st = expState, E = EXP[st.set], cv = $("#scatter");
+  const w = cv.clientWidth, h = cv.clientHeight; cv.width = w * DPR; cv.height = h * DPR;
+  const c = cv.getContext("2d"); c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, w, h);
+  const rows = E.rows().filter(r => typeof r[st.x] === "number" && typeof r[st.y] === "number");
+  const pos = k => rows.every(r => r[k] > 0);
+  const skew = k => { const v = rows.map(r => r[k]).sort((a, b) => a - b); return pos(k) && v.length > 4 && v[Math.floor(v.length * .9)] > 20 * Math.max(v[Math.floor(v.length * .5)], 1e-9); };
+  const lx = skew(st.x), ly = skew(st.y);
+  const tf = (v, lg) => lg ? Math.log10(v) : v;
+  const xs = rows.map(r => tf(r[st.x], lx)), ys = rows.map(r => tf(r[st.y], ly));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const m = { l: 56, r: 12, t: 12, b: 36 };
+  const X = v => m.l + (v - x0) / ((x1 - x0) || 1) * (w - m.l - m.r), Y = v => h - m.b - (v - y0) / ((y1 - y0) || 1) * (h - m.t - m.b);
+  c.strokeStyle = "rgba(255,255,255,.08)"; c.fillStyle = "#9fb0b4"; c.font = "10px JetBrains Mono, monospace"; c.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) {
+    const vx = x0 + (x1 - x0) * k / 4, vy = y0 + (y1 - y0) * k / 4;
+    c.beginPath(); c.moveTo(X(vx), m.t); c.lineTo(X(vx), h - m.b); c.moveTo(m.l, Y(vy)); c.lineTo(w - m.r, Y(vy)); c.stroke();
+    c.textAlign = "center"; c.fillText(people(lx ? 10 ** vx : vx).replace(" m", "m"), X(vx), h - m.b + 14);
+    c.textAlign = "right"; c.fillText(people(ly ? 10 ** vy : vy).replace(" m", "m"), m.l - 6, Y(vy) + 3);
+  }
+  c.fillStyle = "#ece5d3"; c.font = "11px Inter, sans-serif"; c.textAlign = "center";
+  c.fillText(E.cols[st.x] + (lx ? " (log)" : ""), (m.l + w - m.r) / 2, h - 6);
+  c.save(); c.translate(12, (m.t + h - m.b) / 2); c.rotate(-Math.PI / 2); c.fillText(E.cols[st.y] + (ly ? " (log)" : ""), 0, 0); c.restore();
+  scatterPts = [];
+  rows.forEach((r, k) => {
+    const px = X(xs[k]), py = Y(ys[k]);
+    const civR = civByIso[r.iso] || r;
+    c.fillStyle = REGION_C[civR.au_region] || "#ccc"; c.globalAlpha = st.set === "civs" ? .9 : .65;
+    c.beginPath(); c.arc(px, py, st.set === "civs" ? 5 : 3, 0, 7); c.fill(); c.globalAlpha = 1;
+    if (st.set === "civs") { c.fillStyle = "#ece5d3"; c.font = "10px Inter, sans-serif"; c.textAlign = "left"; c.fillText(r.iso, px + 6, py + 3); }
+    scatterPts.push([px, py, r]);
+  });
+  // correlation
+  const n = rows.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0; for (let k = 0; k < n; k++) { sxy += (xs[k] - mx) * (ys[k] - my); sxx += (xs[k] - mx) ** 2; syy += (ys[k] - my) ** 2; }
+  $("#exNote").innerHTML = `${n} ${st.set} with both values · Pearson r = ${(sxy / Math.sqrt(sxx * syy)).toFixed(2)}${lx || ly ? " (on log axes)" : ""} · colours = AU region: ${Object.entries(REGION_C).map(([k, v]) => `<span style="color:${v}">${k}</span>`).join(" ")}`;
+  cv.onmousemove = e => { const b = cv.getBoundingClientRect(), hit = nearestPt(e.clientX - b.left, e.clientY - b.top); const tp = $("#tip"); if (hit) { tp.hidden = false; tp.style.left = e.clientX + 12 + "px"; tp.style.top = e.clientY + 12 + "px"; tp.innerHTML = `<b>${esc(E.name(hit))}</b><br>${esc(E.cols[st.x])}: ${fmt(hit[st.x], 1)}<br>${esc(E.cols[st.y])}: ${fmt(hit[st.y], 1)}`; } else tp.hidden = true; };
+  cv.onmouseleave = () => $("#tip").hidden = true;
+  cv.onclick = e => { const b = cv.getBoundingClientRect(), hit = nearestPt(e.clientX - b.left, e.clientY - b.top); if (hit) { $("#tip").hidden = true; goRow(hit); } };
+}
+function nearestPt(x, y) { let best = null, bd = 100; for (const [px, py, r] of scatterPts) { const d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; best = r; } } return best; }
+function drawTable() {
+  const st = expState, E = EXP[st.set];
+  const cols = [st.sort, st.x, st.y].filter((v, k, a) => a.indexOf(v) === k);
+  const rows = [...E.rows()].sort((a, b) => ((b[st.sort] ?? -Infinity) - (a[st.sort] ?? -Infinity)) * -st.dir);
+  $("#exTable").innerHTML = `<thead><tr><th>#</th><th>Name</th>${cols.map(k => `<th data-k="${k}">${esc(E.cols[k])}${k === st.sort ? (st.dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("")}</tr></thead>
+    <tbody>${rows.slice(0, 400).map((r, k) => `<tr data-k="${k}"><td class="n">${k + 1}</td><td>${esc(E.name(r))}</td>${cols.map(c => `<td class="n">${fmt(r[c], 1)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  $("#exTable").querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; st.dir = st.sort === k ? -st.dir : -1; st.sort = k; drawTable(); });
+  $("#exTable").querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => goRow(rows[+tr.dataset.k]));
+}
+
+// ------------------------------------------------------------------ interaction
+function flyTo(x, y, s) { view.cx = x; view.cy = y; view.s = Math.max(view.s, s); draw(); }
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * DPR; canvas.height = H * DPR; draw();
+}
+function fit() {
+  const sw = W / (BB[2] - BB[0]), sh = (H - 120) / (BB[3] - BB[1]);
+  view.s = Math.min(sw, sh) * 0.95; view.cx = (BB[0] + BB[2]) / 2 + (W > 900 ? 600 : 0) / view.s * 0.3; view.cy = (BB[1] + BB[3]) / 2 - 20 / view.s;
+}
+const pointers = new Map(); let moved = false, pinch0 = null;
+canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); moved = false; canvas.classList.add("drag"); if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: view.s }; } });
+canvas.addEventListener("pointermove", e => {
+  if (!pointers.has(e.pointerId)) { hover(e); return; }
+  const p = pointers.get(e.pointerId), dx = e.clientX - p[0], dy = e.clientY - p[1];
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size === 2 && pinch0) { const [a, b] = [...pointers.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, pinch0.s * d / pinch0.d / view.s); moved = true; return; }
+  if (Math.abs(dx) + Math.abs(dy) > 1) moved = true;
+  view.cx -= dx / view.s; view.cy += dy / view.s; draw();
+});
+const up = e => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch0 = null; canvas.classList.remove("drag");
+  if (!moved && e.type === "pointerup") { const [x, y] = toWorld(e.clientX, e.clientY); const i = hexAt(x, y); select(i ?? null); } };
+canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
+canvas.addEventListener("wheel", e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+function zoomAt(px, py, f) {
+  const [wx, wy] = toWorld(px, py);
+  view.s = Math.max(0.03, Math.min(6, view.s * f));
+  view.cx = wx - (px - W / 2) / view.s; view.cy = wy + (py - H / 2) / view.s; draw();
+}
+function hover(e) {
+  const tp = $("#tip");
+  if (e.pointerType !== "mouse") return;
+  const [x, y] = toWorld(e.clientX, e.clientY), i = hexAt(x, y);
+  if (i == null) { tp.hidden = true; return; }
+  const ct = cityByHex.get(i);
+  let v = "";
+  if (!curLens.cat) { const val = curLens.val(i); v = `<br>${esc(curLens.name)}: <b>${val == null ? "no data" : fmt(val, 1) + esc(curLens.unit)}</b>`; }
+  tp.innerHTML = `<b>${esc(ct ? ct.name : META.terrain[HEX.t[i]])}</b> · ${esc(civ(i).name)}<br><span style="color:var(--muted)">${esc(reg(i)?.name || "")}</span>${v}`;
+  tp.style.left = e.clientX + 14 + "px"; tp.style.top = e.clientY + 14 + "px"; tp.hidden = false;
+}
+canvas.addEventListener("pointerleave", () => $("#tip").hidden = true);
+window.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#modal").hidden) closeModal(); else select(null); } });
+
+// ------------------------------------------------------------------ boot
+async function boot() {
+  const get = f => fetch("data/" + f).then(r => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
+  [META, HEX, CIVS, REGS, CITIES, PTS, SOURCES] = await Promise.all(["meta.json", "hexes.json", "countries.json", "regions.json", "cities.json", "points.json", "sources.json"].map(get));
+  N = HEX.n; D = META.spacing_km;
+  HX = new Float32Array(N); HY = new Float32Array(N); keyToHex = new Map();
+  BB = [Infinity, Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < N; i++) {
+    HX[i] = D * (HEX.q[i] + HEX.r[i] / 2); HY[i] = D * S3 / 2 * HEX.r[i];
+    keyToHex.set(HEX.q[i] * 100000 + HEX.r[i], i);
+    BB[0] = Math.min(BB[0], HX[i] - D); BB[1] = Math.min(BB[1], HY[i] - D); BB[2] = Math.max(BB[2], HX[i] + D); BB[3] = Math.max(BB[3], HY[i] + D);
+  }
+  REGS.forEach(r => regById[r.id] = r);
+  CIVS.forEach(c => civByIso[c.iso] = c);
+  CITIES.forEach(c => { if (!cityByHex.has(c.h)) cityByHex.set(c.h, c); });
+  politicalColors(); buildBorders();
+  LENSES = buildLenses();
+  const groups = [...new Set(LENSES.map(l => l.group))];
+  $("#lens").innerHTML = groups.map(g => `<optgroup label="${g}">${LENSES.filter(l => l.group === g).map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join("")}</optgroup>`).join("");
+  $("#rec").innerHTML = Object.keys(META.recs).map(k => `<option>${k}</option>`).join("");
+  let start = "terrain";
+  try { start = localStorage.getItem("afciv-lens") || start; } catch (e) { /* storage unavailable */ }
+  if (!LENSES.find(l => l.id === start)) start = "terrain";
+  $("#lens").value = start; curLens = LENSES.find(l => l.id === start);
+  $("#lens").onchange = e => { curLens = LENSES.find(l => l.id === e.target.value); $("#recCtl").hidden = curLens.id !== "blocs"; renderLegend(); draw(); try { localStorage.setItem("afciv-lens", curLens.id); } catch (er) { /* ignore */ } };
+  $("#recCtl").hidden = curLens.id !== "blocs";
+  $("#rec").onchange = () => { renderLegend(); draw(); };
+  $("#places").innerHTML = [...CIVS.map(c => c.name), ...CITIES.map(c => c.name + ", " + civByIso[c.iso].name)].map(s => `<option value="${esc(s)}">`).join("");
+  $("#search").onchange = e => {
+    const v = e.target.value.toLowerCase();
+    const ct = CITIES.find(c => (c.name + ", " + civByIso[c.iso].name).toLowerCase() === v) || CITIES.find(c => c.name.toLowerCase() === v);
+    if (ct) { flyTo(ct.x, ct.y, 0.8); select(ct.h, "city"); return; }
+    const cv = CIVS.find(c => c.name.toLowerCase() === v);
+    if (cv) { expState.set = "civs"; goRow(cv); }
+  };
+  $("#openAdvisors").onclick = () => openAdvisors();
+  $("#openWonders").onclick = openWonders;
+  $("#openExplorer").onclick = openExplorer;
+  $("#openSources").onclick = openSources;
+  $("#closeInspector").onclick = () => select(null);
+  $("#legendToggle").onclick = () => $("#legend").classList.toggle("collapsed");
+  if (window.innerWidth < 760) $("#legend").classList.add("collapsed");
+  renderLegend(); renderLayers();
+  W = window.innerWidth; H = window.innerHeight; fit(); resize();
+  window.addEventListener("resize", resize);
+  // open on Lagos so the first frame shows a working city view
+  const lagos = CITIES.find(c => c.name === "Lagos");
+  if (lagos && window.innerWidth > 760) select(lagos.h, "city");
+  $("#loading").hidden = true;
+}
+boot().catch(err => { $("#loading").textContent = "Could not load map data: " + err.message; });
+</script>
