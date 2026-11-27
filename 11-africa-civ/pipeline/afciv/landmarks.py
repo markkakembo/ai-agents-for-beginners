@@ -21,6 +21,45 @@ from .agent import Agent, LEDGER, RAW, SourceRecord, http_get
 from .cartographer import D, FWD
 from .config import BBOX, COUNTRIES
 
+WATER_ABOUT = {
+    "Atlantic Ocean": "The world's second-largest ocean. It washes Africa's whole west coast, from Morocco to the Cape of Good Hope.",
+    "Indian Ocean": "The world's third-largest ocean. It washes East Africa from Somalia to South Africa; monsoon winds carried trade between Swahili ports, Arabia and India for centuries.",
+    "Southern Ocean": "The ocean that circles Antarctica, south of 60°S.",
+    "South Atlantic Ocean": "The southern half of the Atlantic, between Africa and South America.",
+    "North Atlantic Ocean": "The northern half of the Atlantic, between Africa and Europe on one side and the Americas on the other.",
+    "Mediterranean Sea": "The sea between Africa and Europe. It meets the Atlantic at the Strait of Gibraltar and the Red Sea through Egypt's Suez Canal.",
+    "Red Sea": "A narrow sea between Africa and Arabia, opened by the same rifting that formed the Great Rift Valley. Ships between Europe and Asia pass through it.",
+    "Gulf of Aden": "The arm of the sea between Somalia and Yemen that joins the Red Sea to the Arabian Sea; one of the world's busiest shipping lanes.",
+    "Gulf of Guinea": "The great bend of West Africa's coast, from Liberia to Gabon. It holds large offshore oil and gas fields.",
+    "Mozambique Channel": "The stretch of the Indian Ocean between Mozambique and Madagascar.",
+    "Arabian Sea": "The north-western part of the Indian Ocean, between Arabia and India.",
+    "Persian Gulf": "A shallow sea between Iran and the Arabian Peninsula, rich in oil.",
+    "Gulf of Oman": "The channel that links the Arabian Sea to the Persian Gulf.",
+    "Black Sea": "An inland sea between south-eastern Europe and Turkey.",
+    "Caspian Sea": "The world's largest lake by area, between Europe and Asia.",
+    "Strait of Gibraltar": "A narrow channel, about 14 km at its tightest, between Morocco and Spain. It is the only natural link between the Mediterranean and the Atlantic.",
+    "Bab-el-Mandeb": "The strait, about 30 km wide, between Djibouti/Eritrea and Yemen that joins the Red Sea to the Gulf of Aden.",
+    "Gulf of Suez": "The northern finger of the Red Sea that leads to the Suez Canal.",
+    "Gulf of Aqaba": "The north-eastern finger of the Red Sea, between Egypt's Sinai and Saudi Arabia.",
+    "Gulf of Sidra": "A wide bay on Libya's Mediterranean coast.",
+    "Gulf of Gabès": "A shallow bay on Tunisia's Mediterranean coast.",
+    "Bight of Benin": "The part of the Gulf of Guinea off Togo, Benin and western Nigeria.",
+    "Bight of Biafra": "The part of the Gulf of Guinea off eastern Nigeria, Cameroon and Equatorial Guinea; also called the Bight of Bonny.",
+    "Alboran Sea": "The westernmost part of the Mediterranean, between Morocco and Spain.",
+    "Ionian Sea": "The part of the Mediterranean between Italy, Greece and Libya.",
+    "Tyrrhenian Sea": "The part of the Mediterranean west of Italy.",
+    "Adriatic Sea": "The arm of the Mediterranean between Italy and the Balkans.",
+    "Aegean Sea": "The arm of the Mediterranean between Greece and Turkey.",
+    "Balearic Sea": "The part of the Mediterranean around Spain's Balearic Islands.",
+    "Laccadive Sea": "The part of the Indian Ocean off south-west India and the Maldives.",
+}
+WATER_ANCHOR = {"Atlantic Ocean": (-16.0, 2.0), "South Atlantic Ocean": (-8.0, -22.0), "North Atlantic Ocean": (-24.0, 26.0),
+                "Indian Ocean": (62.0, -12.0), "Mediterranean Sea": (18.0, 34.3)}
+WATER_EXTRA = {
+    "Bab-el-Mandeb": (43.35, 12.6, "The strait, about 30 km wide, between Djibouti and Eritrea on the African side and Yemen on the Arabian side; it joins the Red Sea to the Gulf of Aden."),
+    "Suez Canal": (32.35, 30.6, "A 193 km man-made waterway through Egypt, opened in 1869, joining the Mediterranean to the Red Sea."),
+}
+CONTINENT_LABELS = {"EUROPE": (14.0, 44.5), "ARABIAN PENINSULA": (45.5, 22.0), "MIDDLE EAST": (42.0, 33.5)}
 GREAT_LAKES = {"Lake Victoria", "Lake Tanganyika", "Lake Malawi", "Lake Turkana", "Lake Albert", "Lake Edward", "Lake Kivu"}
 HEX_KM2 = (3 ** 0.5 / 2) * (D / 1000) ** 2
 
@@ -46,7 +85,8 @@ class Geographer(Agent):
     makes = ("landmarks",)
 
     def run(self):
-        L = dict(rivers=self.rivers(), lakes=self.lakes(), rifts=self.rifts(), forests=self.forests(), hotspots=self.hotspots())
+        L = dict(rivers=self.rivers(), lakes=self.lakes(), rifts=self.rifts(), forests=self.forests(), hotspots=self.hotspots(),
+                 water=self.water(), neighbours=self.neighbours())
         self.bb["landmarks"] = L
         self.report.coverage = {k: len(v) for k, v in L.items()}
         return self.report
@@ -86,6 +126,62 @@ class Geographer(Agent):
                             rings=[flat(pl.exterior.coords) for pl in polys if pl.area > 20]))
         self.log(f"lakes: {len(out)} (Great Lakes: {sum(l['great'] for l in out)})")
         return out
+
+    # --------------------------------------------------------------- seas & oceans
+    def water(self):
+        """Ocean and sea names (Natural Earth marine areas) with a one-line plain description."""
+        out = []
+        seen = set()
+        for f in json.load(open(RAW / "ne_10m_geography_marine_polys.geojson"))["features"]:
+            p = f["properties"]
+            rank = p.get("scalerank")
+            rank = 9 if rank is None else rank
+            cls = (p.get("featurecla") or "").lower()
+            name = p.get("name") or ""
+            name = name.title() if name.isupper() else name
+            if not name or name in seen or rank > (6 if cls in ("strait", "channel") else 4):
+                continue
+            g = shape(f["geometry"])
+            clip = g.intersection(shape({"type": "Polygon", "coordinates": [[[-35, -45], [75, -45], [75, 46], [-35, 46], [-35, -45]]]}))
+            if clip.is_empty:
+                continue
+            pt = clip.representative_point() if name not in WATER_ANCHOR else None
+            lon, lat = WATER_ANCHOR.get(name, (pt.x if pt else 0, pt.y if pt else 0))
+            x, y = (v / 1000 for v in FWD.transform(lon, lat))
+            seen.add(name)
+            out.append(dict(name=name, kind=cls, rank=rank, x=round(float(x)), y=round(float(y)),
+                            about=WATER_ABOUT.get(name, f"A {cls or 'sea'} near Africa's coast.")))
+        for name, (lon, lat, about) in WATER_EXTRA.items():
+            x, y = (v / 1000 for v in FWD.transform(lon, lat))
+            out.append(dict(name=name, kind="canal" if "Canal" in name else "strait", rank=3, x=round(float(x)), y=round(float(y)), about=about))
+        self.log(f"water labels: {len(out)}")
+        return out
+
+    def neighbours(self):
+        """Land of the surrounding continents, drawn as quiet background."""
+        out = []
+        box = shape({"type": "Polygon", "coordinates": [[[-40, -48], [80, -48], [80, 52], [-40, 52], [-40, -48]]]})
+        for f in json.load(open(RAW / "ne_50m_admin_0_countries.geojson"))["features"]:
+            p = f["properties"]
+            if p.get("CONTINENT") == "Africa" or p.get("REGION_UN") == "Africa" or p.get("ADM0_A3") in ("ATF", "HMD", "IOA", "SHN"):
+                continue
+            g = shape(f["geometry"]).intersection(box)
+            if g.is_empty:
+                continue
+            gp = proj_km(g, 6)
+            polys = [pl for pl in (gp.geoms if hasattr(gp, "geoms") else [gp]) if pl.geom_type == "Polygon" and pl.area > 400]
+            if not polys:
+                continue
+            lx, ly = p.get("LABEL_X"), p.get("LABEL_Y")
+            x, y = (v / 1000 for v in FWD.transform(lx, ly)) if lx is not None else (polys[0].centroid.x, polys[0].centroid.y)
+            out.append(dict(name=p.get("NAME"), continent=p.get("CONTINENT"), x=round(float(x)), y=round(float(y)),
+                            area=round(sum(pl.area for pl in polys)), rings=[flat(pl.exterior.coords) for pl in polys]))
+        cont = []
+        for name, (lon, lat) in CONTINENT_LABELS.items():
+            x, y = (v / 1000 for v in FWD.transform(lon, lat))
+            cont.append(dict(name=name, x=round(float(x)), y=round(float(y))))
+        self.log(f"neighbouring countries drawn: {len(out)}")
+        return dict(countries=out, continents=cont)
 
     # --------------------------------------------------------------- rifts
     def rifts(self):
