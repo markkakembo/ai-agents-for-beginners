@@ -1,0 +1,567 @@
+0|Uma via navegável artificial de 193 km através do Egito, aberta em 1869, que liga o Mediterrâneo ao mar Vermelho.
+1|Uma baía perto da costa africana.
+2|Um golfo perto da costa africana.
+3|Um mapa dos 55 países africanos construído com dados reais, desenhado como um jogo de estratégia. Cada hexágono é uma casa de 25 km.
+4|Um canal estreito, com cerca de 14 km no ponto mais apertado, entre Marrocos e Espanha. É a única ligação natural entre o Mediterrâneo e o Atlântico.
+5|Um mar estreito entre a África e a Arábia, aberto pela mesma fenda que formou o Grande Vale do Rift. Os navios entre a Europa e a Ásia passam por ele.
+6|Um mar pouco profundo entre o Irão e a Península Arábica, rico em petróleo.
+7|Amostra pequena: use como estimativa aproximada.
+8|Um estreito perto da costa africana.
+9|Inquérito de Indicadores de SIDA
+10|PENÍNSULA ARÁBICA
+11|Sobre
+12|Síndrome da imunodeficiência adquirida (SIDA)
+13|Mar Adriático
+14|Adultos a viver com VIH
+15|Conselheiros
+16|Mar Egeu
+17|África em dados reais · todos os 55 países
+18|Zona de Comércio Livre Continental Africana: o acordo que cria um mercado único em África
+19|Grandes Lagos africanos
+20|Regiões da União Africana
+21|União Africana: a união dos 55 Estados africanos
+22|Inquérito Afrobarómetro, ronda 10 (2024–25)
+23|Inquérito Afrobarómetro, ronda 9 (2021–23)
+24|Idade 0–14 %
+25|Agente
+26|Agricultura
+27|Agricultura % do PIB
+28|Conselheiro agrícola
+29|Aeroportos
+30|Aeroportos a menos de 40 km
+31|Aeroportos · portos
+32|Aliança dos Estados do Sahel (Burkina Faso, Mali, Níger)
+33|Um mar interior entre o sudeste da Europa e a Turquia.
+34|União do Magrebe Árabe
+35|Mar Arábico
+36|Área
+37|Área km²
+38|Armed Conflict Location & Event Data: um projeto que regista a violência política
+39|Rendimento médio
+40|Rendimento médio por pessoa
+41|Número médio de filhos que uma mulher tem ao longo da vida.
+42|Bab-el-Mandeb
+43|Mar Balear
+44|Baía
+45|Golfo da Biscaia
+46|Redes mosquiteiras % (DHS)
+47|Grandes sismos
+48|Mar Negro
+49|Bloco
+50|Fronteiras
+51|Bósforo
+52|Área construída %
+53|Canal
+54|Mar Cáspio
+55|Católico
+56|Católicos
+57|Censo vs ONU %
+58|Censo vs estimativa da ONU
+59|Centro
+60|África Central
+61|Canal
+62|Mortes de crianças
+63|Atraso de crescimento infantil
+64|Vacinação infantil
+65|Crianças com malária
+66|Filhos por mulher
+67|Crianças que morrem antes dos cinco anos, por 1000 nascimentos.
+68|Cólera
+69|Casos de cólera 2020–24
+70|Casos de cólera comunicados à OMS em 2020–2024, por 100 000 habitantes.
+71|Escolha a sua língua no topo. As traduções são feitas por IA; os nomes de lugares e as notas das fontes ficam em inglês.
+72|Cristão
+73|Cristãos % (Afrobarómetro)
+74|Cristãos 60–80%
+75|Cristãos ≥80%
+76|Cristãos
+77|Cidades
+78|Cidade
+79|Clique num ponto ou linha para o ver no mapa.
+80|Centros de saúde por 100 000 habitantes
+81|Centros de saúde a menos de 20 km
+82|História colonial
+83|Nome da colónia
+84|Mercado Comum da África Oriental e Austral
+85|Comunidade dos Estados Sahelo-Saarianos
+86|Comparar
+87|Casos confirmados de mpox desde 2022, por milhão de habitantes.
+88|Mortes em conflitos
+89|Mortes em conflitos (12 meses)
+90|Mortes em conflitos na região
+91|Eventos de conflito
+92|Casas contíguas onde os satélites veem pelo menos metade de cobertura arbórea.
+93|Casas contíguas com mais de 300 pessoas por km².
+94|Países
+95|Países e política
+96|País
+97|Ficha do país
+98|Bandeiras
+99|Contagem nacional mais recente
+100|Risco de crise
+101|Terra cultivada %
+102|Zonas superlotadas
+103|Maravilha cultural
+104|Cultura
+105|Conselheiro cultural
+106|As casas mais escuras são colinas. Um tom azul marca um vale de rio.
+107|Dados:
+108|Mortes em conflitos
+109|Inquéritos Demográficos e de Saúde: grandes inquéritos aos agregados familiares feitos pelos institutos nacionais de estatística
+110|Zonas densas · ≥300 pessoas/km², ≥1,5 milhões de pessoas
+111|Densidade /km²
+112|Deserto
+113|Deserto %
+114|Diáspora
+115|Diáspora % da pop.
+116|Diáspora (emigrantes)
+117|Diplomacia
+118|Conselheiro diplomático
+119|Surtos de doenças
+120|Bairros
+121|Dominante / monopólio
+122|EUROPA
+123|Cada cor é um país; países vizinhos têm sempre cores diferentes.
+124|Sismos
+125|Sismos de magnitude 4,5 ou mais
+126|Sismos de magnitude 6 ou mais
+127|Sismos a menos de 100 km
+128|Leste
+129|África Oriental
+130|Comunidade da África Oriental
+131|Ébola
+132|Surtos de ébola
+133|Conselheiro económico
+134|Comunidade Económica dos Estados da África Central
+135|Comunidade Económica dos Estados da África Ocidental
+136|Crescimento económico
+137|Economia (PIB)
+138|Economia por local
+139|Eletricidade % (DHS)
+140|Acesso à eletricidade
+141|Acesso à eletricidade %
+142|Eletricidade em casa (inquérito)
+143|Altitude m
+144|Conselheiro de energia e indústria
+145|Energia e indústria
+146|Economia estimada
+147|Valor estimado produzido em cada casa: o PIB do país repartido pelo local onde as pessoas vivem.
+148|Ethnic Power Relations: uma base de dados de grupos étnicos e do seu acesso ao governo
+149|Diversidade étnica (Afrobarómetro)
+150|Grupos étnicos (EPR)
+151|Grupos étnicos a que as pessoas dizem pertencer
+152|Territórios étnicos
+153|Mistura étnica
+154|Mistura étnica: {p}% de probabilidade de duas pessoas escolhidas ao acaso pertencerem a grupos diferentes.
+155|Centro Comum de Investigação da Comissão Europeia
+156|Agência Espacial Europeia
+157|Extra
+158|Pobreza extrema
+159|Unidades /100 000
+160|Religião
+161|Conselheiro religioso
+162|Terra cultivada
+163|Território da Capital Federal (Abuja)
+164|Fecundidade
+165|Fecundidade (DHS)
+166|Procurar uma cidade ou país
+167|Primeiro chefe de Estado
+168|Planícies aluviais
+169|Tradicional e outras
+170|Comida
+171|A Comida vem das terras cultivadas e dos rios, a Produção das centrais elétricas e minas, o Ouro é a economia estimada em milhões de dólares, a Ciência vem das universidades e da investigação, e a Cultura dos sítios do Património Mundial.
+172|Floresta
+173|Floresta %
+174|Blocos florestais · cobertura arbórea ≥50%, ≥65 000 km²
+175|Cobertura florestal
+176|Cobertura florestal %
+177|Florestas
+178|Acordo de comércio livre
+179|Zona de comércio livre (ZCLCA)
+180|De
+181|Segundo um inquérito Afrobarómetro a {n} pessoas em {r}, os valores podem variar cerca de ±{m} pontos.
+182|Totalmente vacinados % (DHS)
+183|PIB (US$)
+184|Crescimento do PIB %
+185|Previsão de crescimento do PIB 2026–28
+186|PIB per capita (PPC)
+187|Pontuações do jogo explicadas
+188|Pontuação de produção ao estilo do jogo, a partir das centrais elétricas e grandes jazidas minerais de cada casa.
+189|Genocídios
+190|Perspetivas Económicas Globais (previsões do Banco Mundial)
+191|Base de dados mundial de centrais elétricas
+192|Ouro
+193|Os anéis dourados marcam as capitais. O número no emblema de uma cidade conta os seus bairros especiais (portos, universidades, aeroportos…).
+194|Golfo de Leão
+195|Pradaria
+196|Grande barragem
+197|Grande lago
+198|Grande biblioteca
+199|Grande mina
+200|Grande pico
+201|Grandes rios
+202|Produto Interno Bruto: o valor de tudo o que uma economia produz num ano
+203|Golfo
+204|Golfo de Áden
+205|Golfo da Guiné
+206|Golfo de Kutch
+207|Golfo de Omã
+208|VIH
+209|VIH homens % (DHS)
+210|Prevalência do VIH %
+211|VIH mulheres % (DHS)
+212|Chefes de Estado (número)
+213|Saúde
+214|Saúde e condições de vida
+215|Conselheiro de saúde
+216|Unidades de saúde
+217|Ouvir os conselheiros
+218|Altitude acima do nível do mar
+219|High Resolution Settlement Layer: um mapa por satélite de onde as pessoas vivem
+220|História
+221|Terras de origem dos grupos étnicos politicamente importantes, coloridas pelo seu acesso ao poder.
+222|Casas com eletricidade
+223|Inquéritos aos agregados (DHS)
+224|Densidade populacional
+225|Quantas pessoas vivem em cada quilómetro quadrado. Mais claro significa mais povoado.
+226|Quantos anos um recém-nascido pode esperar viver.
+227|Quão misturada é cada região: 0 significa um só grupo étnico, perto de 1 muitos grupos.
+228|Quanto a economia cresceu no último ano. Verde: a crescer; vermelho: a encolher.
+229|Como se ganha a vida em
+230|Compara a contagem mais recente do país com a estimativa da ONU para 2024. Vermelho: o país conta menos pessoas; verde: mais.
+231|Vírus da imunodeficiência humana, o vírus que causa a SIDA
+232|Humanitarian Data Exchange (plataforma de dados humanitários)
+233|Índice Ibrahim de Governação Africana
+234|Pontuação do índice Ibrahim em 100. Mais alta significa melhor segurança, direitos, oportunidades económicas e desenvolvimento humano.
+235|Governação (Ibrahim)
+236|Água melhorada % (DHS)
+237|Independência
+238|Ano da independência
+239|Índice de Gestão de Riscos: um índice UE–ONU de risco de crise
+240|Oceano Índico
+241|Indústria
+242|Rede mosquiteira tratada com inseticida
+243|Autoridade Intergovernamental para o Desenvolvimento (Corno de África)
+244|Organização Internacional do Trabalho
+245|Dólares internacionais: dólares americanos ajustados aos preços locais
+246|Internet %
+247|Uso da internet
+248|Mar Jónico
+249|Irrelevante / outro
+250|Função
+251|Instituto Queniano de Investigação Médica
+252|Mar das Laquedivas
+253|Lago
+254|Lagos
+255|Terreno
+256|Terra e natureza
+257|Paisagem
+258|Línguas
+259|Peso do maior grupo
+260|Dirigentes
+261|Educação e ciência
+262|Esperança de vida
+263|Terras baixas a verde, terras altas a castanho, picos a branco.
+264|MÉDIO ORIENTE
+265|Religião principal (todo o país)
+266|Religião principal por região
+267|Grandes jazidas
+268|Grandes jazidas minerais
+269|Malária
+270|Malária (testes em crianças)
+271|Malaria Atlas Project
+272|Inquérito de Indicadores de Malária
+273|Malária TDR+ % (DHS)
+274|Taxa de parasitas da malária %
+275|Mangal
+276|Indústria transformadora % do PIB
+277|Pântano
+278|Mar Mediterrâneo
+279|Megawatt: uma unidade de capacidade das centrais elétricas
+280|Membro de
+281|Defesa
+282|Gastos militares % do PIB
+283|Minerais a menos de 75 km
+284|Minas
+285|Misto
+286|Misto (<60%)
+287|PIB estimado (M US$)
+288|Dinheiro e trabalho
+289|Redes mosquiteiras
+290|Montanhas
+291|Mover e ampliar: arraste o mapa; use a roda ou o gesto de pinça para ampliar.
+292|Canal de Moçambique
+293|Mpox
+294|Casos de mpox
+295|Casos de mpox desde 2022
+296|Muçulmano
+297|Muçulmanos % (Afrobarómetro)
+298|Muçulmanos 60–80%
+299|Muçulmanos ≥80%
+300|Muçulmanos
+301|Nome e contorno: Natural Earth.
+302|Nome na independência
+303|Dados nacionais da Organização Internacional do Trabalho; poucas cidades africanas publicam os seus.
+304|Instituto nacional de estatística
+305|Maravilha natural
+306|Natureza
+307|Terras vizinhas
+308|Novos casos de TB
+309|Novos casos de tuberculose (TB) por ano por 100 000 habitantes.
+310|Nove conselheiros informam-no em linguagem simples. A etiqueta depois de cada frase indica a origem do número.
+311|Sem dados para este local
+312|Sem religião
+313|Norte
+314|Norte de África
+315|Oceano Atlântico Norte
+316|Não membro
+317|Número de surtos de ébola desde 1976. Ative a camada Ébola para ver onde ocorreram.
+318|Oceano
+319|Oceanos e mares
+320|No mapa
+321|Outro
+322|Outro cristão / não especificado
+323|Our World in Data
+324|Contagem nacional vs ONU
+325|Artigos 2025
+326|Via
+327|Pessoas
+328|Pessoas (estimativa da ONU, 2024)
+329|Pessoas mortas em violência política nos últimos 12 meses, por 100 000 habitantes.
+330|Povos e línguas
+331|Golfo Pérsico
+332|Escolha uma comunidade económica regional (CER) para ver os seus países membros.
+333|Escolher o que ver: use «Mostrar» no topo (população, dinheiro, saúde, religião, paisagem…).
+334|Planícies
+335|Violência política, últimos 12 meses
+336|Quinto mais pobre % (DHS)
+337|Agregados mais pobres
+338|Variação da pop. até 2050 %
+339|População
+340|População 2050
+341|Pobreza %
+342|Eletricidade MW
+343|Centrais elétricas
+344|Centrais e minas
+345|Centrais MW
+346|Capacidade das centrais
+347|Centrais a menos de 60 km
+348|Sem poder / discriminado
+349|Produz
+350|Produção
+351|Projeções
+352|Protestante e evangélico
+353|Centros de saúde e hospitais públicos
+354|Unidades de saúde públicas por cada 100 000 habitantes (apenas África Subsariana).
+355|Paridade do poder de compra: dinheiro ajustado aos preços locais para comparar níveis de vida com justiça
+356|Sismos M4.5+
+357|Qualidade da governação
+358|Qualidade da governação (em 100)
+359|Floresta tropical
+360|Teste de diagnóstico rápido: um teste de malária com picada no dedo
+361|Mar Vermelho
+362|Comunidades Económicas Regionais: blocos comerciais regionais reconhecidos pela União Africana
+363|Comunidade Económica Regional: um bloco comercial regional reconhecido pela União Africana
+364|Religião e grupos étnicos aqui
+365|Religião e etnia
+366|Religiões
+367|Remessas US$
+368|Remessas recebidas
+369|Citações de investigação
+370|Produção científica
+371|Artigos científicos em 2025
+372|Rendas de recursos % do PIB
+373|Vale do Rift
+374|Vales do Rift
+375|Risco de crise humanitária de 0 a 10, combinando perigos, vulnerabilidade e capacidade de resposta.
+376|Riscos e conflitos
+377|Rio
+378|Rios
+379|Regras
+380|Água potável segura
+381|República Árabe Saaraui Democrática (Saara Ocidental)
+382|Ciência
+383|Conselheiro científico
+384|Artigos científicos por milhão de habitantes em 2025.
+385|Mar
+386|Portos
+387|Conselheiro de segurança
+388|Autoexclusão
+389|Parceiro principal ou secundário
+390|Serviços
+391|Proporção que segue religiões africanas tradicionais, por região.
+392|Proporção de adultos de 15–49 anos a viver com VIH. Valores de inquéritos regionais quando existem; valores nacionais nos restantes.
+393|Proporção de crianças de 2–10 anos com o parasita mais mortal da malária (Plasmodium falciparum)
+394|Proporção de crianças de 2–10 anos com o parasita da malária, estimada a cada 5 km pelo Malaria Atlas Project.
+395|Proporção de crianças que receberam todas as vacinas básicas.
+396|Proporção de crianças com teste positivo para malária num inquérito aos agregados.
+397|Proporção de cada casa coberta por culturas, vista por satélite.
+398|Proporção de cada casa coberta por árvores, vista por satélite.
+399|Proporção de agregados com pelo menos uma rede mosquiteira tratada.
+400|Proporção de pessoas de cada região que pertencem ao seu maior grupo étnico.
+401|Proporção de pessoas no quinto mais pobre dos agregados do seu país.
+402|Proporção de pessoas que vivem numa casa com eletricidade.
+403|Proporção de pessoas que vivem com menos de 2,15 $ por dia.
+404|Proporção de pessoas que usam uma fonte de água protegida.
+405|Proporção de católicos, por região.
+406|Proporção de cristãos, por região.
+407|Proporção de muçulmanos, por região.
+408|Proporção de pessoas que usam a internet.
+409|Proporção de pessoas com eletricidade em casa.
+410|Proporção da população com menos de 15 anos.
+411|Proporção de mulheres que têm telemóvel.
+412|Proporção de mulheres com pelo menos algum ensino secundário.
+413|Proporção de crianças pequenas demasiado baixas para a idade, sinal de desnutrição prolongada.
+414|Siglas usadas neste mapa
+415|Mostrar
+416|Neve
+417|Oceano Atlântico Sul
+418|Sul
+419|África Austral
+420|Comunidade de Desenvolvimento da África Austral
+421|Quilómetro quadrado
+422|Começar a explorar
+423|Estreito
+424|Estreito de Gibraltar
+425|Força dos sismos registados desde 1975. Mais claro significa mais energia sísmica.
+426|Estudantes em universidades e institutos, comparados com o número de jovens adultos.
+427|Atraso de crescimento % (DHS)
+428|Canal do Suez
+429|Instituto Federal Suíço de Tecnologia de Zurique
+430|TB /100 000
+431|Toque em qualquer local para factos simples. Toque num mar para conhecer a sua história.
+432|Terawatt-hora: mil milhões de quilowatts-hora de eletricidade
+433|Terreno
+434|Inscrição no ensino superior %
+435|A UA agrupa os seus membros em cinco regiões: Norte, Oeste, Centro, Leste e Austral.
+436|O braço do Mediterrâneo entre a Grécia e a Turquia.
+437|O braço do Mediterrâneo entre a Itália e os Balcãs.
+438|O braço de mar entre a Somália e o Iémen que liga o mar Vermelho ao mar Arábico; uma das rotas marítimas mais movimentadas do mundo.
+439|O canal que liga o mar Arábico ao golfo Pérsico.
+440|A grande curva da costa da África Ocidental, da Libéria ao Gabão. Tem grandes campos de petróleo e gás no mar.
+441|A maior religião de cada país (Pew Research Center, 2020). Para ver por região, consulte Religião e etnia.
+442|A maior religião de cada região, segundo os inquéritos do Afrobarómetro.
+443|A versão cartográfica de Ethnic Power Relations
+444|A parte noroeste do oceano Índico, entre a Arábia e a Índia.
+445|A metade norte do Atlântico, entre África e Europa de um lado e as Américas do outro.
+446|O orquestrador ordena os agentes pelo que cada um precisa e produz, fá-los trabalhar num quadro partilhado e só publica se o verificador aprovar.
+447|A parte do oceano Índico ao largo do sudoeste da Índia e das Maldivas.
+448|A parte do Mediterrâneo em torno das ilhas Baleares, em Espanha.
+449|A parte do Mediterrâneo entre a Itália, a Grécia e a Líbia.
+450|A parte do Mediterrâneo a oeste da Itália.
+451|O mar entre África e a Europa. Liga-se ao Atlântico no estreito de Gibraltar e ao mar Vermelho pelo canal do Suez, no Egito.
+452|O enquadramento
+453|A metade sul do Atlântico, entre África e a América do Sul.
+454|O estreito, com cerca de 30 km de largura, entre o Djibuti e a Eritreia do lado africano e o Iémen do lado árabe; liga o mar Vermelho ao golfo de Áden.
+455|A extensão do oceano Índico entre Moçambique e Madagáscar.
+456|O maior lago do mundo em área, entre a Europa e a Ásia.
+457|O terceiro maior oceano do mundo. Banha a África Oriental da Somália à África do Sul; os ventos de monção levaram durante séculos o comércio entre os portos suaílis, a Arábia e a Índia.
+458|Este local
+459|Esta casa tem:
+460|Tempo
+461|Principais destinos
+462|Blocos comerciais
+463|Tradicional
+464|Religião tradicional
+465|Religião tradicional % (Afrobarómetro)
+466|Tradicional ≥30%
+467|Tuberculose
+468|Tuberculose, uma doença pulmonar bacteriana
+469|Mar Tirreno
+470|Índice de cobertura universal de saúde
+471|Departamento dos Assuntos Económicos e Sociais da ONU
+472|Organização das Nações Unidas para a Educação, a Ciência e a Cultura
+473|Gabinete da ONU para a Coordenação dos Assuntos Humanitários
+474|Centros de Controlo e Prevenção de Doenças dos EUA
+475|Proporção com menos de 15 anos
+476|Mortalidade antes dos 5 anos
+477|Mortalidade antes dos 5 anos (DHS)
+478|As siglas sublinhadas (como GDP/PIB) explicam-se quando toca ou passa o cursor. Cada número indica a sua fonte em Sobre.
+479|Nações Unidas
+480|Serviço Geológico dos Estados Unidos
+481|Cobertura universal de saúde: até que ponto os serviços de saúde essenciais chegam a todos
+482|Universidades
+483|Universidades e investigação
+484|Inscrição no ensino superior
+485|Urbano %
+486|Proporção urbana
+487|Área urbana
+488|Valor produzido por pessoa por ano, ajustado aos preços locais (PPC).
+489|Avisos do verificador
+490|Bem-vindo ao Ubuntu Atlas
+491|Oeste
+492|África Ocidental
+493|O que torna este mapa diferente
+494|Como a terra é vista do espaço: deserto, pradaria, floresta, montanhas, lagos e cidades.
+495|Pelo que esta cidade é conhecida
+496|O que este mapa não sabe
+497|A posição de cada país na ZCLCA: membro pleno, ratificou, apenas assinou ou não assinou.
+498|Onde as pessoas se concentram, onde ficam as florestas, e as águas e fendas que moldam ambos. Toque num cartão para ir até lá.
+499|Mulheres com telemóvel % (DHS)
+500|Mulheres secundário+ % (DHS)
+501|Mulheres com telemóvel
+502|Escolaridade das mulheres
+503|Maravilhas
+504|Maravilhas próximas
+505|Maravilhas de África
+506|Indicadores de Desenvolvimento Mundial (Banco Mundial)
+507|Organização Mundial da Saúde
+508|Património Mundial
+509|Sítios do Património Mundial no mapa
+510|Perspetivas da População Mundial: as estimativas oficiais da ONU
+511|World Resources Institute
+512|Rendimentos
+513|Jovens
+514|uma grande jazida mineral
+515|um grande rio
+516|uma ferrovia
+517|um rio
+518|um porto
+519|um riacho
+520|por ano
+521|acima do nível do mar
+522|no estrangeiro
+523|agentes
+524|aeroporto
+525|quase vazio
+526|um aeroporto
+527|em resumo
+528|grande cidade comercial
+529|capital
+530|muito povoado
+531|mortes
+532|eventos
+533|terra cultivada
+534|floresta
+535|grupos
+536|chefes de governo
+537|chefes de Estado
+538|com colinas
+539|sítio histórico
+540|em
+541|independente desde {d}, de {p}
+542|línguas
+543|jazidas minerais
+544|moderadamente povoado
+545|nenhum registado
+546|não assinou
+547|pessoas vivem nesta casa de 25 km
+548|pessoas por km²
+549|centrais elétricas
+550|natureza protegida
+551|ratificou
+552|porto
+553|assinou
+554|fontes
+555|Estado parte
+556|pouco povoado
+557|blocos comerciais
+558|tipo de terreno
+559|universidades e investigação
+560|muito densamente povoado (cidade)
+561|maravilhas escolhidas por regras publicadas
+562|«Ficha do país» abre a história, os dirigentes, os povos, o futuro e a diáspora de qualquer país.
+563|Transição negociada
+564|Também:
+565|área metropolitana
+566|População {a} → {b} até 2050 ({c})

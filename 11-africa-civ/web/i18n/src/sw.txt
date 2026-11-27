@@ -1,0 +1,567 @@
+0|Njia ya maji iliyochimbwa yenye urefu wa km 193 kupitia Misri, ilifunguliwa mwaka 1869, inayounganisha Bahari ya Mediterania na Bahari ya Shamu.
+1|Ghuba ndogo karibu na pwani ya Afrika.
+2|Ghuba karibu na pwani ya Afrika.
+3|Ramani ya nchi zote 55 za Afrika iliyojengwa kwa data halisi, iliyochorwa kama mchezo wa mikakati. Kila pembesita ni kigae cha km 25.
+4|Mlango mwembamba wa bahari, karibu km 14 mahali pembamba zaidi, kati ya Moroko na Hispania. Ndio kiungo pekee cha asili kati ya Mediterania na Atlantiki.
+5|Bahari nyembamba kati ya Afrika na Arabia, iliyofunguliwa na mpasuko uleule uliounda Bonde Kuu la Ufa. Meli kati ya Ulaya na Asia hupita humo.
+6|Bahari isiyo na kina kati ya Iran na Rasi ya Arabia, yenye mafuta mengi.
+7|Sampuli ndogo, kwa hiyo ichukue kama makadirio tu.
+8|Mlango wa bahari karibu na pwani ya Afrika.
+9|Utafiti wa Viashiria vya UKIMWI
+10|RASI YA ARABIA
+11|Kuhusu
+12|Upungufu wa Kinga Mwilini (UKIMWI)
+13|Bahari ya Adriatiki
+14|Watu wazima wanaoishi na VVU
+15|Washauri
+16|Bahari ya Aegea
+17|Afrika kwa data halisi · nchi zote 55
+18|Eneo Huru la Biashara la Bara la Afrika: mkataba unaounda soko moja barani Afrika
+19|Maziwa Makuu ya Afrika
+20|Kanda za Umoja wa Afrika
+21|Umoja wa Afrika: umoja wa nchi zote 55 za Afrika
+22|Utafiti wa Afrobarometer, awamu ya 10 (2024–25)
+23|Utafiti wa Afrobarometer, awamu ya 9 (2021–23)
+24|Umri 0–14 %
+25|Wakala
+26|Kilimo
+27|Kilimo % ya Pato la Taifa
+28|Mshauri wa Kilimo
+29|Viwanja vya ndege
+30|Viwanja vya ndege ndani ya km 40
+31|Viwanja vya ndege · bandari
+32|Muungano wa Nchi za Sahel (Burkina Faso, Mali, Niger)
+33|Bahari ya ndani kati ya kusini-mashariki mwa Ulaya na Uturuki.
+34|Umoja wa Maghreb ya Kiarabu
+35|Bahari ya Arabia
+36|Eneo
+37|Eneo km²
+38|Armed Conflict Location & Event Data: mradi unaorekodi ghasia za kisiasa
+39|Wastani wa kipato
+40|Wastani wa kipato kwa mtu
+41|Wastani wa idadi ya watoto ambao mwanamke huzaa maishani mwake.
+42|Bab-el-Mandeb
+43|Bahari ya Balearic
+44|Hori
+45|Ghuba ya Biscay
+46|Vyandarua % (DHS)
+47|Matetemeko makubwa
+48|Bahari Nyeusi
+49|Jumuiya
+50|Mipaka
+51|Bosporus
+52|Maeneo yaliyojengwa %
+53|Mfereji
+54|Bahari ya Kaspi
+55|Mkatoliki
+56|Wakatoliki
+57|Sensa dhidi ya UN %
+58|Sensa dhidi ya makadirio ya UN
+59|Kati
+60|Afrika ya Kati
+61|Mfereji wa bahari
+62|Vifo vya watoto
+63|Udumavu wa watoto
+64|Chanjo za watoto
+65|Watoto wenye malaria
+66|Watoto kwa kila mwanamke
+67|Watoto wanaofariki kabla ya kufikisha miaka mitano, kwa kila 1,000 wanaozaliwa.
+68|Kipindupindu
+69|Wagonjwa wa kipindupindu 2020–24
+70|Wagonjwa wa kipindupindu walioripotiwa kwa WHO 2020–2024, kwa kila watu 100,000.
+71|Chagua lugha yako juu. Tafsiri zimefanywa na AI; majina ya mahali na maelezo ya vyanzo yanabaki kwa Kiingereza.
+72|Mkristo
+73|Wakristo % (Afrobarometer)
+74|Wakristo 60–80%
+75|Wakristo ≥80%
+76|Wakristo
+77|Miji
+78|Mji
+79|Bofya nukta au safu yoyote ili kuiona kwenye ramani.
+80|Zahanati kwa kila watu 100,000
+81|Zahanati ndani ya km 20
+82|Historia ya ukoloni
+83|Jina la koloni
+84|Soko la Pamoja la Mashariki na Kusini mwa Afrika
+85|Jumuiya ya Nchi za Sahel na Sahara
+86|Linganisha
+87|Wagonjwa wa mpox waliothibitishwa tangu 2022, kwa kila watu milioni.
+88|Vifo vya migogoro
+89|Vifo vya migogoro (miezi 12)
+90|Vifo vya migogoro katika mkoa
+91|Matukio ya migogoro
+92|Vigae vinavyounganika ambapo setilaiti huona angalau nusu ya eneo limefunikwa na miti.
+93|Vigae vinavyounganika vyenye zaidi ya watu 300 kwa km².
+94|Nchi
+95|Nchi na siasa
+96|Nchi
+97|Taarifa za nchi
+98|Bendera za nchi
+99|Hesabu ya karibuni ya nchi
+100|Hatari ya mgogoro
+101|Mashamba %
+102|Maeneo yenye msongamano
+103|Ajabu ya kitamaduni
+104|Utamaduni
+105|Mshauri wa Utamaduni
+106|Vigae vyeusi zaidi ni vilima. Rangi ya buluu inaonyesha bonde la mto.
+107|Data:
+108|Vifo vya migogoro
+109|Tafiti za Demografia na Afya: tafiti kubwa za kaya zinazofanywa na ofisi za takwimu za taifa
+110|Maeneo yenye watu wengi · ≥watu 300/km², ≥watu milioni 1.5
+111|Msongamano /km²
+112|Jangwa
+113|Jangwa %
+114|Diaspora
+115|Diaspora % ya watu
+116|Diaspora (wahamiaji)
+117|Diplomasia
+118|Mshauri wa Diplomasia
+119|Milipuko ya magonjwa
+120|Mitaa maalum
+121|Watawala / wanaohodhi
+122|ULAYA
+123|Kila rangi ni nchi moja; nchi jirani hupata rangi tofauti kila mara.
+124|Matetemeko ya ardhi
+125|Matetemeko ya ukubwa 4.5 au zaidi
+126|Matetemeko ya ukubwa 6 au zaidi
+127|Matetemeko ndani ya km 100
+128|Mashariki
+129|Afrika Mashariki
+130|Jumuiya ya Afrika Mashariki
+131|Ebola
+132|Milipuko ya Ebola
+133|Mshauri wa Uchumi
+134|Jumuiya ya Kiuchumi ya Nchi za Afrika ya Kati
+135|Jumuiya ya Kiuchumi ya Nchi za Afrika Magharibi
+136|Ukuaji wa uchumi
+137|Uchumi (Pato la Taifa)
+138|Uchumi kwa mahali
+139|Umeme % (DHS)
+140|Upatikanaji wa umeme
+141|Upatikanaji wa umeme %
+142|Umeme nyumbani (utafiti)
+143|Mwinuko m
+144|Mshauri wa Nishati na Viwanda
+145|Nishati na viwanda
+146|Makadirio ya uchumi
+147|Thamani inayokadiriwa kuzalishwa katika kila kigae: Pato la Taifa la nchi limegawanywa kulingana na mahali watu wanapoishi.
+148|Ethnic Power Relations: hifadhidata ya makabila na nafasi yao serikalini
+149|Utofauti wa makabila (Afrobarometer)
+150|Makabila (EPR)
+151|Makabila ambayo watu wanasema ni yao
+152|Nchi za asili za makabila
+153|Mchanganyiko wa makabila
+154|Mchanganyiko wa makabila: uwezekano wa {p}% kwamba watu wawili waliochaguliwa bila mpangilio ni wa makabila tofauti.
+155|Kituo cha Pamoja cha Utafiti cha Tume ya Ulaya
+156|Shirika la Anga la Ulaya
+157|Zaidi
+158|Umaskini uliokithiri
+159|Vituo /100k
+160|Imani
+161|Mshauri wa Imani
+162|Mashamba
+163|Eneo la Mji Mkuu wa Shirikisho (Abuja)
+164|Uzazi
+165|Uzazi (DHS)
+166|Tafuta mji au nchi
+167|Kiongozi wa kwanza wa nchi
+168|Nyanda za mafuriko
+169|Jadi na nyinginezo
+170|Chakula
+171|Chakula hutoka kwenye mashamba na mito, Uzalishaji kutoka kwenye vituo vya umeme na migodi, Dhahabu ni makadirio ya uchumi kwa mamilioni ya dola, Sayansi kutoka vyuo vikuu na utafiti, na Utamaduni kutoka maeneo ya Urithi wa Dunia.
+172|Msitu
+173|Msitu %
+174|Misitu mikubwa · miti ≥50%, ≥km² 65,000
+175|Misitu
+176|Eneo la misitu %
+177|Misitu
+178|Mkataba wa biashara huria
+179|Eneo huru la biashara (AfCFTA)
+180|Kutoka
+181|Kutoka utafiti wa Afrobarometer wa watu {n} katika {r}, kwa hiyo takwimu zinaweza kutofautiana kwa takriban alama ±{m}.
+182|Waliopata chanjo zote % (DHS)
+183|Pato la Taifa (US$)
+184|Ukuaji wa Pato la Taifa %
+185|Utabiri wa ukuaji 2026–28
+186|Pato kwa mtu (PPP)
+187|Maelezo ya alama za mchezo
+188|Alama ya uzalishaji ya mtindo wa mchezo, kutoka vituo vya umeme na migodi mikubwa katika kila kigae.
+189|Mauaji ya halaiki
+190|Matarajio ya Uchumi Duniani (utabiri wa Benki ya Dunia)
+191|Hifadhidata ya Vituo vya Umeme Duniani
+192|Dhahabu
+193|Pete za dhahabu zinaonyesha miji mikuu. Namba kwenye beji ya mji inahesabu mitaa yake maalum (bandari, vyuo vikuu, viwanja vya ndege…).
+194|Ghuba ya Lion
+195|Nyika ya nyasi
+196|Bwawa Kuu
+197|Ziwa Kuu
+198|Maktaba Kuu
+199|Mgodi Mkuu
+200|Kilele Kikuu
+201|Mito mikubwa
+202|Pato la Taifa: thamani ya kila kitu ambacho uchumi huzalisha kwa mwaka
+203|Ghuba
+204|Ghuba ya Aden
+205|Ghuba ya Guinea
+206|Ghuba ya Kutch
+207|Ghuba ya Oman
+208|VVU
+209|VVU wanaume % (DHS)
+210|Kiwango cha VVU %
+211|VVU wanawake % (DHS)
+212|Wakuu wa nchi (idadi)
+213|Afya
+214|Afya na hali ya maisha
+215|Mshauri wa Afya
+216|Vituo vya afya
+217|Sikiliza washauri
+218|Mwinuko kutoka usawa wa bahari
+219|High Resolution Settlement Layer: ramani ya setilaiti ya mahali watu wanapoishi
+220|Historia
+221|Maeneo ya asili ya makabila muhimu kisiasa, yamepakwa rangi kulingana na nafasi yao katika mamlaka ya serikali.
+222|Nyumba zenye umeme
+223|Tafiti za kaya (DHS)
+224|Msongamano wa watu
+225|Idadi ya watu wanaoishi katika kila kilomita ya mraba. Rangi angavu zaidi inamaanisha msongamano zaidi.
+226|Miaka ambayo mtoto mchanga anatarajiwa kuishi.
+227|Jinsi kila mkoa ulivyochanganyika: 0 inamaanisha kabila moja tu, karibu na 1 inamaanisha makabila mengi.
+228|Uchumi ulikua kiasi gani mwaka uliopita. Kijani: unakua; nyekundu: unapungua.
+229|Jinsi watu wanavyopata riziki katika
+230|Inalinganisha hesabu ya karibuni ya nchi na makadirio ya UN ya 2024. Nyekundu: nchi inahesabu watu wachache; kijani: wengi zaidi.
+231|Virusi Vya Ukimwi, virusi vinavyosababisha UKIMWI
+232|Humanitarian Data Exchange (jukwaa la data za kibinadamu)
+233|Kielezo cha Ibrahim cha Utawala Afrika
+234|Alama ya kielezo cha Ibrahim kati ya 100. Juu zaidi inamaanisha usalama, haki, fursa za kiuchumi na maendeleo ya watu bora zaidi.
+235|Utawala (Ibrahim)
+236|Maji safi % (DHS)
+237|Uhuru
+238|Mwaka wa uhuru
+239|Kielezo cha Usimamizi wa Hatari: kielezo cha EU na UN cha hatari ya migogoro
+240|Bahari ya Hindi
+241|Viwanda
+242|Chandarua chenye dawa
+243|Mamlaka ya Kiserikali ya Maendeleo (Pembe ya Afrika)
+244|Shirika la Kazi Duniani
+245|Dola za kimataifa: dola za Marekani zilizorekebishwa kwa bei za ndani
+246|Intaneti %
+247|Matumizi ya intaneti
+248|Bahari ya Ionian
+249|Haihusiki / nyingine
+250|Kazi
+251|Taasisi ya Utafiti wa Kitabibu Kenya
+252|Bahari ya Laccadive
+253|Ziwa
+254|Maziwa
+255|Ardhi
+256|Ardhi na mazingira
+257|Mandhari
+258|Lugha
+259|Sehemu ya kabila kubwa zaidi
+260|Viongozi
+261|Elimu na sayansi
+262|Matarajio ya kuishi
+263|Nyanda za chini kwa kijani, nyanda za juu kwa kahawia, vilele kwa nyeupe.
+264|MASHARIKI YA KATI
+265|Dini kuu (nchi nzima)
+266|Dini kuu kwa mkoa
+267|Migodi mikubwa
+268|Hifadhi kubwa za madini
+269|Malaria
+270|Malaria (vipimo vya watoto)
+271|Malaria Atlas Project
+272|Utafiti wa Viashiria vya Malaria
+273|Malaria RDT+ % (DHS)
+274|Kiwango cha vimelea vya malaria %
+275|Mikoko
+276|Viwanda vya utengenezaji % ya Pato la Taifa
+277|Kinamasi
+278|Bahari ya Mediterania
+279|Megawati: kipimo cha uwezo wa kituo cha umeme
+280|Mwanachama wa
+281|Ulinzi
+282|Matumizi ya kijeshi % ya Pato la Taifa
+283|Madini ndani ya km 75
+284|Migodi
+285|Mchanganyiko
+286|Mchanganyiko (<60%)
+287|Makadirio ya Pato (US$ milioni)
+288|Pesa na kazi
+289|Vyandarua
+290|Milima
+291|Kusogeza na kukuza: buruta ramani; tumia gurudumu au bana kwa vidole kukuza.
+292|Mfereji wa Msumbiji
+293|Mpox
+294|Wagonjwa wa mpox
+295|Wagonjwa wa mpox tangu 2022
+296|Mwislamu
+297|Waislamu % (Afrobarometer)
+298|Waislamu 60–80%
+299|Waislamu ≥80%
+300|Waislamu
+301|Jina na mpaka: Natural Earth.
+302|Jina wakati wa uhuru
+303|Takwimu za taifa kutoka Shirika la Kazi Duniani; miji michache ya Afrika huchapisha zake.
+304|Ofisi ya takwimu ya taifa
+305|Ajabu ya asili
+306|Mazingira
+307|Ardhi za jirani
+308|Wagonjwa wapya wa TB
+309|Wagonjwa wapya wa kifua kikuu (TB) kila mwaka kwa watu 100,000.
+310|Washauri tisa wanakueleza kwa lugha rahisi. Lebo baada ya kila sentensi inataja chanzo cha namba.
+311|Hakuna data ya mahali hapa
+312|Bila dini
+313|Kaskazini
+314|Afrika Kaskazini
+315|Bahari ya Atlantiki ya Kaskazini
+316|Si mwanachama
+317|Idadi ya milipuko ya Ebola tangu 1976. Washa tabaka la Ebola kuona ilitokea wapi.
+318|Bahari kuu
+319|Bahari
+320|Kwenye ramani
+321|Nyingine
+322|Mkristo mwingine / haijabainishwa
+323|Our World in Data
+324|Hesabu ya nchi dhidi ya UN
+325|Makala 2025
+326|Njia
+327|Watu
+328|Watu (makadirio ya UN, 2024)
+329|Watu waliouawa katika ghasia za kisiasa miezi 12 iliyopita, kwa kila wakazi 100,000.
+330|Watu na lugha
+331|Ghuba ya Uajemi
+332|Chagua jumuiya ya kiuchumi ya kikanda (REC) kuona nchi wanachama wake.
+333|Chagua cha kuona: tumia «Nionyeshe» juu (watu, pesa, afya, dini, mandhari…).
+334|Nyanda
+335|Ghasia za kisiasa, miezi 12 iliyopita
+336|Sehemu ya tano maskini zaidi % (DHS)
+337|Kaya maskini zaidi
+338|Mabadiliko ya idadi hadi 2050 %
+339|Idadi ya watu
+340|Idadi ya watu 2050
+341|Umaskini %
+342|Umeme MW
+343|Vituo vya umeme
+344|Vituo vya umeme na migodi
+345|Vituo vya umeme MW
+346|Uwezo wa vituo vya umeme
+347|Vituo vya umeme ndani ya km 60
+348|Bila mamlaka / wanaobaguliwa
+349|Hutoa
+350|Uzalishaji
+351|Makadirio ya baadaye
+352|Waprotestanti na Wainjilisti
+353|Zahanati na hospitali za umma
+354|Vituo vya afya vya umma kwa kila watu 100,000 (Afrika Kusini mwa Sahara pekee).
+355|Usawa wa uwezo wa kununua: pesa zilizorekebishwa kwa bei za ndani ili kulinganisha maisha kwa haki
+356|Matetemeko M4.5+
+357|Ubora wa serikali
+358|Ubora wa serikali (kati ya 100)
+359|Msitu wa mvua
+360|Kipimo cha haraka: kipimo cha malaria kwa kuchoma kidole
+361|Bahari ya Shamu
+362|Jumuiya za Kiuchumi za Kikanda: jumuiya za biashara zinazotambuliwa na Umoja wa Afrika
+363|Jumuiya ya Kiuchumi ya Kikanda: jumuiya ya biashara inayotambuliwa na Umoja wa Afrika
+364|Dini na makabila hapa
+365|Dini na makabila
+366|Dini
+367|Fedha kutoka nje US$
+368|Fedha zinazotumwa kutoka nje
+369|Marejeo ya utafiti
+370|Matokeo ya utafiti
+371|Makala za utafiti 2025
+372|Mapato ya maliasili % ya Pato la Taifa
+373|Bonde la Ufa
+374|Mabonde ya Ufa
+375|Hatari ya mgogoro wa kibinadamu kuanzia 0 hadi 10, ikichanganya hatari, udhaifu na uwezo wa kukabiliana.
+376|Hatari na migogoro
+377|Mto
+378|Mito
+379|Kanuni
+380|Maji salama ya kunywa
+381|Jamhuri ya Kidemokrasia ya Kiarabu ya Sahrawi (Sahara Magharibi)
+382|Sayansi
+383|Mshauri wa Sayansi
+384|Makala za kisayansi kwa kila watu milioni mwaka 2025.
+385|Bahari
+386|Bandari
+387|Mshauri wa Usalama
+388|Kujitenga
+389|Mshirika mkuu au mdogo
+390|Huduma
+391|Sehemu ya wanaofuata dini za jadi za Kiafrika, kwa mkoa.
+392|Sehemu ya watu wazima wa miaka 15–49 wanaoishi na VVU. Takwimu za tafiti za mikoa zikipatikana; za kitaifa kwingine.
+393|Sehemu ya watoto wa miaka 2–10 wenye kimelea hatari zaidi cha malaria (Plasmodium falciparum)
+394|Sehemu ya watoto wa miaka 2–10 wenye kimelea cha malaria, inayokadiriwa kila km 5 na Malaria Atlas Project.
+395|Sehemu ya watoto waliopata chanjo zote za msingi.
+396|Sehemu ya watoto waliopimwa na kukutwa na malaria katika utafiti wa kaya.
+397|Sehemu ya kila kigae iliyolimwa mazao, kama inavyoonekana na setilaiti.
+398|Sehemu ya kila kigae iliyofunikwa na miti, kama inavyoonekana na setilaiti.
+399|Sehemu ya kaya zenye angalau chandarua kimoja chenye dawa.
+400|Sehemu ya watu wa kila mkoa walio katika kabila kubwa zaidi la mkoa huo.
+401|Sehemu ya watu walio katika sehemu ya tano maskini zaidi ya kaya za nchi yao.
+402|Sehemu ya watu wanaoishi katika nyumba yenye umeme.
+403|Sehemu ya watu wanaoishi kwa chini ya $2.15 kwa siku.
+404|Sehemu ya watu wanaotumia chanzo cha maji kilicholindwa.
+405|Sehemu ya Wakatoliki, kwa mkoa.
+406|Sehemu ya Wakristo, kwa mkoa.
+407|Sehemu ya Waislamu, kwa mkoa.
+408|Sehemu ya watu wanaotumia intaneti.
+409|Sehemu ya watu wenye umeme nyumbani.
+410|Sehemu ya watu walio chini ya miaka 15.
+411|Sehemu ya wanawake wanaomiliki simu ya mkononi.
+412|Sehemu ya wanawake waliopata angalau elimu ya sekondari.
+413|Sehemu ya watoto wadogo walio wafupi kuliko umri wao, dalili ya utapiamlo wa muda mrefu.
+414|Vifupisho vilivyotumika kwenye ramani hii
+415|Nionyeshe
+416|Theluji
+417|Bahari ya Atlantiki ya Kusini
+418|Kusini
+419|Kusini mwa Afrika
+420|Jumuiya ya Maendeleo Kusini mwa Afrika
+421|Kilomita ya mraba
+422|Anza kuchunguza
+423|Mlango wa bahari
+424|Mlango wa Gibraltar
+425|Nguvu ya matetemeko yaliyorekodiwa tangu 1975. Angavu zaidi inamaanisha nishati zaidi ya mtetemeko.
+426|Wanafunzi wa vyuo vikuu na vyuo, ikilinganishwa na idadi ya vijana wakubwa.
+427|Udumavu % (DHS)
+428|Mfereji wa Suez
+429|Taasisi ya Teknolojia ya Shirikisho la Uswisi, Zürich
+430|TB /100k
+431|Gusa mahali popote upate maelezo rahisi. Gusa bahari upate historia yake.
+432|Terawati-saa: kilowati-saa bilioni moja za umeme
+433|Ardhi
+434|Usajili wa elimu ya juu %
+435|Umoja wa Afrika unagawa wanachama wake katika kanda tano: Kaskazini, Magharibi, Kati, Mashariki na Kusini.
+436|Mkono wa Mediterania kati ya Ugiriki na Uturuki.
+437|Mkono wa Mediterania kati ya Italia na Balkani.
+438|Mkono wa bahari kati ya Somalia na Yemen unaounganisha Bahari ya Shamu na Bahari ya Arabia; mojawapo ya njia za meli zenye shughuli nyingi zaidi duniani.
+439|Mfereji unaounganisha Bahari ya Arabia na Ghuba ya Uajemi.
+440|Mkunjo mkubwa wa pwani ya Afrika Magharibi, kutoka Liberia hadi Gabon. Una hifadhi kubwa za mafuta na gesi baharini.
+441|Dini kubwa zaidi katika kila nchi (Pew Research Center, 2020). Kwa mtazamo wa kila mkoa, angalia Dini na makabila.
+442|Dini kubwa zaidi katika kila mkoa, kutoka tafiti za Afrobarometer.
+443|Toleo la ramani la Ethnic Power Relations
+444|Sehemu ya kaskazini-magharibi ya Bahari ya Hindi, kati ya Arabia na India.
+445|Nusu ya kaskazini ya Atlantiki, kati ya Afrika na Ulaya upande mmoja na Amerika upande mwingine.
+446|Mratibu hupanga mawakala kulingana na kile kila mmoja anachohitaji na kutoa, huwaendesha kwenye ubao wa pamoja, na huchapisha tu kama mkaguzi ameridhika.
+447|Sehemu ya Bahari ya Hindi karibu na kusini-magharibi mwa India na Maldives.
+448|Sehemu ya Mediterania karibu na Visiwa vya Balearic vya Hispania.
+449|Sehemu ya Mediterania kati ya Italia, Ugiriki na Libya.
+450|Sehemu ya Mediterania magharibi mwa Italia.
+451|Bahari kati ya Afrika na Ulaya. Inakutana na Atlantiki kwenye Mlango wa Gibraltar na Bahari ya Shamu kupitia Mfereji wa Suez nchini Misri.
+452|Mazingira yake
+453|Nusu ya kusini ya Atlantiki, kati ya Afrika na Amerika Kusini.
+454|Mlango wa bahari, wenye upana wa takriban km 30, kati ya Djibouti na Eritrea upande wa Afrika na Yemen upande wa Arabia; unaunganisha Bahari ya Shamu na Ghuba ya Aden.
+455|Sehemu ya Bahari ya Hindi kati ya Msumbiji na Madagaska.
+456|Ziwa kubwa zaidi duniani kwa eneo, kati ya Ulaya na Asia.
+457|Bahari kuu ya tatu kwa ukubwa duniani. Inapakana na Afrika Mashariki kutoka Somalia hadi Afrika Kusini; pepo za monsuni zilibeba biashara kati ya bandari za Waswahili, Arabia na India kwa karne nyingi.
+458|Mahali hapa
+459|Kigae hiki kina:
+460|Muda
+461|Mahali wanakoenda zaidi
+462|Jumuiya za biashara
+463|Jadi
+464|Dini ya jadi
+465|Dini ya jadi % (Afrobarometer)
+466|Jadi ≥30%
+467|Kifua kikuu
+468|Kifua kikuu, ugonjwa wa mapafu unaosababishwa na bakteria
+469|Bahari ya Tyrrhenian
+470|Kielezo cha UHC
+471|Idara ya Masuala ya Uchumi na Jamii ya UN
+472|Shirika la Umoja wa Mataifa la Elimu, Sayansi na Utamaduni
+473|Ofisi ya UN ya Kuratibu Masuala ya Kibinadamu
+474|Vituo vya Marekani vya Kudhibiti na Kuzuia Magonjwa
+475|Sehemu ya walio chini ya miaka 15
+476|Vifo vya watoto chini ya miaka 5
+477|Vifo vya watoto chini ya miaka 5 (DHS)
+478|Vifupisho vilivyopigiwa mstari (kama GDP) hujieleza ukivigusa au kupitisha kiashiria. Kila namba inataja chanzo chake kwenye Kuhusu.
+479|Umoja wa Mataifa
+480|Taasisi ya Jiolojia ya Marekani
+481|Huduma za afya kwa wote: jinsi huduma muhimu za afya zinavyowafikia watu wote
+482|Vyuo vikuu
+483|Vyuo vikuu na utafiti
+484|Usajili wa vyuo vikuu
+485|Mijini %
+486|Sehemu ya mijini
+487|Maeneo ya mji
+488|Thamani inayozalishwa kwa kila mtu kwa mwaka, iliyorekebishwa kwa bei za ndani (PPP).
+489|Tahadhari za mkaguzi
+490|Karibu Ubuntu Atlas
+491|Magharibi
+492|Afrika Magharibi
+493|Kinachofanya ramani hii kuwa tofauti
+494|Jinsi ardhi inavyoonekana kutoka angani: jangwa, nyika, misitu, milima, maziwa na miji.
+495|Mji huu unajulikana kwa nini
+496|Kile ambacho ramani hii haijui
+497|Msimamo wa kila nchi kuhusu AfCFTA: mwanachama kamili, imeridhia, imesaini tu, au haijasaini.
+498|Mahali watu walipojaa, mahali misitu ilipo, na maji na mabonde ya ufa yanayoviumba vyote. Gusa kadi yoyote uende huko.
+499|Wanawake wenye simu % (DHS)
+500|Wanawake sekondari+ % (DHS)
+501|Wanawake wenye simu
+502|Elimu ya wanawake
+503|Maajabu
+504|Maajabu ya karibu
+505|Maajabu ya Afrika
+506|Viashiria vya Maendeleo Duniani (Benki ya Dunia)
+507|Shirika la Afya Duniani
+508|Urithi wa Dunia
+509|Maeneo ya Urithi wa Dunia kwenye ramani
+510|Matarajio ya Idadi ya Watu Duniani: makadirio rasmi ya UN
+511|World Resources Institute
+512|Mazao ya mchezo
+513|Vijana
+514|hifadhi kubwa ya madini
+515|mto mkubwa
+516|reli
+517|mto
+518|bandari
+519|kijito
+520|kwa mwaka
+521|juu ya usawa wa bahari
+522|ughaibuni
+523|mawakala
+524|uwanja wa ndege
+525|karibu tupu
+526|uwanja wa ndege
+527|kwa ufupi
+528|mji mkubwa wa biashara
+529|mji mkuu
+530|msongamano mkubwa
+531|vifo
+532|matukio
+533|mashamba
+534|msitu
+535|makabila
+536|wakuu wa serikali
+537|wakuu wa nchi
+538|yenye vilima
+539|eneo la urithi wa kihistoria
+540|mwaka
+541|huru tangu {d} kutoka {p}
+542|lugha
+543|hifadhi za madini
+544|watu wa wastani
+545|hakuna iliyoorodheshwa
+546|haijasaini
+547|watu wanaishi katika kigae hiki cha km 25
+548|watu kwa km²
+549|vituo vya umeme
+550|mazingira yaliyolindwa
+551|imeridhia
+552|bandari
+553|imesaini
+554|vyanzo
+555|mwanachama kamili
+556|watu wachache
+557|jumuiya za biashara
+558|aina ya ardhi
+559|vyuo vikuu na utafiti
+560|msongamano mkubwa sana (mji)
+561|maajabu yaliyochaguliwa kwa kanuni zilizochapishwa
+562|«Taarifa za nchi» hufungua historia, viongozi, watu, mustakabali na diaspora ya nchi yoyote.
+563|Makabidhiano kwa mazungumzo
+564|Pia:
+565|eneo la jiji
+566|Idadi ya watu {a} → {b} ifikapo 2050 ({c})

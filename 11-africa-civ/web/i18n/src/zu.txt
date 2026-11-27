@@ -1,0 +1,567 @@
+0|Umzila wamanzi owakhiwa ngabantu onobude obungu-km 193 odabula iGibhithe, wavulwa ngo-1869, uxhuma uLwandle iMedithera noLwandle Olubomvu.
+1|Itheku elincane eduze nogu lwase-Afrika.
+2|Itheku eduze nogu lwase-Afrika.
+3|Imephu yawo wonke amazwe angama-55 ase-Afrika eyakhiwe ngedatha yangempela, edwetshwe njengomdlalo wamasu. Ingxenye ngayinye enezinhlangothi eziyisithupha iyindawo engu-km 25.
+4|Umzila omncane wamanzi, cishe ongu-km 14 lapho uncane khona kakhulu, phakathi kweMorocco neSpain. Uwukuphela kwesixhumanisi semvelo phakathi kweMedithera ne-Atlantic.
+5|Ulwandle oluncane phakathi kwe-Afrika ne-Arabia, olwavulwa ukuqhekeka okufanayo okwakha i-Great Rift Valley. Imikhumbi phakathi kweYurophu ne-Asia idlula kulo.
+6|Ulwandle olungajulile phakathi kwe-Iran neNhlonhlo yase-Arabia, olucebile ngamafutha.
+7|Isampula elincane, ngakho lithathe njengesilinganiso nje.
+8|Umfudlana wolwandle eduze nogu lwase-Afrika.
+9|Ucwaningo Lwezinkomba Zengculazi
+10|INHLONHLO YASE-ARABIA
+11|Mayelana
+12|Ingculazi (ukuntuleka kwamasosha omzimba)
+13|Ulwandle i-Adriatic
+14|Abantu abadala abaphila ne-HIV
+15|Abeluleki
+16|Ulwandle i-Aegean
+17|I-Afrika ngedatha yangempela · wonke amazwe angama-55
+18|Indawo Yohwebo Olukhululekile Yezwekazi Lase-Afrika: isivumelwano esakha imakethe eyodwa e-Afrika
+19|Amachibi Amakhulu ase-Afrika
+20|Izifunda zeNhlangano Yase-Afrika
+21|INhlangano Yase-Afrika: inhlangano yawo wonke amazwe angama-55 ase-Afrika
+22|Ucwaningo lwe-Afrobarometer, umjikelezo we-10 (2024–25)
+23|Ucwaningo lwe-Afrobarometer, umjikelezo we-9 (2021–23)
+24|Iminyaka 0–14 %
+25|I-ejenti
+26|Ezolimo
+27|Ezolimo % ze-GDP
+28|Umeluleki wezolimo
+29|Izikhumulo zezindiza
+30|Izikhumulo zezindiza ngaphakathi kuka-km 40
+31|Izikhumulo zezindiza · amachweba
+32|Umfelandawonye Wamazwe aseSahel (Burkina Faso, Mali, Niger)
+33|Ulwandle lwangaphakathi phakathi kweningizimu-mpumalanga yeYurophu neTurkey.
+34|Inhlangano ye-Arab Maghreb
+35|Ulwandle lwase-Arabia
+36|Indawo
+37|Indawo km²
+38|Armed Conflict Location & Event Data: iphrojekthi ebhala udlame lwezepolitiki
+39|Iholo elimaphakathi
+40|Iholo elimaphakathi lomuntu ngamunye
+41|Isibalo esimaphakathi sezingane owesifazane azizalayo empilweni yakhe.
+42|Bab-el-Mandeb
+43|Ulwandle i-Balearic
+44|Itheku
+45|Itheku laseBiscay
+46|Amanetha omiyane % (DHS)
+47|Ukuzamazama komhlaba okukhulu
+48|Ulwandle Olumnyama
+49|Iqembu
+50|Imingcele
+51|Bosporus
+52|Izindawo ezakhiwe %
+53|Umsele wamanzi
+54|Ulwandle i-Caspian
+55|UmKhatholika
+56|AmaKhatholika
+57|Ukubalwa kwabantu kuqhathaniswa ne-UN %
+58|Ukubalwa kwabantu kwezwe kuqhathaniswa nesilinganiso se-UN
+59|Maphakathi
+60|Maphakathi ne-Afrika
+61|Umfudlana wolwandle
+62|Ukufa kwezingane
+63|Ukukhula okuthikamezekile kwezingane
+64|Ukugonywa kwezingane
+65|Izingane ezinomalaleveva
+66|Izingane kowesifazane ngamunye
+67|Izingane ezifa zingakafiki eminyakeni emihlanu, kokuzalwa okungu-1,000.
+68|Ikholera
+69|Abaphathwe yikholera 2020–24
+70|Abaphathwe yikholera ababikwe ku-WHO ngo-2020–2024, kubantu abangu-100,000.
+71|Khetha ulimi lwakho phezulu. Ukuhumusha kwenziwe yi-AI; amagama ezindawo namanothi emithombo ahlala ngesiNgisi.
+72|UmKristu
+73|AmaKristu % (Afrobarometer)
+74|AmaKristu 60–80%
+75|AmaKristu ≥80%
+76|AmaKristu
+77|Amadolobha
+78|Idolobha
+79|Chofoza noma yiliphi ichashazi noma umugqa ukuze ulibone emephini.
+80|Imitholampilo kubantu abangu-100,000
+81|Imitholampilo ngaphakathi kuka-km 20
+82|Umlando wobukoloni
+83|Igama lekoloni
+84|Imakethe Ehlanganyelwe yeMpumalanga neNingizimu ye-Afrika
+85|Umphakathi Wamazwe aseSahel naseSahara
+86|Qhathanisa
+87|Abaqinisekisiwe ukuthi bane-mpox kusukela ngo-2022, kubantu abayisigidi.
+88|Abafa ezingxabanweni
+89|Abafa ezingxabanweni (izinyanga eziyi-12)
+90|Abafa ezingxabanweni esifundeni
+91|Izehlakalo zezingxabano
+92|Izindawo ezixhumene lapho amasathelayithi ebona okungenani ingxenye imbozwe yizihlahla.
+93|Izindawo ezixhumene ezinabantu abangaphezu kuka-300 ku-km² ngayinye.
+94|Amazwe
+95|Amazwe nezepolitiki
+96|Izwe
+97|Imininingwane yezwe
+98|Amafulegi amazwe
+99|Ukubalwa kwakamuva kwezwe
+100|Ingozi yenhlekelele
+101|Amapulazi %
+102|Izindawo eziminyene
+103|Isimangaliso samasiko
+104|Amasiko
+105|Umeluleki wamasiko
+106|Izindawo ezimnyama kakhulu ngamagquma. Umbala oluhlaza okwesibhakabhaka ukhombisa isigodi somfula.
+107|Idatha:
+108|Abafa ezingxabanweni
+109|Ucwaningo Lwezibalo Zabantu Nezempilo: ucwaningo olukhulu lwemindeni olwenziwa amahhovisi ezibalo kazwelonke
+110|Izindawo eziminyene · ≥abantu abangu-300/km², ≥abantu abayizigidi ezingu-1.5
+111|Ukuminyana /km²
+112|Ugwadule
+113|Ugwadule %
+114|Abantu abaphesheya
+115|Abaphesheya % yabantu
+116|Abaphesheya (abafuduki)
+117|Ezokuxhumana kwamazwe
+118|Umeluleki wezokuxhumana kwamazwe
+119|Ukuqubuka kwezifo
+120|Izigceme ezikhethekile
+121|Ababusayo / abazibusela bodwa
+122|IYUROPHU
+123|Umbala ngamunye uyizwe elilodwa; amazwe angomakhelwane ahlala enemibala ehlukene.
+124|Ukuzamazama komhlaba
+125|Ukuzamazama komhlaba okungamandla angu-4.5 noma ngaphezulu
+126|Ukuzamazama komhlaba okungamandla angu-6 noma ngaphezulu
+127|Ukuzamazama komhlaba ngaphakathi kuka-km 100
+128|Mpumalanga
+129|IMpumalanga ye-Afrika
+130|Umphakathi weMpumalanga ye-Afrika
+131|I-Ebola
+132|Ukuqubuka kwe-Ebola
+133|Umeluleki wezomnotho
+134|Umphakathi Wezomnotho Wamazwe aMaphakathi ne-Afrika
+135|Umphakathi Wezomnotho Wamazwe aseNtshonalanga ye-Afrika
+136|Ukukhula komnotho
+137|Umnotho (GDP)
+138|Umnotho ngendawo
+139|Ugesi % (DHS)
+140|Ukufinyelela kugesi
+141|Ukufinyelela kugesi %
+142|Ugesi ekhaya (ucwaningo)
+143|Ukuphakama m
+144|Umeluleki wamandla nezimboni
+145|Amandla nezimboni
+146|Umnotho olinganisiwe
+147|Inani elilinganiselwe elikhiqizwa endaweni ngayinye: i-GDP yezwe ihlukaniswe ngokwalapho abantu behlala khona.
+148|Ethnic Power Relations: isizinda sedatha samaqembu ezizwe nokufinyelela kwawo kuhulumeni
+149|Ukuhlukahluka kwezizwe (Afrobarometer)
+150|Amaqembu ezizwe (EPR)
+151|Izizwe abantu abathi bangabazo
+152|Amazwe okudabuka ezizwe
+153|Ukuxubana kwezizwe
+154|Ukuxubana kwezizwe: amathuba angu-{p}% okuthi abantu ababili abakhethwe ngokungahleliwe bavela ezizweni ezihlukene.
+155|Isikhungo Socwaningo Esihlanganyelwe seKhomishini YaseYurophu
+156|I-ejensi Yezomkhathi YaseYurophu
+157|Okunye
+158|Ubumpofu obedlulele
+159|Izikhungo /100k
+160|Inkolo
+161|Umeluleki wenkolo
+162|Amapulazi
+163|Indawo Yenhloko-dolobha Kahulumeni (Abuja)
+164|Ukuzala
+165|Ukuzala (DHS)
+166|Sesha idolobha noma izwe
+167|Umholi wokuqala wezwe
+168|Amathafa ezikhukhula
+169|Okwendabuko nokunye
+170|Ukudla
+171|Ukudla kuvela emapulazini nasemifuleni, Ukukhiqiza ezitshalweni zikagesi nasezimayini, Igolide ngumnotho olinganiselwe ngezigidi zamadola, Isayensi ezinyuvesi nasocwaningweni, bese Amasiko evela ezindaweni zeFa Lomhlaba.
+172|Ihlathi
+173|Ihlathi %
+174|Amahlathi amakhulu · izihlahla ≥50%, ≥km² 65,000
+175|Ukumbozwa ngamahlathi
+176|Ukumbozwa ngamahlathi %
+177|Amahlathi
+178|Isivumelwano sohwebo olukhululekile
+179|Indawo yohwebo olukhululekile (AfCFTA)
+180|Kusuka ku
+181|Kusukela ocwaningweni lwe-Afrobarometer lwabantu abangu-{n} e-{r}, ngakho izibalo zingehluka cishe ngamaphuzu angu-±{m}.
+182|Abagonywe ngokugcwele % (DHS)
+183|GDP (US$)
+184|Ukukhula kwe-GDP %
+185|Isibikezelo sokukhula kwe-GDP 2026–28
+186|I-GDP yomuntu ngamunye (PPP)
+187|Amaphuzu omdlalo achaziwe
+188|Amaphuzu okukhiqiza ohlobo lomdlalo, avela ezitshalweni zikagesi nasezindaweni ezinkulu zamaminerali endaweni ngayinye.
+189|Ukuqothulwa kwezizwe
+190|Amathemba Omnotho Womhlaba (izibikezelo zeBhange Lomhlaba)
+191|Isizinda sedatha sezitshalo zikagesi zomhlaba
+192|Igolide
+193|Izindandatho zegolide zikhombisa izinhloko-dolobha. Inombolo ebhajini ledolobha ibala izigceme zalo ezikhethekile (amachweba, amanyuvesi, izikhumulo zezindiza…).
+194|Itheku laseLion
+195|Utshani
+196|Idamu Elikhulu
+197|Ichibi Elikhulu
+198|Umtapo Wezincwadi Omkhulu
+199|Imayini Enkulu
+200|Isiqongo Esikhulu
+201|Imifula emikhulu
+202|Umkhiqizo Wasekhaya Ophelele: inani lakho konke umnotho okukhiqizayo ngonyaka
+203|Itheku
+204|Itheku lase-Aden
+205|Itheku laseGuinea
+206|Itheku laseKutch
+207|Itheku lase-Oman
+208|I-HIV
+209|I-HIV amadoda % (DHS)
+210|Ukwanda kwe-HIV %
+211|I-HIV abesifazane % (DHS)
+212|Abaholi bezwe (inani)
+213|Impilo
+214|Impilo nezimo zokuphila
+215|Umeluleki wezempilo
+216|Izikhungo zezempilo
+217|Lalela abeluleki
+218|Ukuphakama ngaphezu kolwandle
+219|High Resolution Settlement Layer: imephu yesathelayithi yalapho abantu behlala khona
+220|Umlando
+221|Izindawo zokudabuka zamaqembu ezizwe abalulekile kwezepolitiki, anemibala ngokokufinyelela kwawo emandleni kahulumeni.
+222|Imizi enogesi
+223|Ucwaningo lwemindeni (DHS)
+224|Ukuminyana
+225|Abantu abangaki abahlala ekhilomitha-skwele ngalinye. Ukukhanya kakhulu kusho ukuminyana kakhulu.
+226|Iminyaka ingane esanda kuzalwa engalindela ukuyiphila.
+227|Ukuthi isifunda ngasinye sixubene kangakanani: u-0 usho isizwe esisodwa, eduze no-1 usho izizwe eziningi.
+228|Ukuthi umnotho ukhule kangakanani onyakeni owedlule. Okuluhlaza: uyakhula; okubomvu: uyancipha.
+229|Indlela abantu abaziphilisa ngayo e
+230|Iqhathanisa ukubalwa kwakamuva kwezwe nesilinganiso se-UN sika-2024. Okubomvu: izwe libala abantu abambalwa; okuluhlaza: abaningi.
+231|Igciwane lesandulela-ngculazi, igciwane elidala ingculazi
+232|Humanitarian Data Exchange (inkundla yedatha yosizo)
+233|Inkomba ka-Ibrahim Yokubusa e-Afrika
+234|Amaphuzu enkomba ka-Ibrahim kokungu-100. Okuphezulu kusho ukuphepha, amalungelo, amathuba ezomnotho nentuthuko yabantu engcono.
+235|Ukubusa (Ibrahim)
+236|Amanzi athuthukisiwe % (DHS)
+237|Inkululeko
+238|Unyaka wenkululeko
+239|Inkomba Yokuphatha Izingozi: inkomba ye-EU ne-UN yengozi yenhlekelele
+240|ULwandlekazi i-India
+241|Izimboni
+242|Inetha yomiyane enomuthi
+243|Isiphathimandla Sohulumeni Sokuthuthukisa (uPhondo lwase-Afrika)
+244|Inhlangano Yezabasebenzi Yomhlaba
+245|Amadola omhlaba: amadola aseMelika alungiswe ngokwamanani endawo
+246|I-inthanethi %
+247|Ukusetshenziswa kwe-inthanethi
+248|Ulwandle i-Ionian
+249|Akusebenzi / okunye
+250|Umsebenzi
+251|Isikhungo Socwaningo Lwezokwelapha saseKenya
+252|Ulwandle i-Laccadive
+253|Ichibi
+254|Amachibi
+255|Umhlaba
+256|Umhlaba nemvelo
+257|Isimo somhlaba
+258|Izilimi
+259|Ingxenye yesizwe esikhulu kakhulu
+260|Abaholi
+261|Imfundo nesayensi
+262|Isikhathi sokuphila esilindelekile
+263|Izindawo eziphansi ngokuluhlaza, izindawo eziphakeme ngokunsundu, iziqongo ngokumhlophe.
+264|IMPUMALANGA EPHAKATHI
+265|Inkolo enkulu (izwe lonke)
+266|Inkolo enkulu ngesifunda
+267|Izimbiwa ezinkulu
+268|Izindawo ezinkulu zamaminerali
+269|Umalaleveva
+270|Umalaleveva (imiphumela yokuhlolwa kwezingane)
+271|Malaria Atlas Project
+272|Ucwaningo Lwezinkomba Zomalaleveva
+273|Ukuhlolwa okusheshayo komalaleveva okuqinisekisiwe % (DHS)
+274|Izinga lezinambuzane zomalaleveva %
+275|Imangrove
+276|Ukukhiqizwa kwezimboni % ze-GDP
+277|Ubhuqu
+278|Ulwandle iMedithera
+279|I-megawatt: iyunithi yamandla esiteshi sikagesi
+280|Ilungu le
+281|Ezokuvikela
+282|Izindleko zamasosha % ze-GDP
+283|Amaminerali ngaphakathi kuka-km 75
+284|Izimayini
+285|Okuxubile
+286|Okuxubile (<60%)
+287|I-GDP elinganisiwe (US$ izigidi)
+288|Imali nomsebenzi
+289|Amanetha omiyane
+290|Izintaba
+291|Ukunyakaza nokusondeza: hudula imephu; sebenzisa isondo noma uncinze ngeminwe ukusondeza.
+292|Umfudlana waseMozambique
+293|I-mpox
+294|Abane-mpox
+295|Abane-mpox kusukela ngo-2022
+296|UmSulumane
+297|AmaSulumane % (Afrobarometer)
+298|AmaSulumane 60–80%
+299|AmaSulumane ≥80%
+300|AmaSulumane
+301|Igama nomngcele: Natural Earth.
+302|Igama ngesikhathi senkululeko
+303|Izibalo zikazwelonke ezivela eNhlanganweni Yezabasebenzi Yomhlaba; mbalwa amadolobha ase-Afrika ashicilela awawo.
+304|Ihhovisi lezibalo likazwelonke
+305|Isimangaliso semvelo
+306|Imvelo
+307|Amazwe angomakhelwane
+308|Abasha abanesifo sofuba
+309|Abasha abanesifo sofuba (TB) ngonyaka kubantu abangu-100,000.
+310|Abeluleki abayisishiyagalolunye bakuchazela ngolimi olulula. Ilebula ngemva komusho ngamunye isho lapho inombolo ivela khona.
+311|Ayikho idatha yale ndawo
+312|Abangenankolo
+313|Enyakatho
+314|INyakatho ye-Afrika
+315|ULwandlekazi i-Atlantic eNyakatho
+316|Akalona ilungu
+317|Inani lokuqubuka kwe-Ebola kusukela ngo-1976. Vula isendlalelo se-Ebola ukuze ubone ukuthi kwenzeka kuphi.
+318|Ulwandlekazi
+319|Izilwandle
+320|Emephini
+321|Okunye
+322|Omunye umKristu / ongashiwongo
+323|Our World in Data
+324|Ukubala kwezwe kuqhathaniswa ne-UN
+325|Amaphepha 2025
+326|Indlela
+327|Abantu
+328|Abantu (isilinganiso se-UN, 2024)
+329|Abantu ababulawa odlameni lwezepolitiki ezinyangeni eziyi-12 ezedlule, kubahlali abangu-100,000.
+330|Abantu nezilimi
+331|Itheku lasePheresiya
+332|Khetha umphakathi wezomnotho wesifunda (REC) ukuze ubone amazwe angamalungu awo.
+333|Khetha ofuna ukukubona: sebenzisa «Ngibonise» phezulu (abantu, imali, impilo, inkolo, isimo somhlaba…).
+334|Amathafa
+335|Udlame lwezepolitiki, izinyanga eziyi-12 ezedlule
+336|Ingxenye yesihlanu empofu kakhulu % (DHS)
+337|Imindeni empofu kakhulu
+338|Ushintsho lwabantu kuze kube ngu-2050 %
+339|Inani labantu
+340|Inani labantu 2050
+341|Ubumpofu %
+342|Ugesi MW
+343|Iziteshi zikagesi
+344|Iziteshi zikagesi nezimayini
+345|Iziteshi zikagesi MW
+346|Amandla eziteshi zikagesi
+347|Iziteshi zikagesi ngaphakathi kuka-km 60
+348|Abangenamandla / ababandlululwayo
+349|Ikhiqiza
+350|Ukukhiqiza
+351|Izibikezelo
+352|AmaProthestani namaVangeli
+353|Imitholampilo nezibhedlela zikahulumeni
+354|Izikhungo zezempilo zikahulumeni kubantu abangu-100,000 (i-Afrika engezansi kweSahara kuphela).
+355|Ukulingana kwamandla okuthenga: imali elungiswe ngokwamanani endawo ukuze kuqhathaniswe izimo zokuphila ngokulungile
+356|Ukuzamazama M4.5+
+357|Izinga likahulumeni
+358|Izinga likahulumeni (kokungu-100)
+359|Ihlathi lemvula
+360|Ukuhlolwa okusheshayo: ukuhlolwa komalaleveva ngokugwaza umunwe
+361|Ulwandle Olubomvu
+362|Imiphakathi Yezomnotho Yesifunda: amaqembu ohwebo ezifunda aqashelwa iNhlangano Yase-Afrika
+363|Umphakathi Wezomnotho Wesifunda: iqembu lohwebo lesifunda eliqashelwa iNhlangano Yase-Afrika
+364|Inkolo nezizwe lapha
+365|Inkolo nezizwe
+366|Izinkolo
+367|Imali ethunyelwayo US$
+368|Imali ethunyelwa abaphesheya
+369|Izingcaphuno zocwaningo
+370|Umkhiqizo wocwaningo
+371|Amaphepha ocwaningo ngo-2025
+372|Inzuzo yemithombo % ze-GDP
+373|I-Rift Valley
+374|Izigodi ze-Rift
+375|Ingozi yenhlekelele yosizo kusuka ku-0 kuya ku-10, ihlanganisa izingozi, ubuthakathaka namandla okubhekana nakho.
+376|Izingozi nezingxabano
+377|Umfula
+378|Imifula
+379|Imithetho
+380|Amanzi okuphuza aphephile
+381|IRiphabhulikhi Yentando Yeningi Yama-Arabhu YaseSahrawi (iSahara YaseNtshonalanga)
+382|Isayensi
+383|Umeluleki wesayensi
+384|Amaphepha esayensi kubantu abayisigidi ngo-2025.
+385|Ulwandle
+386|Amachweba
+387|Umeluleki wezokuphepha
+388|Ukuzikhipha
+389|Uzakwethu omkhulu noma omncane
+390|Izinsizakalo
+391|Ingxenye elandela izinkolo zendabuko zase-Afrika, ngesifunda.
+392|Ingxenye yabantu abadala abaneminyaka engu-15–49 abaphila ne-HIV. Izibalo zocwaningo lwesifunda lapho zikhona; ezikazwelonke kwezinye izindawo.
+393|Ingxenye yezingane eziyiminyaka engu-2–10 ezithwele isinambuzane somalaleveva esibulala kakhulu (Plasmodium falciparum)
+394|Ingxenye yezingane eziyiminyaka engu-2–10 ezithwele isinambuzane somalaleveva, elinganiswe njalo ku-km 5 yi-Malaria Atlas Project.
+395|Ingxenye yezingane ezithole yonke imigomo eyisisekelo.
+396|Ingxenye yezingane ezitholakale zinomalaleveva ocwaningweni lwemindeni.
+397|Ingxenye yendawo ngayinye embozwe izitshalo, njengoba ibonwa isathelayithi.
+398|Ingxenye yendawo ngayinye embozwe izihlahla, njengoba ibonwa isathelayithi.
+399|Ingxenye yemindeni enenetha yomiyane enomuthi okungenani eyodwa.
+400|Ingxenye yabantu besifunda ngasinye abasesizweni esikhulu kakhulu kuleso sifunda.
+401|Ingxenye yabantu abasengxenyeni yesihlanu empofu kakhulu yemindeni yezwe labo.
+402|Ingxenye yabantu abahlala ekhaya elinogesi.
+403|Ingxenye yabantu abaphila ngaphansi kuka-$2.15 ngosuku.
+404|Ingxenye yabantu abasebenzisa umthombo wamanzi ovikelekile.
+405|Ingxenye yamaKhatholika, ngesifunda.
+406|Ingxenye yamaKristu, ngesifunda.
+407|Ingxenye yamaSulumane, ngesifunda.
+408|Ingxenye yabantu abasebenzisa i-inthanethi.
+409|Ingxenye yabantu abanogesi ekhaya.
+410|Ingxenye yabantu abangaphansi kweminyaka eyi-15.
+411|Ingxenye yabesifazane abanomakhalekhukhwini.
+412|Ingxenye yabesifazane abafunde okungenani isikole samabanga aphezulu.
+413|Ingxenye yezingane ezincane ezimfushane kakhulu ngeminyaka yazo, uphawu lokungondleki isikhathi eside.
+414|Izifinyezo ezisetshenziswe kule mephu
+415|Ngibonise
+416|Iqhwa
+417|ULwandlekazi i-Atlantic eNingizimu
+418|Eningizimu
+419|INingizimu ye-Afrika
+420|Umphakathi Wentuthuko WaseNingizimu ye-Afrika
+421|Ikhilomitha-skwele
+422|Qala ukuhlola
+423|Umfudlana wolwandle
+424|Umfudlana waseGibraltar
+425|Amandla okuzamazama komhlaba okurekhodiwe kusukela ngo-1975. Ukukhanya kakhulu kusho amandla amaningi okuzamazama.
+426|Abafundi basemanyuvesi nasemakolishi, uma beqhathaniswa nenani labantu abasha abadala.
+427|Ukukhula okuthikamezekile % (DHS)
+428|Umsele waseSuez
+429|Isikhungo SobuChwepheshe Sikahulumeni waseSwitzerland, eZürich
+430|TB /100k
+431|Thinta noma iyiphi indawo ukuze uthole imininingwane elula. Thinta ulwandle ukuze uzwe indaba yalo.
+432|I-terawatt-hour: izigidi eziyinkulungwane zama-kilowatt-hour kagesi
+433|Isimo somhlaba
+434|Ukubhaliswa emfundweni ephakeme %
+435|INhlangano Yase-Afrika ihlukanisa amalungu ayo abe yizifunda ezinhlanu: eNyakatho, eNtshonalanga, Maphakathi, eMpumalanga naseNingizimu.
+436|Ingxenye yeMedithera phakathi kweGreece neTurkey.
+437|Ingxenye yeMedithera phakathi kwe-Italy namaBalkan.
+438|Ingxenye yolwandle phakathi kweSomalia neYemen exhuma uLwandle Olubomvu noLwandle lwase-Arabia; omunye wemizila yemikhumbi ematasa kakhulu emhlabeni.
+439|Umzila oxhuma uLwandle lwase-Arabia neTheku lasePheresiya.
+440|Ukugoba okukhulu kogu lwaseNtshonalanga ye-Afrika, kusuka eLiberia kuya eGabon. Kunezindawo ezinkulu zamafutha negesi olwandle.
+441|Inkolo enkulu kunazo zonke ezweni ngalinye (Pew Research Center, 2020). Ukuze ubone isifunda ngasinye, bheka Inkolo nezizwe.
+442|Inkolo enkulu kunazo zonke esifundeni ngasinye, kusukela ocwaningweni lwe-Afrobarometer.
+443|Inguqulo yemephu ye-Ethnic Power Relations
+444|Ingxenye esenyakatho-ntshonalanga yoLwandlekazi i-India, phakathi kwe-Arabia ne-India.
+445|Ingxenye esenyakatho ye-Atlantic, phakathi kwe-Afrika neYurophu ngakolunye uhlangothi namazwe aseMelika ngakolunye.
+446|Umxhumanisi uhlela ama-ejenti ngokwalokho ngamunye akudingayo nakukhiqizayo, uwasebenzisa ebhodini elihlanganyelwe, futhi ushicilela kuphela uma umhloli egunyaza.
+447|Ingxenye yoLwandlekazi i-India eduze neningizimu-ntshonalanga ye-India namaMaldives.
+448|Ingxenye yeMedithera ezungeze iZiqhingi ze-Balearic zaseSpain.
+449|Ingxenye yeMedithera phakathi kwe-Italy, iGreece neLibya.
+450|Ingxenye yeMedithera entshonalanga ye-Italy.
+451|Ulwandle phakathi kwe-Afrika neYurophu. Luhlangana ne-Atlantic eMfudlaneni waseGibraltar noLwandle Olubomvu ngoMsele waseSuez eGibhithe.
+452|Indawo ezungezile
+453|Ingxenye eseningizimu ye-Atlantic, phakathi kwe-Afrika neNingizimu Melika.
+454|Umfudlana wolwandle obanzi cishe ngo-km 30, phakathi kweDjibouti ne-Eritrea ohlangothini lwase-Afrika neYemen ohlangothini lwase-Arabia; uxhuma uLwandle Olubomvu neTheku lase-Aden.
+455|Ingxenye yoLwandlekazi i-India phakathi kweMozambique neMadagascar.
+456|Ichibi elikhulu kunawo wonke emhlabeni ngobukhulu, phakathi kweYurophu ne-Asia.
+457|Ulwandlekazi lwesithathu ngobukhulu emhlabeni. Luthinta iMpumalanga ye-Afrika kusuka eSomalia kuya eNingizimu Afrika; imimoya ye-monsoon yathwala uhwebo phakathi kwamachweba amaSwahili, i-Arabia ne-India amakhulu eminyaka.
+458|Le ndawo
+459|Le ndawo inakho:
+460|Isikhathi
+461|Izindawo ezivakashelwa kakhulu
+462|Amaqembu ohwebo
+463|Okwendabuko
+464|Inkolo yendabuko
+465|Inkolo yendabuko % (Afrobarometer)
+466|Okwendabuko ≥30%
+467|Isifo sofuba
+468|Isifo sofuba, isifo samaphaphu esibangelwa amagciwane
+469|Ulwandle i-Tyrrhenian
+470|Inkomba ye-UHC
+471|UMnyango we-UN Wezomnotho Nezenhlalakahle
+472|Inhlangano Yezizwe Ezihlangene Yezemfundo, Isayensi Namasiko
+473|Ihhovisi le-UN Lokuxhumanisa Izindaba Zosizo
+474|Izikhungo zaseMelika Zokulawula Nokuvimbela Izifo
+475|Ingxenye engaphansi kweminyaka eyi-15
+476|Ukufa kwezingane ezingaphansi kweminyaka emi-5
+477|Ukufa kwezingane ezingaphansi kweminyaka emi-5 (DHS)
+478|Izifinyezo ezidwetshelwe (njenge-GDP) ziyazichaza uma uzithinta noma udlulisa isikhombi phezu kwazo. Inombolo ngayinye isho umthombo wayo ku-«Mayelana».
+479|Izizwe Ezihlangene
+480|Inhlangano Yocwaningo Lomhlaba YaseMelika
+481|Ukufinyelela kwezempilo kubo bonke: ukuthi izinsizakalo zezempilo ezibalulekile zifinyelela kanjani kubo bonke
+482|Amanyuvesi
+483|Amanyuvesi nocwaningo
+484|Ukubhaliswa enyuvesi
+485|Amadolobha %
+486|Ingxenye yasemadolobheni
+487|Ukwanda kwedolobha
+488|Inani elikhiqizwa umuntu ngamunye ngonyaka, lilungiswe ngokwamanani endawo (PPP).
+489|Izixwayiso zomhloli
+490|Siyakwamukela ku-Ubuntu Atlas
+491|Ntshonalanga
+492|INtshonalanga ye-Afrika
+493|Okwenza le mephu ihluke
+494|Ukuthi umhlaba ubukeka kanjani usemkhathini: ugwadule, utshani, ihlathi, izintaba, amachibi namadolobha.
+495|Lokho leli dolobha elaziwa ngakho
+496|Lokho le mephu engakwazi
+497|Isimo sezwe ngalinye ku-AfCFTA: ilungu eligcwele, liqinisekisile, lisayinile kuphela, noma alisayinanga.
+498|Lapho abantu beminyene khona, lapho amahlathi ekhona, namanzi nokuqhekeka okubumba kokubili. Thinta noma yiliphi ikhadi ukuze uye khona.
+499|Abesifazane abanomakhalekhukhwini % (DHS)
+500|Abesifazane abafunde amabanga aphezulu+ % (DHS)
+501|Abesifazane abanomakhalekhukhwini
+502|Imfundo yabesifazane
+503|Izimangaliso
+504|Izimangaliso eziseduze
+505|Izimangaliso zase-Afrika
+506|Izinkomba Zentuthuko Yomhlaba (iBhange Lomhlaba)
+507|Inhlangano Yezempilo Yomhlaba
+508|Ifa Lomhlaba
+509|Izindawo zeFa Lomhlaba emephini
+510|Amathemba Abantu Bomhlaba: izilinganiso ezisemthethweni ze-UN
+511|World Resources Institute
+512|Izivuno zomdlalo
+513|Intsha
+514|indawo enkulu yamaminerali
+515|umfula omkhulu
+516|ujantshi wesitimela
+517|umfula
+518|ichweba
+519|umfudlana
+520|ngonyaka
+521|ngaphezu kolwandle
+522|phesheya
+523|ama-ejenti
+524|isikhumulo sezindiza
+525|cishe akunamuntu
+526|isikhumulo sezindiza
+527|ngamafuphi
+528|idolobha elikhulu lezohwebo
+529|inhloko-dolobha
+530|kuminyene
+531|abashonile
+532|izehlakalo
+533|amapulazi
+534|ihlathi
+535|amaqembu
+536|abaholi bohulumeni
+537|abaholi bezwe
+538|kunamagquma
+539|indawo yefa lomlando
+540|ngo
+541|lizimele kusukela ngo-{d} kusuka ku-{p}
+542|izilimi
+543|izindawo zamaminerali
+544|kuhlalwa ngokulingene
+545|akukho okubhaliwe
+546|alisayinanga
+547|abantu abahlala kule ndawo engu-km 25
+548|abantu ku-km²
+549|iziteshi zikagesi
+550|imvelo evikelekile
+551|liqinisekisile
+552|ichweba
+553|lisayinile
+554|imithombo
+555|ilungu eligcwele
+556|kuhlalwa kancane
+557|amaqembu ohwebo
+558|uhlobo lomhlaba
+559|amanyuvesi nocwaningo
+560|kuminyene kakhulu (idolobha)
+561|izimangaliso ezikhethwe ngemithetho eshicilelwe
+562|«Imininingwane yezwe» ivula umlando, abaholi, abantu, ikusasa nabaphesheya kwanoma yiliphi izwe.
+563|Ukudluliswa ngezingxoxo
+564|Futhi:
+565|indawo yedolobha elikhulu
+566|Inani labantu {a} → {b} ngo-2050 ({c})

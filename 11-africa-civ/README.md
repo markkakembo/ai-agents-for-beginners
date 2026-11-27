@@ -1,4 +1,4 @@
-# Lesson 11 — Africa Civ
+# Lesson 11 — Ubuntu Atlas (Africa Civ)
 
 A Civilization-style strategy map of Africa built from real data by **17 cooperating agents** and **38 sources**:
 8 African institutions, 25 international organisations and 5 open geodata sets. Inspired by Andrej Karpathy's
@@ -21,6 +21,7 @@ A Civilization-style strategy map of Africa built from real data by **17 coopera
 | **Almanac** | Per country: independence and colonial power, every head of state and government, ethnic groups and power status, languages, listed genocides, projections to 2050, diaspora and remittances |
 | **Advisors** | Nine advisors (economy, science, security, culture, faith, agriculture, energy, health, diplomacy). Every sentence cites its source |
 | **Explorer** | Any indicator against any other for 55 civs or 859 regions: scatter plot (auto log axes, Pearson r) and a sortable table linked to the map |
+| **11 languages** | English, Français, العربية (right-to-left), Kiswahili, Português, Hausa, አማርኛ, Yorùbá, isiZulu, Soomaali, 中文. The whole interface (567 strings) is translated; place names, data from sources and advisor sentences stay in English. Translations are AI-made: strong for French, Arabic, Portuguese, Mandarin and Swahili, and in need of native-speaker review for Hausa, Amharic, Yorùbá, isiZulu and Somali. Source files: `web/i18n/src/*.txt`, built and checked by `pipeline/build_i18n.py` |
 | **Plain language** | Every map has a simple name and a one-line explanation; every short form (AU, GDP, DHS, PfPR…) is defined on tap or hover, with a full glossary under **About**; a welcome card explains how to use the map |
 | **Surroundings** | Oceans, seas, gulfs and straits are named, and tapping one gives a short description; Europe and the Middle East are drawn as background land |
 | **Wonders** | 185, chosen by published rules (UNESCO sites, top research institutions, ≥1 GW dams, highest peaks, great lakes, mineral belts) |
