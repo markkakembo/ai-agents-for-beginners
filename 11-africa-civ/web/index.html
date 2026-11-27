@@ -232,7 +232,8 @@ let META, HEX, CIVS, REGS, CITIES, PTS, SOURCES, LM;
 let N, D, HX, HY, keyToHex, regById = {}, civByIso = {}, cityByHex = new Map();
 const view = { cx: 0, cy: 0, s: 0.1 };
 let W = 0, H = 0, DPR = 1, cache = null, cacheLens = null, sel = null, curLens = null;
-const layersOn = { cities: true, wonders: false, hotspots: true, rivers: true, lakes: true, rifts: true, forests: false, ebola: false, power: false, mines: false, airports: false, ports: false, quakes: false, institutions: false, borders: true };
+const FLAGS = {};
+const layersOn = { flags: true, cities: true, wonders: false, hotspots: true, rivers: true, lakes: true, rifts: true, forests: false, ebola: false, power: false, mines: false, airports: false, ports: false, quakes: false, institutions: false, borders: true };
 const canvas = $("#map"), ctx = canvas.getContext("2d");
 
 const fmt = (v, d = 0) => v == null || Number.isNaN(v) ? "—" : Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 });
@@ -446,6 +447,7 @@ function paint() {
   drawLandmarks();
   if (view.s < 0.5 && META.labels) drawLabels();
   drawPoints();
+  if (layersOn.flags) drawFlags();
   if (layersOn.cities) drawCities();
   if (sel != null) {
     const [sx, sy] = toScreen(HX[sel], HY[sel]);
@@ -641,6 +643,31 @@ function drawCities() {
     ctx.fillText(popTxt, sx + 18 + lw, sy + 4);
   }
 }
+function drawFlags() {
+  // flag size follows the country's size on screen, clamped so small states stay visible and big ones don't cover the map
+  for (const m of META.countries) {
+    const img = FLAGS[m.iso];
+    if (!img || !img.complete || !img.naturalWidth || m.lx == null) continue;
+    const [sx, sy] = toScreen(m.lx, m.ly);
+    if (sx < -60 || sy < -60 || sx > W + 60 || sy > H + 60) continue;
+    const span = Math.sqrt(m.area) * view.s;            // country's typical width in px
+    const w = Math.max(16, Math.min(56, span * 0.22)), h = w * 0.75;
+    if (span < 10 && view.s < 0.12 && m.area < 30000) continue;   // islands at continent zoom
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 4;
+    ctx.fillStyle = "#000"; ctx.fillRect(sx - w / 2 - 1, sy - h / 2 - 1, w + 2, h + 2);
+    ctx.shadowBlur = 0;
+    ctx.drawImage(img, sx - w / 2, sy - h / 2, w, h);
+    ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 0.8; ctx.strokeRect(sx - w / 2, sy - h / 2, w, h);
+    if (view.s > 0.09) {
+      ctx.font = "600 10px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "rgba(10,16,20,.75)";
+      const tw = ctx.measureText(m.name).width + 8; roundRect(sx - tw / 2, sy + h / 2 + 2, tw, 13, 6); ctx.fill();
+      ctx.fillStyle = "#f6efdc"; ctx.fillText(m.name, sx, sy + h / 2 + 12);
+    }
+    ctx.restore();
+  }
+}
+const flagImg = (iso, h = 18) => `<img src="flags/${iso}.svg" alt="Flag of ${esc(civByIso[iso]?.name || iso)}" style="height:${h}px;width:${h * 4 / 3}px;vertical-align:-3px;border:1px solid rgba(255,255,255,.35);border-radius:2px;margin-right:6px">`;
 function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
 // ------------------------------------------------------------------ legend
@@ -662,7 +689,7 @@ function renderLegend() {
   $("#lgBody").innerHTML = h;
 }
 function renderLayers() {
-  const names = { cities: "Cities", hotspots: "Dense areas", rivers: "Rivers", lakes: "Lakes", rifts: "Rift valleys", forests: "Forests", wonders: "Wonders", borders: "Borders", ebola: "Ebola outbreaks", power: "Power plants", mines: "Mines", airports: "Airports", ports: "Ports", quakes: "Quakes M6+", institutions: "Universities" };
+  const names = { flags: "Flags", cities: "Cities", hotspots: "Dense areas", rivers: "Rivers", lakes: "Lakes", rifts: "Rift valleys", forests: "Forests", wonders: "Wonders", borders: "Borders", ebola: "Ebola outbreaks", power: "Power plants", mines: "Mines", airports: "Airports", ports: "Ports", quakes: "Quakes M6+", institutions: "Universities" };
   $("#layers").innerHTML = Object.keys(names).map(k => `<label><input type="checkbox" id="ly-${k}" ${layersOn[k] ? "checked" : ""}>${names[k]}</label>`).join("");
   for (const k of Object.keys(names)) $("#ly-" + k).onchange = e => { layersOn[k] = e.target.checked; draw(); };
 }
@@ -750,7 +777,7 @@ function cityView(ct, c, r) {
     </dl>`;
 }
 function civView(c) {
-  $("#iTitle").textContent = c.name;
+  $("#iTitle").innerHTML = flagImg(c.iso, 20) + esc(c.name);
   $("#iSub").innerHTML = `${esc(c.au_region)} Africa · ${esc((c.recs || []).join(", ") || "no REC")}`;
   const row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
   const f = c.faith ? Object.entries(c.faith).sort((a, b) => b[1] - a[1]).filter(x => x[1] >= 1).map(([k, v]) => `${k} ${v.toFixed(0)}%`).join(", ") : "—";
@@ -792,7 +819,7 @@ function openAdvisors(iso) {
   const c = civByIso[iso];
   const cards = META.advisors.map(a => `<div class="advisor"><h4>${esc(a.title)} <small>${esc(a.yield_)}</small></h4>
      ${(c.briefings[a.key] || []).map(([t, s]) => `<p>${esc(t)}<span class="chip" title="${esc(S[s]?.name || s)} — ${esc(S[s]?.publisher || "")}">${esc(s)}</span></p>`).join("")}</div>`).join("");
-  openModal(`<header><h2>Council of ${esc(c.name)}</h2><select id="advCiv" aria-label="Choose civ">${opts}</select>
+  openModal(`<header><h2>${flagImg(c.iso, 22)}Council of ${esc(c.name)}</h2><select id="advCiv" aria-label="Choose civ">${opts}</select>
       <span class="sub">Nine advisors. Every sentence names its source; nothing is generated beyond the data.</span></header>
     <div class="content"><div class="council">${cards}</div></div>`, () => { $("#advCiv").onchange = e => openAdvisors(e.target.value); });
 }
@@ -878,7 +905,8 @@ function openAlmanac(iso) {
   const sec = (title, small, inner, open) => `<details class="ag" ${open ? "open" : ""}><summary>${title}${small ? `<small>${small}</small>` : ""}</summary><div class="inner">${inner}</div></details>`;
   const hist = I ? `<dl class="kv">
       <dt>Independence</dt><dd>${esc(I.date)}</dd>
-      <dt>From</dt><dd style="white-space:normal">${esc(I.power)}</dd>
+      <dt>From</dt><dd style="white-space:normal">${esc(I.from_power || I.power)}</dd>
+      <dt>Colonial history</dt><dd style="white-space:normal">${esc(I.power)}</dd>
       <dt>Colony known as</dt><dd style="white-space:normal">${esc(I.colonial_name)}</dd>
       <dt>Name at independence</dt><dd style="white-space:normal">${esc(I.name_then)}</dd>
       <dt>Path</dt><dd style="white-space:normal">${esc(I.via && I.via !== "–" ? I.via : "Negotiated transfer")}</dd>
@@ -886,6 +914,7 @@ function openAlmanac(iso) {
       ${I.date_text && I.date_text !== I.date ? `<p class="note">Dates in the record: ${esc(I.date_text)}</p>` : ""}
       ${(I.also || []).map(a => `<p class="note">Also: ${esc(a)}</p>`).join("")}`
     : iso === "ETH" ? `<p>Ethiopia was never colonised. Italy occupied it from 1936 to 1941; it was a founding member of the League of Nations and the UN.</p><p class="note">Not in the decolonisation table; summarised from the standard historical record.</p>`
+    : iso === "SSD" ? `<p>South Sudan became independent from Sudan on 9 July 2011, after a referendum under the 2005 Comprehensive Peace Agreement. Before 1956 it was part of Anglo-Egyptian Sudan.</p>`
     : iso === "ESH" ? `<p>Spain withdrew in 1976. Sovereignty is disputed between Morocco and the Sahrawi Arab Democratic Republic, an AU member since 1982.</p>`
     : `<p class="note">No record in the decolonisation table.</p>`;
   const lead = `${leaderList(A.heads_of_state)}${A.heads_of_government ? `<hr style="border:0;border-top:1px dashed var(--line);margin:4px 0">${leaderList(A.heads_of_government)}` : ""}
@@ -915,7 +944,7 @@ function openAlmanac(iso) {
       <dl class="kv"><dt>Remittances received</dt><dd>${c.remit_usd ? big(c.remit_usd) : "—"}${c.remit_gdp ? " · " + c.remit_gdp.toFixed(1) + "% of GDP" : ""}</dd></dl>
       <p class="note">UN DESA counts first-generation migrants (foreign-born). Wider “diaspora” figures that include descendants are much larger and are not consistently measured.</p>`
     : `<p class="note">No migrant-stock estimate.</p>`;
-  $("#almBody").innerHTML = `<div class="hero"><b>${esc(c.name)}</b><span class="sub">${esc(c.au_region)} Africa${I ? " · independent since " + esc(I.date) + " from " + esc(I.power) : ""}</span></div>
+  $("#almBody").innerHTML = `<div class="hero"><b>${flagImg(iso, 24)}${esc(c.name)}</b><span class="sub">${esc(c.au_region)} Africa${I ? " · independent since " + esc(I.date) + " from " + esc(I.from_power || I.power) : ""}</span></div>
     ${sec("History", I ? I.date.slice(-4) : "", hist, true)}
     ${sec("Leaders", `${A.heads_of_state?.count ?? 0} heads of state${A.heads_of_government ? " · " + A.heads_of_government.count + " heads of govt" : ""}`, lead, false)}
     ${sec("Peoples & languages", `${G ? G.count + " groups · " : ""}${Lg ? Lg.count + " languages" : ""}`, peoples, false)}
@@ -1079,6 +1108,7 @@ async function boot() {
   REGS.forEach(r => regById[r.id] = r);
   CIVS.forEach(c => civByIso[c.iso] = c);
   CITIES.forEach(c => { if (!cityByHex.has(c.h)) cityByHex.set(c.h, c); });
+  for (const c of CIVS) { const im = new Image(); im.onload = draw; im.src = `flags/${c.iso}.svg`; FLAGS[c.iso] = im; }
   politicalColors(); buildBorders();
   FORSEG = clusterSegs(LM.forests.map(f => f.ids)); HOTSEG = clusterSegs(LM.hotspots.map(h => h.ids));
   forestSet = LM.forests.flatMap(f => f.ids);

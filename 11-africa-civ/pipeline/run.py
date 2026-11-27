@@ -184,9 +184,19 @@ def export(bb):
         labels.append(dict(name=p.get("NAME") or p.get("name"), kind=p.get("FEATURECLA") or p.get("featurecla"),
                            x=round(float(x[0])), y=round(float(y[0])), rank=p.get("SCALERANK") or p.get("scalerank")))
 
+    # flag anchor: Natural Earth label point of each country
+    label_pts = {}
+    from afciv.config import NE_TO_ISO
+    for f in json.load(open(RAW / "ne_10m_admin_0_countries.geojson"))["features"]:
+        pp = f["properties"]
+        c = NE_TO_ISO.get(pp["ADM0_A3"], pp["ADM0_A3"])
+        if c in COUNTRIES and pp["ADM0_A3"] != "SOL" and pp.get("LABEL_X") is not None:
+            x, y = xy_km([pp["LABEL_X"]], [pp["LABEL_Y"]])
+            label_pts[c] = dict(lx=round(float(x[0])), ly=round(float(y[0])), area=int(bb["countries"][c]["area_km2"]))
+
     meta = dict(
         built=time.strftime("%Y-%m-%d"), spacing_km=GRID_SPACING_KM, projection=PROJ,
-        countries=[dict(iso=c, name=COUNTRIES[c][0], region=COUNTRIES[c][1]) for c in iso_list],
+        countries=[dict(iso=c, name=COUNTRIES[c][0], region=COUNTRIES[c][1], **label_pts.get(c, {})) for c in iso_list],
         adm=[dict(name=str(nm), iso=str(i)) for nm, i in zip(g["adm_names"], g["adm_iso"])],
         terrain=TERRAIN, recs=RECS, rec_notes=REC_NOTES,
         rules=dict(terrain=TERRAIN_RULES, yields=YIELD_RULES, districts=DISTRICT_RULES, wonders=WONDER_RULES,

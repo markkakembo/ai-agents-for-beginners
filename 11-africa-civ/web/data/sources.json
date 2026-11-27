@@ -36,6 +36,18 @@
   "notes": ""
  },
  {
+  "id": "decolonisation",
+  "name": "Independence dates and colonial powers",
+  "publisher": "National records / colonial archives (compiled, Decolonisation of Africa)",
+  "kind": "african",
+  "url": "https://en.wikipedia.org/wiki/Decolonisation_of_Africa",
+  "used_for": "Almanac: independence, colonial power, first head of state",
+  "license": "CC BY-SA",
+  "retrieved": "2026-11-27",
+  "n_records": 55,
+  "notes": ""
+ },
+ {
   "id": "nso",
   "name": "Official population figures (latest census or official estimate)",
   "publisher": "National statistics offices (NPC Nigeria, ESS Ethiopia, CAPMAS, Stats SA, KNBS, NBS Tanzania, UBOS, INS ...)",
@@ -84,6 +96,30 @@
   "notes": ""
  },
  {
+  "id": "genocides",
+  "name": "List of genocides (events, periods, estimated deaths)",
+  "publisher": "Compiled from scholarly and legal sources (Wikipedia list)",
+  "kind": "international",
+  "url": "https://en.wikipedia.org/wiki/List_of_genocides",
+  "used_for": "Almanac: genocides and genocidal massacres located in each civ",
+  "license": "CC BY-SA",
+  "retrieved": "2026-11-27",
+  "n_records": 14,
+  "notes": ""
+ },
+ {
+  "id": "epr",
+  "name": "Ethnic Power Relations core dataset 2021",
+  "publisher": "ETH Zürich, International Conflict Research",
+  "kind": "international",
+  "url": "https://icr.ethz.ch/data/epr/core/",
+  "used_for": "Almanac: politically relevant ethnic groups, population share and access to power",
+  "license": "Free for academic use with citation (Vogt et al. 2015)",
+  "retrieved": "2026-11-27",
+  "n_records": 52,
+  "notes": ""
+ },
+ {
   "id": "inform",
   "name": "INFORM Risk Index 2025",
   "publisher": "European Commission JRC / UN OCHA (via HDX)",
@@ -105,6 +141,18 @@
   "license": "CC BY 3.0",
   "retrieved": "2026-11-27",
   "n_records": 0,
+  "notes": ""
+ },
+ {
+  "id": "glottolog",
+  "name": "Glottolog 5 languoid catalogue",
+  "publisher": "Max Planck Institute for Evolutionary Anthropology",
+  "kind": "international",
+  "url": "https://glottolog.org/",
+  "used_for": "Almanac: number of languages spoken in each country (proxy for ethnolinguistic diversity)",
+  "license": "CC BY 4.0",
+  "retrieved": "2026-11-27",
+  "n_records": 3342,
   "notes": ""
  },
  {
@@ -180,6 +228,18 @@
   "notes": ""
  },
  {
+  "id": "undesa_ims",
+  "name": "International Migrant Stock 2024 (by destination and origin)",
+  "publisher": "UN DESA Population Division",
+  "kind": "international",
+  "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock",
+  "used_for": "Almanac: diaspora size, top destination countries, growth since 1990",
+  "license": "UN terms of use",
+  "retrieved": "2026-11-27",
+  "n_records": 55,
+  "notes": ""
+ },
+ {
   "id": "whc",
   "name": "World Heritage List",
   "publisher": "UNESCO World Heritage Centre (via per-country Wikipedia lists)",
@@ -216,15 +276,39 @@
   "notes": ""
  },
  {
+  "id": "wikidata",
+  "name": "Office holders: heads of state and government",
+  "publisher": "Wikidata (structured, CC0)",
+  "kind": "international",
+  "url": "https://query.wikidata.org/",
+  "used_for": "Almanac: every president / monarch / prime minister with dates",
+  "license": "CC0",
+  "retrieved": "2026-11-27",
+  "n_records": 458,
+  "notes": ""
+ },
+ {
   "id": "wdi",
   "name": "World Development Indicators",
   "publisher": "World Bank",
   "kind": "international",
   "url": "https://data.worldbank.org/",
-  "used_for": "39 national indicators (latest year 2015-2025)",
+  "used_for": "40 national indicators (latest year 2015-2025)",
   "license": "CC BY 4.0",
   "retrieved": "2026-11-27",
-  "n_records": 1945,
+  "n_records": 1993,
+  "notes": ""
+ },
+ {
+  "id": "wb_proj",
+  "name": "Population estimates and projections; Global Economic Prospects forecasts",
+  "publisher": "World Bank (HNP projections; GEP)",
+  "kind": "international",
+  "url": "https://datacatalog.worldbank.org/",
+  "used_for": "Almanac: population to 2050, GDP growth forecasts",
+  "license": "CC BY 4.0",
+  "retrieved": "2026-11-27",
+  "n_records": 54,
   "notes": ""
  },
  {
@@ -273,6 +357,18 @@
   "license": "ODC-By",
   "retrieved": "2026-11-27",
   "n_records": 2,
+  "notes": ""
+ },
+ {
+  "id": "flags",
+  "name": "National flags (SVG, 4:3)",
+  "publisher": "flag-icons by Panayiotis Lipiridis (lipis/flag-icons)",
+  "kind": "open-geo",
+  "url": "https://github.com/lipis/flag-icons",
+  "used_for": "Flag overlays on the map, Almanac and Civ panel",
+  "license": "MIT",
+  "retrieved": "2026-11-27",
+  "n_records": 55,
   "notes": ""
  }
 ]

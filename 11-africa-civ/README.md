@@ -19,6 +19,8 @@
 | **Lenses** | 44 lenses: political, AU regions, trade blocs, AfCFTA, governance, terrain, elevation, cropland, forest, density, youth, census-vs-UN, faith, gold (GDP), wealth, growth, poverty, electricity, production, internet, degrees, science, life expectancy, clinics, conflict, seismic, crisis risk, plus **8 epidemic lenses** (HIV, malaria parasite rate, malaria RDT positivity, bed nets, cholera, mpox, Ebola, TB) and **9 subnational household-survey (DHS) lenses** (stunting, under-5 mortality, vaccination, water, electricity, women's schooling, women's phone ownership, poorest wealth fifth, fertility) |
 | **Landscape** | Overlays for rivers, lakes (the seven African Great Lakes highlighted), the Great Rift Valley's two branches plus the Nubia–Somalia plate boundary, named forest blocks, and glowing outlines around dense-population clusters. The **Landscape** panel lists them all with fly-to |
 | **Advisors** | Nine (Economic, Science, Security, Culture, Faith, Agriculture, Energy & Industry, Health, Diplomatic), and every sentence cites its source |
+| **Almanac** | Side drawer with a country dropdown: independence date and colonial power, every head of state and government (Wikidata), politically relevant ethnic groups and their access to power (ETH Zürich EPR), language counts (Glottolog), listed genocides with death estimates, World Bank projections to 2050, GDP growth forecasts, and the diaspora (UN DESA migrant stock, top destinations, remittances) |
+| **Flags** | Each country's flag (flag-icons, MIT) drawn at its label point on the map and shown in the Almanac, Civ panel and advisors |
 | **Explorer** | Any indicator × any indicator for 55 civs or 859 regions: scatter plot (auto log axes, Pearson r) + sortable table, linked to the map |
 | **Wonders** | 185, chosen by published rules (UNESCO sites, Great Libraries, Great Dams, Great Peaks, Great Lakes, Great Mines) |
 
@@ -55,6 +57,10 @@ Johannesburg is a *Knowledge capital* with a gold Mine district. The full rulebo
 **Epidemics**: Malaria Atlas Project (*P. falciparum* parasite rate surface, latest year) · WHO cholera reports and
 mpox confirmed cases (via Our World in Data) · WHO/CDC Ebola outbreak records since 1976 (compiled list, geocoded to the
 named town or province) · World Bank/WHO HIV prevalence and TB incidence.
+
+**Almanac**: decolonisation records (independence, colonial power) · Wikidata office holders · ETH Zürich Ethnic Power
+Relations 2021 · Glottolog 5 · List of genocides (plus events Wikidata classifies as genocide, labelled separately) ·
+World Bank population projections and Global Economic Prospects · UN DESA International Migrant Stock 2024.
 
 **Landforms**: Natural Earth rivers, lakes and Great Rift Valley regions · PB2002 plate boundaries (Bird 2003) for the
 Nubia–Somalia rift line.
@@ -135,7 +141,11 @@ Network hosts the pipeline needs: `api.worldbank.org`, `ghoapi.azureedge.net`, `
    Countries without a recent DHS, MIS or AIS (most of North Africa, Somalia, Eritrea, Libya) show no subnational value.
 7. Cholera counts are cases reported to WHO, which are heavily under-reported. Ebola outbreaks without a named place are
    pinned to the country's most populous area.
-8. IMF WEO projections were not used because the IMF API refused automated clients. Growth and inflation come from the World Bank.
+8. "Tribes and clans" have no uniform count. The Almanac shows EPR's politically relevant groups (clan families in Somalia)
+   and Glottolog language counts instead. Diaspora means first-generation emigrants (UN DESA), not descendants.
+9. Leader lists are whatever Wikidata records for each office, including acting holders. Pre-republic monarchs and
+   governors-general appear only where Wikidata ties them to that office.
+10. IMF WEO projections were not used because the IMF API refused automated clients. Growth and inflation come from the World Bank.
 
 ## Extending it
 

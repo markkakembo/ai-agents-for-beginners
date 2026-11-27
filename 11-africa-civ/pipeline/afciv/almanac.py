@@ -30,6 +30,8 @@ from .agent import Agent, LEDGER, SourceRecord, http_get, save_work
 from .config import COUNTRIES, ISO
 from .scouts import ISO2, WIKI, _num, to_iso, wiki_tables
 
+POWERS = ["United Kingdom", "France", "Belgium", "Portugal", "Spanish State", "Spain", "Kingdom of Italy", "Italy",
+          "German Empire", "Ottoman Empire", "South Africa", "Egypt", "Ethiopia", "Sudan", "United States", "Netherlands"]
 UA_WD = {"User-Agent": "africa-civ-open-data-pipeline/1.0 (educational; ai-agents-for-beginners course)",
          "Accept": "application/sparql-results+json"}
 EPR_ALIAS = {"Congo, DRC": "COD", "Congo": "COG", "Cote D'Ivoire": "CIV", "Ivory Coast": "CIV", "Zaire": "COD",
@@ -45,7 +47,7 @@ class Historian(Agent):
 
     def run(self):
         A = {iso: {} for iso in ISO}
-        for step in (self.independence, self.leaders, self.peoples, self.languages, self.genocides,
+        for step in (self.flags, self.independence, self.leaders, self.peoples, self.languages, self.genocides,
                      self.projections, self.diaspora):
             try:
                 step(A)
@@ -57,6 +59,28 @@ class Historian(Agent):
         self.report.coverage = cov
         save_work("almanac.json", A)
         return self.report
+
+    # ------------------------------------------------------------- flags
+    def flags(self, A):
+        from .agent import WEB_DATA
+        LEDGER.register(SourceRecord("flags", "National flags (SVG, 4:3)", "flag-icons by Panayiotis Lipiridis (lipis/flag-icons)",
+                                     "open-geo", "https://github.com/lipis/flag-icons", "Flag overlays on the map, Almanac and Civ panel",
+                                     "MIT"))
+        out = WEB_DATA.parent / "flags"
+        out.mkdir(exist_ok=True)
+        inv = {v: k for k, v in ISO2.items()}
+        n = 0
+        for iso in ISO:
+            cc = inv[iso].lower()
+            svg = http_get(f"https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/{cc}.svg")
+            if "<svg" not in svg:
+                self.log(f"flag {iso}: not an SVG", "warn")
+                continue
+            (out / f"{iso}.svg").write_text(svg)
+            A[iso]["flag"] = f"flags/{iso}.svg"
+            n += 1
+        LEDGER.count("flags", n)
+        self.log(f"flags: {n}")
 
     # ------------------------------------------------------------- independence
     def independence(self, A):
@@ -88,7 +112,13 @@ class Historian(Agent):
             # headline = first post-1945 date not marked de jure; else the first date
             cand = [d for d in dates if int(d[-4:]) >= 1945 and not re.search(re.escape(d) + r"\s*\(de jure\)", raw)]
             head = (cand or dates or [raw])[0]
-            rec = dict(name_then=nm, date=head, date_text=raw, colonial_name=clean(r["Colonial name"]),
+            chain = clean(r["Colonial power"])
+            powers = [pw for pw in POWERS if pw in chain]
+            powers = [pw for pw in powers if not any(pw != o and pw in o for o in powers)]       # "Spain" inside "Spanish State"
+            powers.sort(key=chain.find)
+            # the power left at the headline date: drop pre-1919 empires when a later power follows
+            from_ = [pw for pw in powers if not (int(head[-4:]) >= 1945 and pw in ("German Empire", "Ottoman Empire") and len(powers) > 1)] if head[-4:].isdigit() else powers
+            rec = dict(name_then=nm, date=head, date_text=raw, from_power=" & ".join(from_) or chain, colonial_name=clean(r["Colonial name"]),
                        power=clean(r["Colonial power"]), first_leader=clean(r.get("First head of state")),
                        via=clean(r.get("Independence won through")))
             prev = A[iso].get("independence")
@@ -112,29 +142,42 @@ class Historian(Agent):
         import time as _t
         rows = defaultdict(lambda: defaultdict(dict))
         offices = defaultdict(dict)
-        for iso in ISO:
-            q = f"""SELECT ?role ?officeLabel ?personLabel ?start ?end WHERE {{
-  ?c wdt:P298 "{iso}" .
-  {{ ?c wdt:P1906 ?office . BIND("head of state" AS ?role) }} UNION {{ ?c wdt:P1313 ?office . BIND("head of government" AS ?role) }}
-  ?person p:P39 ?st . ?st ps:P39 ?office .
+        # stage 1: the office items each country names as head of state (P1906) / government (P1313)
+        vals = " ".join(f'"{i}"' for i in ISO)
+        q1 = f"""SELECT ?iso ?hos ?hosLabel ?hog ?hogLabel WHERE {{ VALUES ?iso {{ {vals} }} ?c wdt:P298 ?iso .
+  OPTIONAL {{ ?c wdt:P1906 ?hos }} OPTIONAL {{ ?c wdt:P1313 ?hog }}
+  SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }} }}"""
+        js = http_get("https://query.wikidata.org/sparql", params={"query": q1, "format": "json"}, as_json=True,
+                      timeout=90, headers=UA_WD)
+        office_of = defaultdict(dict)
+        for b_ in js["results"]["bindings"]:
+            iso = b_["iso"]["value"]
+            for role, k in (("head of state", "hos"), ("head of government", "hog")):
+                if k in b_:
+                    office_of[iso][role] = (b_[k]["value"].rsplit("/", 1)[-1], b_[k + "Label"]["value"])
+        # stage 2: holders of each office (a constant subject keeps the query fast)
+        for iso, roles in office_of.items():
+            if roles.get("head of government") and roles.get("head of state") and roles["head of government"][0] == roles["head of state"][0]:
+                roles.pop("head of government")      # presidential systems: one office does both jobs
+            for role, (qid, label) in roles.items():
+                q = f"""SELECT ?personLabel ?start ?end WHERE {{ ?person p:P39 ?st . ?st ps:P39 wd:{qid} .
   OPTIONAL {{ ?st pq:P580 ?start }} OPTIONAL {{ ?st pq:P582 ?end }}
-  SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
-}}"""
-            try:
-                js = http_get("https://query.wikidata.org/sparql", params={"query": q, "format": "json"}, as_json=True,
-                              timeout=90, headers=UA_WD)
-            except RuntimeError as e:
-                self.log(f"leaders {iso}: {e}", "warn")
-                continue
-            _t.sleep(0.5)
-            for b_ in js["results"]["bindings"]:
-                role, name = b_["role"]["value"], b_["personLabel"]["value"]
-                if re.fullmatch(r"Q\d+", name):
+  SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }} }}"""
+                try:
+                    js = http_get("https://query.wikidata.org/sparql", params={"query": q, "format": "json"}, as_json=True,
+                                  timeout=60, headers=UA_WD)
+                except RuntimeError as e:
+                    self.log(f"leaders {iso} {role}: {e}", "warn")
                     continue
-                start = b_.get("start", {}).get("value", "")[:10]
-                end = b_.get("end", {}).get("value", "")[:10]
-                rows[iso][role][(name, start)] = dict(name=name, start=start, end=end)
-                offices[iso][role] = b_["officeLabel"]["value"]
+                _t.sleep(0.3)
+                offices[iso][role] = label
+                for b_ in js["results"]["bindings"]:
+                    name = b_["personLabel"]["value"]
+                    if re.fullmatch(r"Q\d+", name):
+                        continue
+                    start = b_.get("start", {}).get("value", "")[:10]
+                    end = b_.get("end", {}).get("value", "")[:10]
+                    rows[iso][role][(name, start)] = dict(name=name, start=start, end=end)
         for iso in ISO:
             for role, field in (("head of state", "heads_of_state"), ("head of government", "heads_of_government")):
                 terms = sorted(rows[iso][role].values(), key=lambda t: t["start"] or "9999")
@@ -242,9 +285,9 @@ class Historian(Agent):
                 if re.fullmatch(r"Q\d+", ev):
                     continue
                 have = " ".join(g["event"].lower() for g in A[iso].get("genocides", []))
-                if ev.lower()[:12] in have:
-                    continue
                 yr = (b_.get("start") or b_.get("pt") or {}).get("value", "")[:4]
+                if ev.lower()[:12] in have or any(g.get("tier") == "list" and g["start"][:4] == yr for g in A[iso].get("genocides", [])):
+                    continue   # same event already in the main list
                 A[iso].setdefault("genocides", []).append(dict(event=ev, location="", start=yr, end="", low="", high="",
                                                                tier="wikidata"))
                 n += 1
