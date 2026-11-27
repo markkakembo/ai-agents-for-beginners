@@ -30,9 +30,10 @@ from afciv.verifier import Verifier                                  # noqa: E40
 from afciv.epidemics import DHS_IND, DHSScout, EpidemicScout          # noqa: E402
 from afciv.landmarks import Geographer                               # noqa: E402
 from afciv.almanac import Historian                                  # noqa: E402
+from afciv.peoples import RELIGIONS, Ethnographer                    # noqa: E402
 
 AGENTS = [Verifier, AdvisorCouncil, Translator, Reconciler, Cartographer, StatsScout, AfricaScout,
-          FaithScout, InfraScout, HazardScout, KnowledgeScout, HeritageScout, DHSScout, EpidemicScout, Geographer, Historian]
+          FaithScout, InfraScout, HazardScout, KnowledgeScout, HeritageScout, DHSScout, EpidemicScout, Geographer, Historian, Ethnographer]
 
 
 def plan(agents):
@@ -85,6 +86,12 @@ def export(bb):
         return np.where(np.isfinite(a), np.round(a * 10), -1).astype(int).tolist()
     hexes["dhs"] = {k: q10(v) for k, v in bb["dhs"]["values"].items()}
     hexes["pf"] = q10(bb["epidemics"]["malaria_pfpr"])
+    PE = bb["peoples"]
+    hexes["abr"] = PE["hex_reg"].tolist()
+    hexes["egr"] = PE["hex_group"].tolist()
+    (WEB_DATA / "peoples.json").write_text(json.dumps(dict(
+        regions=[{k: v for k, v in r.items() if k not in ("adm",)} for r in PE["regions"]],
+        homelands=PE["homelands"]), ensure_ascii=False, separators=(",", ":")))
     (WEB_DATA / "hexes.json").write_text(json.dumps(hexes, separators=(",", ":")))
 
     # countries
@@ -121,13 +128,22 @@ def export(bb):
     adm, popw = g["adm"], H["pop"]
     A = len(g["adm_names"])
     layers = dict(bb["dhs"]["values"], pfpr=bb["epidemics"]["malaria_pfpr"])
+    PE = bb["peoples"]
+    R = PE["regions"]
+    hr = PE["hex_reg"]
+    def ab(f):
+        return np.array([f(R[k]) if k >= 0 else np.nan for k in hr], float)
+    layers["ab_muslim"] = ab(lambda r: r["rel"].get("muslim", np.nan) if r["rel"] else np.nan)
+    layers["ab_christian"] = ab(lambda r: sum(r["rel"].get(x, 0) for x in ("catholic", "protestant", "christian_other")) if r["rel"] else np.nan)
+    layers["ab_traditional"] = ab(lambda r: r["rel"].get("traditional", np.nan) if r["rel"] else np.nan)
+    layers["ab_eth_frac"] = ab(lambda r: r["eth_frac"] if r["eth_frac"] is not None else np.nan)
     for k, v in layers.items():
         v = np.asarray(v, float)
         ok = (adm >= 0) & np.isfinite(v)
         num = np.bincount(adm[ok], v[ok] * popw[ok], A)
         den = np.bincount(adm[ok], popw[ok], A)
         for r in regs:
-            r["dhs_" + k if k != "pfpr" else "pfpr"] = round(float(num[r["id"]] / den[r["id"]]), 1) if den[r["id"]] > 0 else None
+            r[("dhs_" + k) if k in DHS_IND else k] = round(float(num[r["id"]] / den[r["id"]]), 1) if den[r["id"]] > 0 else None
     (WEB_DATA / "regions.json").write_text(json.dumps(regs, ensure_ascii=False))
 
     # points

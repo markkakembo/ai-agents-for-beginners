@@ -228,12 +228,12 @@ details.ag > summary small { font: 500 11px var(--f-data); color: var(--muted); 
 // ------------------------------------------------------------------ state
 const $ = s => document.querySelector(s);
 const S3 = Math.sqrt(3);
-let META, HEX, CIVS, REGS, CITIES, PTS, SOURCES, LM;
+let META, HEX, CIVS, REGS, CITIES, PTS, SOURCES, LM, PE;
 let N, D, HX, HY, keyToHex, regById = {}, civByIso = {}, cityByHex = new Map();
 const view = { cx: 0, cy: 0, s: 0.1 };
 let W = 0, H = 0, DPR = 1, cache = null, cacheLens = null, sel = null, curLens = null;
 const FLAGS = {};
-const layersOn = { flags: true, cities: true, wonders: false, hotspots: true, rivers: true, lakes: true, rifts: true, forests: false, ebola: false, power: false, mines: false, airports: false, ports: false, quakes: false, institutions: false, borders: true };
+const layersOn = { homelands: false, flags: true, cities: true, wonders: false, hotspots: true, rivers: true, lakes: true, rifts: true, forests: false, ebola: false, power: false, mines: false, airports: false, ports: false, quakes: false, institutions: false, borders: true };
 const canvas = $("#map"), ctx = canvas.getContext("2d");
 
 const fmt = (v, d = 0) => v == null || Number.isNaN(v) ? "—" : Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 });
@@ -290,7 +290,7 @@ function buildLenses() {
   add({ id: "density", group: "People", name: "Population density", val: i => HEX.p[i] / 541, log: true, ramp: R.heat, dom: [1, 3000], unit: "/km²", src: "Meta HRSL calibrated to UN WPP 2024" });
   add({ id: "youth", group: "People", name: "Youth (age 0–14)", val: civNum("pop_0_14"), ramp: R.seq, dom: [15, 50], unit: "%", src: "World Bank WDI" });
   add({ id: "census", group: "People", name: "Census vs UN estimate", val: civNum("census_gap_pct"), ramp: R.div, dom: [-25, 25], unit: "%", src: "National statistics offices vs UN WPP 2024" });
-  add({ id: "faith", group: "People", name: "Faith (majority)", cat: i => faithColor(civ(i).faith), legend: { cats: { Christian: FAITH_C.christian, Muslim: FAITH_C.muslim, "Mixed (<60%)": "#7d8f86", "Folk & other": FAITH_C.other } }, src: "Pew Research Center 2020" });
+  add({ id: "faith", group: "People", name: "Faith (national, Pew)", cat: i => faithColor(civ(i).faith), legend: { cats: { Christian: FAITH_C.christian, Muslim: FAITH_C.muslim, "Mixed (<60%)": "#7d8f86", "Folk & other": FAITH_C.other } }, src: "Pew Research Center 2020" });
   add({ id: "gold", group: "Economy", name: "Gold: GDP per hex", val: i => HEX.gold[i], log: true, ramp: R.gold, dom: [1, 3000], unit: " US$m", src: "World Bank GDP split by population (modelled)" });
   add({ id: "wealth", group: "Economy", name: "GDP per capita (PPP)", val: civNum("gdp_pc_ppp"), log: true, ramp: R.gold, dom: [800, 30000], unit: " int$", src: "World Bank WDI" });
   add({ id: "growth", group: "Economy", name: "Real GDP growth", val: civNum("growth"), ramp: R.div, dom: [-6, 10], unit: "%", src: "World Bank WDI" });
@@ -317,6 +317,23 @@ function buildLenses() {
     ["mobile_w", "Women owning a phone", R.blue, [10, 95]], ["poorest", "In national poorest fifth", R.heat, [0, 70]], ["tfr", "Fertility (DHS)", R.heat, [2, 8]]]) {
     add({ id: "dhs_" + k, group: "Household surveys (DHS)", name: lab, val: dhs(k), ramp: rp, dom: dm, unit: dhsMeta[k].unit === "%" ? "%" : " " + dhsMeta[k].unit, src: `DHS Program, latest survey per country since 2010 (${dhsMeta[k].countries} countries)` });
   }
+  const abr = i => { const k = HEX.abr[i]; return k >= 0 ? PE.regions[k] : null; };
+  const relv = key => i => { const r = abr(i); if (!r || !r.rel || r.rel[key] == null && key !== "christian") return null;
+    return key === "christian" ? (r.rel.catholic || 0) + (r.rel.protestant || 0) + (r.rel.christian_other || 0) : r.rel[key]; };
+  const FG = "Faith & ethnicity (by region)", ABSRC = "Afrobarometer R10 (2024–25; R9 where absent), weighted shares per survey region";
+  add({ id: "rel_major", group: FG, name: "Religious majority by region", cat: i => { const r = abr(i); if (!r || !r.rel || !Object.keys(r.rel).length) return NODATA;
+      const m = r.rel.muslim || 0, c = (r.rel.catholic || 0) + (r.rel.protestant || 0) + (r.rel.christian_other || 0), t = r.rel.traditional || 0;
+      return m >= 80 ? "#1f7d65" : m >= 60 ? "#3fa98c" : c >= 80 ? "#2f5f9e" : c >= 60 ? "#5b86c4" : t >= 30 ? "#c99550" : "#8a8f6a"; },
+    legend: { cats: { "Muslim ≥80%": "#1f7d65", "Muslim 60–80%": "#3fa98c", "Christian ≥80%": "#2f5f9e", "Christian 60–80%": "#5b86c4", "Traditional ≥30%": "#c99550", "Mixed": "#8a8f6a" } }, src: ABSRC });
+  add({ id: "rel_muslim", group: FG, name: "Muslim share", val: relv("muslim"), ramp: R.seq, dom: [0, 100], unit: "%", src: ABSRC });
+  add({ id: "rel_christian", group: FG, name: "Christian share", val: relv("christian"), ramp: R.blue, dom: [0, 100], unit: "%", src: ABSRC });
+  add({ id: "rel_catholic", group: FG, name: "Catholic share", val: relv("catholic"), ramp: R.blue, dom: [0, 70], unit: "%", src: ABSRC });
+  add({ id: "rel_trad", group: FG, name: "Traditional religion", val: relv("traditional"), ramp: R.gold, dom: [0, 40], unit: "%", src: ABSRC });
+  add({ id: "eth_frac", group: FG, name: "Ethnic diversity", val: i => abr(i)?.eth_frac ?? null, ramp: R.seq, dom: [0, 0.95], unit: " (0–1)", src: ABSRC + "; 1 − Σ share² of self-identified groups" });
+  add({ id: "eth_top", group: FG, name: "Largest group's share", val: i => abr(i)?.eth?.[0]?.[1] ?? null, ramp: R.heat, dom: [20, 100], unit: "%", src: ABSRC });
+  const EPR_C = s => /Monopoly|Dominant/.test(s) ? "#d9a441" : /Partner/.test(s) ? "#4fa89f" : /Powerless|Discriminated/.test(s) ? "#c4574a" : /Self/.test(s) ? "#a96fa0" : "#6d7a80";
+  add({ id: "homeland", group: FG, name: "Ethnic homelands: access to power", cat: i => { const k = HEX.egr[i]; return k >= 0 ? EPR_C(PE.homelands[k].status) : NODATA; },
+    legend: { cats: { "Dominant / monopoly": "#d9a441", "Senior or junior partner": "#4fa89f", "Powerless / discriminated": "#c4574a", "Self-exclusion": "#a96fa0", "Irrelevant / other": "#6d7a80" } }, src: "GeoEPR 2021 settlement areas with EPR power status (ETH Zürich)" });
   add({ id: "conflict", group: "Hazards", name: "Conflict deaths (12 mo)", val: i => { const r = reg(i); return r && r.conflict_fatal != null && r.pop ? r.conflict_fatal / r.pop * 1e5 : null; }, log: true, ramp: R.heat, dom: [0.1, 100], unit: "/100k", src: "ACLED via HDX, by admin-1" });
   add({ id: "quakes", group: "Hazards", name: "Disasters: seismic energy", val: i => HEX.qe[i] || null, ramp: R.heat, dom: [0, 3], unit: " log", src: "USGS ComCat M4.5+, 1975–2026" });
   add({ id: "inform", group: "Hazards", name: "INFORM crisis risk", val: i => civ(i).inform?.risk ?? null, ramp: R.heat, dom: [2, 8], unit: "/10", src: "EC JRC / OCHA INFORM 2025" });
@@ -553,6 +570,12 @@ function drawLandmarks() {
     ctx.fillStyle = "rgba(60,25,5,.8)"; roundRect(sx - w / 2, sy + 10, w, 15, 7); ctx.fill();
     ctx.fillStyle = "#ffc58f"; ctx.fillText(txt, sx, sy + 21);
   }
+  if (layersOn.homelands) {
+    ctx.strokeStyle = "rgba(255,236,190,.55)"; ctx.lineWidth = 0.9;
+    for (const h of PE.homelands) for (const ring of h.rings) { if (!visible(ring)) continue; ctx.beginPath(); polyline(ring, true); ctx.stroke(); }
+    if (view.s > 0.22) { ctx.font = "italic 10px Inter, sans-serif"; ctx.fillStyle = "#ffe9bf";
+      for (const h of PE.homelands) { if (h.hexes < (view.s > 0.6 ? 1 : 12)) continue; const [sx, sy] = toScreen(h.x, h.y); ctx.fillText(h.name, sx, sy); } }
+  }
   if (layersOn.ebola) for (const o of PTS.ebola) {
     const [sx, sy] = toScreen(o.x, o.y), r = 3 + Math.sqrt(o.cases || 1) / 6;
     ctx.strokeStyle = "#ff4d6d"; ctx.fillStyle = "rgba(255,77,109,.25)"; ctx.lineWidth = 1.5;
@@ -689,7 +712,7 @@ function renderLegend() {
   $("#lgBody").innerHTML = h;
 }
 function renderLayers() {
-  const names = { flags: "Flags", cities: "Cities", hotspots: "Dense areas", rivers: "Rivers", lakes: "Lakes", rifts: "Rift valleys", forests: "Forests", wonders: "Wonders", borders: "Borders", ebola: "Ebola outbreaks", power: "Power plants", mines: "Mines", airports: "Airports", ports: "Ports", quakes: "Quakes M6+", institutions: "Universities" };
+  const names = { homelands: "Ethnic homelands", flags: "Flags", cities: "Cities", hotspots: "Dense areas", rivers: "Rivers", lakes: "Lakes", rifts: "Rift valleys", forests: "Forests", wonders: "Wonders", borders: "Borders", ebola: "Ebola outbreaks", power: "Power plants", mines: "Mines", airports: "Airports", ports: "Ports", quakes: "Quakes M6+", institutions: "Universities" };
   $("#layers").innerHTML = Object.keys(names).map(k => `<label><input type="checkbox" id="ly-${k}" ${layersOn[k] ? "checked" : ""}>${names[k]}</label>`).join("");
   for (const k of Object.keys(names)) $("#ly-" + k).onchange = e => { layersOn[k] = e.target.checked; draw(); };
 }
@@ -739,8 +762,29 @@ function renderInspector() {
       <dt>Conflict events · deaths</dt><dd>${r.conflict_events == null ? "—" : fmt(r.conflict_events) + " · " + fmt(r.conflict_fatal)}</dd>
       <dt>Quakes M4.5+ since 1975</dt><dd>${fmt(r.quakes)}</dd>
     </dl>` : ""}
+    ${peopleBlock(i)}
     ${healthBlock(i)}
     <p class="note">Yields follow published rules — open “?” for the rulebook. Gold below country level is modelled from population share.</p>`;
+}
+const REL_LABEL = { muslim: "Muslim", catholic: "Catholic", protestant: "Protestant & Evangelical", christian_other: "Other / unspecified Christian", traditional: "Traditional", none: "No religion", other: "Other" };
+const REL_C = { muslim: "#3fa98c", catholic: "#2f5f9e", protestant: "#5b86c4", christian_other: "#8fb0de", traditional: "#c99550", none: "#9aa3a8", other: "#a96fa0" };
+function relBars(rel) {
+  return `<div class="bars">${Object.entries(rel).filter(([, v]) => v >= 0.5).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
+    `<div class="barrow"><span>${esc(REL_LABEL[k] || k)}</span><div class="track"><div class="fill" style="width:${v}%;background:${REL_C[k]}"></div></div><em>${v.toFixed(0)}%</em></div>`).join("")}</div>`;
+}
+function peopleBlock(i) {
+  const k = HEX.abr[i], g = HEX.egr[i];
+  if (k < 0 && g < 0) return "";
+  let h = `<div class="sec">Faith & ethnicity</div>`;
+  if (k >= 0) {
+    const r = PE.regions[k], moe = Math.round(100 * 1.96 * Math.sqrt(0.25 / r.n) * 1.4);
+    h += `<div class="note" style="margin:0 0 6px">${esc(r.region)} · Afrobarometer ${r.round} · ${r.n} respondents (±${moe} pts)${r.low_n ? " · small sample, read as indicative" : ""}</div>
+      ${r.rel && Object.keys(r.rel).length ? relBars(r.rel) : ""}
+      ${r.eth.length ? `<div class="note" style="margin:6px 0 2px">Ethnic self-identification</div><ol class="list">${r.eth.slice(0, 5).map(([n, v]) => `<li>${esc(n)} <span class="chip">${v.toFixed(0)}%</span></li>`).join("")}</ol>` : ""}
+      ${r.eth_frac != null ? `<div class="note">Ethnic diversity index ${r.eth_frac.toFixed(2)} (chance two random residents differ).</div>` : ""}`;
+  }
+  if (g >= 0) { const H2 = PE.homelands[g]; h += `<div class="note" style="margin-top:6px">GeoEPR homeland: <b>${esc(H2.name)}</b> · ${esc(H2.type)} · access to power: ${esc(H2.status.toLowerCase() || "n/a")}</div>`; }
+  return h;
 }
 function healthBlock(i) {
   const rows = META.dhs.map(d => { const v = HEX.dhs[d.key][i]; return v < 0 ? "" : `<dt>${esc(d.label)}</dt><dd>${(v / 10).toFixed(1)}${d.unit === "%" ? "%" : " " + esc(d.unit)}</dd>`; }).join("");
@@ -923,6 +967,10 @@ function openAlmanac(iso) {
       <table><thead><tr><th>Group</th><th>Share</th><th>Access to power</th></tr></thead><tbody>${G.list.map(g => `<tr><td style="white-space:normal">${esc(g.name)}</td><td class="n">${g.share == null ? "—" : g.share + "%"}</td><td><span class="status ${STATUS_CLS(g.status)}">${esc(g.status.toLowerCase())}</span></td></tr>`).join("")}</tbody></table>`
       : `<p class="note">EPR codes no politically relevant ethnic cleavage here.</p>`}
     ${Lg ? `<div><b>${fmt(Lg.count)}</b> living languages in ${Lg.families} families (Glottolog)${Lg.top_families.length ? ": " + Lg.top_families.filter(f => f[0] !== "Bookkeeping").map(f => `${esc(f[0])} ${f[1]}`).join(", ") : ""}</div>` : ""}
+    ${(() => { const rs = PE.regions.filter(r => r.iso === iso).sort((a, b) => a.region.localeCompare(b.region)); if (!rs.length) return `<p class="note">No Afrobarometer survey here, so no regional religion or ethnicity breakdown.</p>`;
+      const top = r => { const e = Object.entries(r.rel || {}).sort((a, b) => b[1] - a[1])[0]; return e ? `${REL_LABEL[e[0]] || e[0]} ${e[1].toFixed(0)}%` : "—"; };
+      return `<div><b>By region</b> · Afrobarometer ${esc(rs[0].round)}, ${rs.reduce((s, r) => s + r.n, 0).toLocaleString()} respondents</div>
+      <div class="tablewrap" style="max-height:260px"><table><thead><tr><th>Region</th><th>n</th><th>Largest faith</th><th>Largest group</th></tr></thead><tbody>${rs.map(r => `<tr><td style="white-space:normal">${esc(r.region)}</td><td class="n">${r.n}</td><td>${esc(top(r))}</td><td style="white-space:normal">${r.eth[0] ? esc(r.eth[0][0]) + " " + r.eth[0][1].toFixed(0) + "%" : "—"}</td></tr>`).join("")}</tbody></table></div>`; })()}
     <p class="note">No dataset counts “tribes” or clans uniformly across Africa. EPR lists groups that matter politically (in Somalia these are clan families); language counts are the closest consistent measure of ethnolinguistic diversity.</p>`;
   const gen = (A.genocides || []).length ? A.genocides.map(g => `<div class="geno"><b>${esc(g.event)}</b>
       <span class="note">${esc(g.start)}${g.end && g.end !== g.start ? "–" + esc(g.end) : ""}${g.low || g.high ? ` · estimated deaths ${esc(g.low || "?")}${g.high && g.high !== g.low ? " – " + esc(g.high) : ""}` : ""}
@@ -972,7 +1020,8 @@ const EXP = {
     conflict_events: "Conflict events", conflict_fatal: "Conflict deaths", quakes: "Quakes M4.5+", sci_cites: "Research citations",
     pfpr: "Malaria parasite rate %", dhs_hiv_w: "HIV women % (DHS)", dhs_hiv_m: "HIV men % (DHS)", dhs_malaria_rdt: "Malaria RDT+ % (DHS)", dhs_itn: "Bed nets % (DHS)",
     dhs_stunting: "Stunting % (DHS)", dhs_u5m: "Under-5 mortality (DHS)", dhs_vacc: "Fully vaccinated % (DHS)", dhs_water: "Improved water % (DHS)",
-    dhs_elec: "Electricity % (DHS)", dhs_women_sec: "Women secondary+ % (DHS)", dhs_mobile_w: "Women own phone % (DHS)", dhs_poorest: "Poorest fifth % (DHS)", dhs_tfr: "Fertility (DHS)" } },
+    dhs_elec: "Electricity % (DHS)", dhs_women_sec: "Women secondary+ % (DHS)", dhs_mobile_w: "Women own phone % (DHS)", dhs_poorest: "Poorest fifth % (DHS)", dhs_tfr: "Fertility (DHS)",
+    ab_muslim: "Muslim % (Afrobarometer)", ab_christian: "Christian % (Afrobarometer)", ab_traditional: "Traditional religion % (Afrobarometer)", ab_eth_frac: "Ethnic diversity (Afrobarometer)" } },
 };
 let expState = { set: "civs", x: "gdp_pc_ppp", y: "life_exp", sort: "pop", dir: -1 };
 function openExplorer() {
@@ -1096,7 +1145,7 @@ window.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#mod
 // ------------------------------------------------------------------ boot
 async function boot() {
   const get = f => fetch("data/" + f).then(r => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
-  [META, HEX, CIVS, REGS, CITIES, PTS, SOURCES, LM] = await Promise.all(["meta.json", "hexes.json", "countries.json", "regions.json", "cities.json", "points.json", "sources.json", "landmarks.json"].map(get));
+  [META, HEX, CIVS, REGS, CITIES, PTS, SOURCES, LM, PE] = await Promise.all(["meta.json", "hexes.json", "countries.json", "regions.json", "cities.json", "points.json", "sources.json", "landmarks.json", "peoples.json"].map(get));
   N = HEX.n; D = META.spacing_km;
   HX = new Float32Array(N); HY = new Float32Array(N); keyToHex = new Map();
   BB = [Infinity, Infinity, -Infinity, -Infinity];

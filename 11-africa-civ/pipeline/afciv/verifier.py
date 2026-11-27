@@ -66,6 +66,9 @@ class Verifier(Agent):
                            "Ebola outbreaks are placed at the named town/province where the outbreak record names one, else at the "
                            "country's most populous area.",
                            "Cholera counts are cases reported to WHO; under-reporting is large and varies by country.",
+                           "Religion and ethnicity by region come from Afrobarometer surveys (about 1,200-2,400 people per country), "
+                           "not DHS: the DHS public API has no religion or ethnicity by region. Small regions have wide margins (n shown).",
+                           "Ethnic homelands are GeoEPR settlement areas of politically relevant groups, not every ethnic group.",
                            "IMF WEO projections were not used: the IMF API refused automated requests from this sandbox.",
                        ])
         self.bb["verdict"] = verdict

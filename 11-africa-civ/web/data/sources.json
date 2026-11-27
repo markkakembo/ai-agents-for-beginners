@@ -24,6 +24,18 @@
   "notes": "ECOWAS: Burkina Faso, Mali and Niger withdrew in January 2025 (formed the AES).; CEN-SAD: Membership lists differ between sources; treat as approximate.; AES: Confederation of Sahel States (2024); not one of the 8 AU-recognised RECs."
  },
  {
+  "id": "afrobarometer",
+  "name": "Afrobarometer Round 10 (2024-25) merged data; Round 9 where R10 is absent",
+  "publisher": "Afrobarometer (pan-African survey network; national partners in each country)",
+  "kind": "african",
+  "url": "https://www.afrobarometer.org/data/merged-data/",
+  "used_for": "Religion and ethnic self-identification by region (weighted survey shares, n per region)",
+  "license": "Free for non-commercial use with citation",
+  "retrieved": "2026-11-27",
+  "n_records": 570,
+  "notes": ""
+ },
+ {
   "id": "iiag",
   "name": "Ibrahim Index of African Governance (2022 edition, data to 2021)",
   "publisher": "Mo Ibrahim Foundation",
@@ -105,6 +117,18 @@
   "license": "CC BY-SA",
   "retrieved": "2026-11-27",
   "n_records": 14,
+  "notes": ""
+ },
+ {
+  "id": "geoepr",
+  "name": "GeoEPR 2021: settlement areas of politically relevant ethnic groups",
+  "publisher": "ETH Zurich, International Conflict Research",
+  "kind": "international",
+  "url": "https://icr.ethz.ch/data/epr/geoepr/",
+  "used_for": "Ethnic homelands overlay and per-tile group list",
+  "license": "Free for academic use with citation (Vogt et al. 2015)",
+  "retrieved": "2026-11-27",
+  "n_records": 220,
   "notes": ""
  },
  {
@@ -357,6 +381,18 @@
   "license": "ODC-By",
   "retrieved": "2026-11-27",
   "n_records": 2,
+  "notes": ""
+ },
+ {
+  "id": "geoboundaries",
+  "name": "geoBoundaries gbOpen ADM1/ADM2 (official administrative boundaries)",
+  "publisher": "William & Mary geoLab",
+  "kind": "open-geo",
+  "url": "https://www.geoboundaries.org/",
+  "used_for": "Locating Afrobarometer survey regions below admin-1",
+  "license": "CC BY 4.0 / ODbL per country",
+  "retrieved": "2026-11-27",
+  "n_records": 0,
   "notes": ""
  },
  {

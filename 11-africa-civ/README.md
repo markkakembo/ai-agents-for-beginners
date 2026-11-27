@@ -20,6 +20,7 @@
 | **Landscape** | Overlays for rivers, lakes (the seven African Great Lakes highlighted), the Great Rift Valley's two branches plus the Nubia–Somalia plate boundary, named forest blocks, and glowing outlines around dense-population clusters. The **Landscape** panel lists them all with fly-to |
 | **Advisors** | Nine (Economic, Science, Security, Culture, Faith, Agriculture, Energy & Industry, Health, Diplomatic), and every sentence cites its source |
 | **Almanac** | Side drawer with a country dropdown: independence date and colonial power, every head of state and government (Wikidata), politically relevant ethnic groups and their access to power (ETH Zürich EPR), language counts (Glottolog), listed genocides with death estimates, World Bank projections to 2050, GDP growth forecasts, and the diaspora (UN DESA migrant stock, top destinations, remittances) |
+| **Faith & ethnicity by region** | 8 lenses from Afrobarometer Round 10 (2024–25; Round 9 where absent): religious majority, Muslim, Christian, Catholic and traditional-religion shares, ethnic diversity, largest group's share, plus GeoEPR ethnic homelands coloured by access to power. Each tile shows its survey region's faith bars, top ethnic groups and sample size |
 | **Flags** | Each country's flag (flag-icons, MIT) drawn at its label point on the map and shown in the Almanac, Civ panel and advisors |
 | **Explorer** | Any indicator × any indicator for 55 civs or 859 regions: scatter plot (auto log axes, Pearson r) + sortable table, linked to the map |
 | **Wonders** | 185, chosen by published rules (UNESCO sites, Great Libraries, Great Dams, Great Peaks, Great Lakes, Great Mines) |
@@ -61,6 +62,10 @@ named town or province) · World Bank/WHO HIV prevalence and TB incidence.
 **Almanac**: decolonisation records (independence, colonial power) · Wikidata office holders · ETH Zürich Ethnic Power
 Relations 2021 · Glottolog 5 · List of genocides (plus events Wikidata classifies as genocide, labelled separately) ·
 World Bank population projections and Global Economic Prospects · UN DESA International Migrant Stock 2024.
+
+**Faith & ethnicity**: Afrobarometer Round 10/9 merged data (weighted, per survey region, located with Natural Earth and
+geoBoundaries ADM1/ADM2 polygons) · ETH Zürich GeoEPR 2021 ethnic settlement areas. The DHS public API publishes no religion
+or ethnicity by region (only in registered microdata), so DHS is not used for these.
 
 **Landforms**: Natural Earth rivers, lakes and Great Rift Valley regions · PB2002 plate boundaries (Bird 2003) for the
 Nubia–Somalia rift line.
@@ -145,7 +150,9 @@ Network hosts the pipeline needs: `api.worldbank.org`, `ghoapi.azureedge.net`, `
    and Glottolog language counts instead. Diaspora means first-generation emigrants (UN DESA), not descendants.
 9. Leader lists are whatever Wikidata records for each office, including acting holders. Pre-republic monarchs and
    governors-general appear only where Wikidata ties them to that office.
-10. IMF WEO projections were not used because the IMF API refused automated clients. Growth and inflation come from the World Bank.
+10. Regional religion and ethnicity are survey estimates (about 1,200–2,400 respondents per country). Each region shows
+    its sample size and an approximate margin; regions under 30 respondents are flagged as indicative.
+11. IMF WEO projections were not used because the IMF API refused automated clients. Growth and inflation come from the World Bank.
 
 ## Extending it
 
