@@ -29,9 +29,10 @@ from afciv.translator import (DISTRICT_RULES, TERRAIN, TERRAIN_RULES,  # noqa: E
 from afciv.verifier import Verifier                                  # noqa: E402
 from afciv.epidemics import DHS_IND, DHSScout, EpidemicScout          # noqa: E402
 from afciv.landmarks import Geographer                               # noqa: E402
+from afciv.almanac import Historian                                  # noqa: E402
 
 AGENTS = [Verifier, AdvisorCouncil, Translator, Reconciler, Cartographer, StatsScout, AfricaScout,
-          FaithScout, InfraScout, HazardScout, KnowledgeScout, HeritageScout, DHSScout, EpidemicScout, Geographer]
+          FaithScout, InfraScout, HazardScout, KnowledgeScout, HeritageScout, DHSScout, EpidemicScout, Geographer, Historian]
 
 
 def plan(agents):
@@ -99,6 +100,17 @@ def export(bb):
         row["ebola_outbreaks"] = sum(1 for o in E["ebola"] if o["iso"] == c)
         row["ebola_cases"] = sum(o["cases"] or 0 for o in E["ebola"] if o["iso"] == c)
         row["dhs_surveys"] = bb["dhs"]["surveys"].get(c, {})
+        row["almanac"] = bb["almanac"].get(c, {})
+        alm = row["almanac"]
+        row["indep_year"] = int(alm["independence"]["date"][-4:]) if alm.get("independence") and alm["independence"]["date"][-4:].isdigit() else None
+        row["leaders_hos"] = (alm.get("heads_of_state") or {}).get("count")
+        row["epr_groups"] = (alm.get("groups") or {}).get("count")
+        row["languages"] = (alm.get("languages") or {}).get("count")
+        row["pop_2050"] = (alm.get("projection") or {}).get("pop_2050")
+        row["pop_change_2050"] = (alm.get("projection") or {}).get("pop_change_pct")
+        row["growth_fcst"] = (alm.get("projection") or {}).get("growth_avg_26_28")
+        row["diaspora"] = (alm.get("diaspora") or {}).get("emigrants_2024")
+        row["diaspora_pct"] = (alm.get("diaspora") or {}).get("pct_of_pop")
         row.update(iso=c, name=COUNTRIES[c][0], briefings=bb["briefings"][c], years=bb["stat_years"].get(c, {}),
                    calibration=bb["calibration"].get(c))
         countries.append(row)

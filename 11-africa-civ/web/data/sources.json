@@ -48,6 +48,18 @@
   "notes": ""
  },
  {
+  "id": "dhs",
+  "name": "Demographic and Health Surveys (subnational, STATcompiler API)",
+  "publisher": "The DHS Program (ICF / USAID) with national statistics offices",
+  "kind": "african",
+  "url": "https://api.dhsprogram.com/",
+  "used_for": "13 subnational lenses: HIV, malaria, nutrition, child mortality, vaccination, water, electricity, education, phones, wealth, fertility",
+  "license": "Free with attribution (DHS Program terms)",
+  "retrieved": "2026-11-27",
+  "n_records": 7255,
+  "notes": "Surveys are fielded by each country's statistics office (e.g. NPC Nigeria, KNBS, NISR, GSS)."
+ },
+ {
   "id": "health_fac",
   "name": "Public health facilities in sub-Saharan Africa (Maina et al. 2019)",
   "publisher": "WHO Global Malaria Programme / KEMRI-Wellcome (via HDX)",
@@ -81,6 +93,18 @@
   "license": "CC BY 4.0",
   "retrieved": "2026-11-27",
   "n_records": 54,
+  "notes": ""
+ },
+ {
+  "id": "map",
+  "name": "Plasmodium falciparum parasite rate (2-10 yr olds), 2026 release",
+  "publisher": "Malaria Atlas Project (Telethon Kids Institute / Curtin University)",
+  "kind": "international",
+  "url": "https://data.malariaatlas.org/",
+  "used_for": "Hex-level malaria lens (latest modelled year)",
+  "license": "CC BY 3.0",
+  "retrieved": "2026-11-27",
+  "n_records": 0,
   "notes": ""
  },
  {
@@ -168,15 +192,39 @@
   "notes": ""
  },
  {
+  "id": "mpox",
+  "name": "Mpox confirmed cases and deaths",
+  "publisher": "WHO (via Our World in Data)",
+  "kind": "international",
+  "url": "https://github.com/owid/monkeypox",
+  "used_for": "Mpox lens (cumulative since 2022)",
+  "license": "CC BY 4.0",
+  "retrieved": "2026-11-27",
+  "n_records": 36,
+  "notes": ""
+ },
+ {
+  "id": "ebola",
+  "name": "Ebola virus disease outbreaks since 1976",
+  "publisher": "WHO / CDC outbreak records (compiled list)",
+  "kind": "international",
+  "url": "https://en.wikipedia.org/wiki/List_of_Ebola_outbreaks",
+  "used_for": "Outbreak markers (geocoded to the named town or province, else the country)",
+  "license": "CC BY-SA",
+  "retrieved": "2026-11-27",
+  "n_records": 21,
+  "notes": ""
+ },
+ {
   "id": "wdi",
   "name": "World Development Indicators",
   "publisher": "World Bank",
   "kind": "international",
   "url": "https://data.worldbank.org/",
-  "used_for": "37 national indicators (latest year 2015-2025)",
+  "used_for": "39 national indicators (latest year 2015-2025)",
   "license": "CC BY 4.0",
   "retrieved": "2026-11-27",
-  "n_records": 1841,
+  "n_records": 1945,
   "notes": ""
  },
  {
@@ -192,6 +240,18 @@
   "notes": ""
  },
  {
+  "id": "cholera",
+  "name": "Reported cholera cases (WHO Weekly Epidemiological Record)",
+  "publisher": "World Health Organization (via Our World in Data)",
+  "kind": "international",
+  "url": "https://ourworldindata.org/cholera",
+  "used_for": "Cholera lens: cases reported 2020-2024",
+  "license": "CC BY 4.0",
+  "retrieved": "2026-11-27",
+  "n_records": 53,
+  "notes": ""
+ },
+ {
   "id": "gppd",
   "name": "Global Power Plant Database v1.3",
   "publisher": "World Resources Institute",
@@ -201,6 +261,18 @@
   "license": "CC BY 4.0",
   "retrieved": "2026-11-27",
   "n_records": 631,
+  "notes": ""
+ },
+ {
+  "id": "pb2002",
+  "name": "PB2002 plate boundary model (Bird 2003)",
+  "publisher": "Peter Bird, UCLA (via fraxen/tectonicplates)",
+  "kind": "open-geo",
+  "url": "https://github.com/fraxen/tectonicplates",
+  "used_for": "East African Rift: the Nubia-Somalia plate boundary",
+  "license": "ODC-By",
+  "retrieved": "2026-11-27",
+  "n_records": 2,
   "notes": ""
  }
 ]

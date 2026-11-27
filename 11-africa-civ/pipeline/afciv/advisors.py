@@ -44,7 +44,7 @@ def ordinal(n):
 class AdvisorCouncil(Agent):
     name = "advisors"
     role = "Write nine cited briefings per civ (country)."
-    needs = ("countries", "cities", "wonders", "dhs", "epidemics")
+    needs = ("countries", "cities", "wonders", "dhs", "epidemics", "almanac")
     makes = ("briefings",)
 
     def run(self):
@@ -213,6 +213,12 @@ class AdvisorCouncil(Agent):
 
     def diplomacy(self, iso, c):
         L = [(f"We sit in the AU's {c['au_region']} region; blocs: {', '.join(c['recs']) or 'none'}.", "au")]
+        ind = self.bb.get("almanac", {}).get(iso, {}).get("independence")
+        if ind:
+            L.append((f"We won independence on {ind['date']} from {ind['power']}.", "decolonisation"))
+        dsp = self.bb.get("almanac", {}).get(iso, {}).get("diaspora")
+        if dsp:
+            L.append((f"{dsp['emigrants_2024']:,} of our people live abroad, {dsp['in_africa_pct']}% of them elsewhere in Africa.", "undesa_ims"))
         if c.get("afcfta"):
             L.append((f"AfCFTA status: {c['afcfta']}" + (f" (instrument deposited {c['afcfta_date']})" if c.get("afcfta_date") else "") + ".", "afcfta"))
         if c.get("iiag") is not None:

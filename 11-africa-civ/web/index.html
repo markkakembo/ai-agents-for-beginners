@@ -129,6 +129,41 @@ tr:hover td { background: var(--panel-2); cursor: pointer; }
 .tip { position: fixed; z-index: 6; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 12px; max-width: 260px; }
 .loading { position: fixed; inset: 0; display: grid; place-items: center; z-index: 9; background: var(--ocean); font: 600 16px var(--f-display); letter-spacing: .1em; color: var(--brass); }
 
+/* almanac drawer */
+.almanac { position: fixed; z-index: 6; left: max(12px, env(safe-area-inset-left, 0px)); top: calc(72px + env(safe-area-inset-top, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 380px; max-width: calc(100vw - 24px);
+  background: color-mix(in srgb, var(--panel) 97%, transparent); border: 1px solid var(--line); border-radius: 10px;
+  display: flex; flex-direction: column; overflow: hidden; }
+.almanac > header { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.almanac > header .row { display: flex; align-items: center; gap: 8px; }
+.almanac h2 { margin: 0; font: 700 18px/1.2 var(--f-display); color: var(--brass); letter-spacing: .05em; flex: 1; }
+.almanac select { width: 100%; font-size: 15px; }
+.almanac .abody { overflow-y: auto; padding: 4px 14px 16px; min-height: 0; }
+.almanac .hero { padding: 8px 0 4px; }
+.almanac .hero b { font: 700 22px/1.2 var(--f-display); display: block; }
+details.ag { border-bottom: 1px solid var(--line); padding: 8px 0; }
+details.ag > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  font: 600 12px/1.3 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
+details.ag > summary::-webkit-details-marker { display: none; }
+details.ag > summary::after { content: "▸"; color: var(--muted); }
+details.ag[open] > summary::after { content: "▾"; }
+details.ag > summary small { font: 500 11px var(--f-data); color: var(--muted); letter-spacing: 0; text-transform: none; margin-left: auto; }
+.ag .inner { padding-top: 8px; display: grid; gap: 8px; font-size: 13px; }
+.leaders { margin: 0; padding-left: 22px; font-size: 13px; columns: 1; }
+.leaders li { padding: 1px 0; }
+.leaders li span { font: 11px var(--f-data); color: var(--muted); margin-left: 4px; }
+.status { font: 10px var(--f-data); padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.status.excl, .status.disc { border-color: #c4574a; color: #f0a497; }
+.status.dom, .status.mono { border-color: var(--brass); color: var(--brass); }
+.status.part { border-color: #5aa8a0; color: #9fd8d0; }
+.mini { width: 100%; height: auto; display: block; }
+.geno { border-left: 3px solid #c4574a; padding: 4px 0 4px 10px; }
+.geno b { display: block; }
+.dest { display: grid; grid-template-columns: 1fr 1.2fr 60px; gap: 6px; align-items: center; font-size: 12px; }
+.dest .track { height: 7px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.dest .fill { height: 100%; background: #6cc0ea; }
+.dest em { font: normal 11px var(--f-data); text-align: right; color: var(--muted); }
+@media (max-width: 760px) { .almanac { top: calc(100px + env(safe-area-inset-top, 0px)); left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); width: auto; } }
 @media (max-width: 760px) {
   #search { width: 120px; }
   #lens { max-width: 160px; }
@@ -152,6 +187,7 @@ tr:hover td { background: var(--panel-2); cursor: pointer; }
   <div class="ctl" id="recCtl" hidden><label for="rec">Bloc</label><select id="rec"></select></div>
   <div class="ctl"><input id="search" type="search" list="places" placeholder="Find city or civ"><datalist id="places"></datalist></div>
   <div class="spacer"></div>
+  <button class="btn primary" id="openAlmanac">Almanac</button>
   <button class="btn primary" id="openAdvisors">Advisors</button>
   <button class="btn" id="openLand">Landscape</button>
   <button class="btn" id="openWonders">Wonders</button>
@@ -174,6 +210,14 @@ tr:hover td { background: var(--panel-2); cursor: pointer; }
   <header><h2 id="iTitle"></h2><div class="sub" id="iSub"></div></header>
   <div class="tabs" role="tablist" id="iTabs"></div>
   <div class="ibody" id="iBody"></div>
+</aside>
+
+<aside class="almanac" id="almanac" hidden aria-label="Country almanac">
+  <header>
+    <div class="row"><h2>Almanac</h2><button class="close" id="closeAlmanac" aria-label="Close" style="position:static">×</button></div>
+    <select id="almCiv" aria-label="Choose a country"></select>
+  </header>
+  <div class="abody" id="almBody"></div>
 </aside>
 
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
@@ -631,6 +675,7 @@ function select(i, tab) {
   const city = cityByHex.get(i);
   iTab = tab || (city ? "city" : iTab === "city" ? "hex" : iTab);
   $("#inspector").hidden = false;
+  if (!$("#almanac").hidden && civ(i).iso !== almIso) openAlmanac(civ(i).iso);
   renderInspector(); draw();
 }
 function renderInspector() {
@@ -730,8 +775,9 @@ function civView(c) {
       ${row("DHS surveys", Object.keys(c.dhs_surveys || {}).length ? esc([...new Set(Object.values(c.dhs_surveys))].join(", ")) : "none since 2010")}
     </dl>
     <p class="note">${esc(c.pop_source || "")}</p>
-    <button class="btn primary" id="toAdv" style="margin-top:8px">Hear the ${esc(c.name)} council →</button>`;
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn primary" id="toAdv">Hear the ${esc(c.name)} council →</button><button class="btn" id="toAlm">Open almanac</button></div>`;
   $("#toAdv").onclick = () => openAdvisors(c.iso);
+  $("#toAlm").onclick = () => openAlmanac(c.iso);
 }
 
 // ------------------------------------------------------------------ modals
@@ -806,6 +852,77 @@ function openSources() {
     </div>`);
 }
 
+// almanac
+let almIso = null;
+const STATUS_CLS = s => /EXCLU|DISCRIM|POWERLESS/i.test(s) ? "excl" : /DOMINANT|MONOPOLY/i.test(s) ? "dom" : /PARTNER/i.test(s) ? "part" : "";
+function sparkBars(vals, labels, fmtv, col) {
+  const w = 340, h = 96, pad = 18, max = Math.max(...vals.map(v => Math.abs(v ?? 0)), 1e-9), bw = (w - pad) / vals.length;
+  const zero = vals.some(v => v < 0) ? h / 2 : h - 18;
+  return `<svg class="mini" viewBox="0 0 ${w} ${h}" role="img">${vals.map((v, k) => {
+    if (v == null) return "";
+    const bh = Math.abs(v) / max * (zero - 14), x = pad / 2 + k * bw + 4, y = v >= 0 ? zero - bh : zero;
+    return `<rect x="${x}" y="${y}" width="${bw - 8}" height="${Math.max(1, bh)}" rx="2" fill="${col}"/>
+      <text x="${x + (bw - 8) / 2}" y="${v >= 0 ? y - 3 : y + bh + 10}" text-anchor="middle" font-size="10" fill="#ece5d3" font-family="JetBrains Mono, monospace">${fmtv(v)}</text>
+      <text x="${x + (bw - 8) / 2}" y="${h - 3}" text-anchor="middle" font-size="10" fill="#9fb0b4" font-family="Inter, sans-serif">${labels[k]}</text>`;
+  }).join("")}<line x1="0" x2="${w}" y1="${zero}" y2="${zero}" stroke="#2c3f48"/></svg>`;
+}
+function leaderList(L) {
+  if (!L) return `<p class="note">Wikidata lists no office holders.</p>`;
+  return `<div><b>${esc(L.office)}</b> · <span class="chip" style="margin:0">${L.count} people</span></div>
+    <ol class="leaders">${L.people.map(p => `<li>${esc(p.name)}<span>${esc(p.terms.join(", "))}</span></li>`).join("")}</ol>`;
+}
+function openAlmanac(iso) {
+  iso = iso || almIso || (sel != null ? civ(sel).iso : "NGA");
+  almIso = iso; $("#almanac").hidden = false; $("#almCiv").value = iso;
+  const c = civByIso[iso], A = c.almanac || {}, I = A.independence, P = A.projection, Dsp = A.diaspora, G = A.groups, Lg = A.languages;
+  const sec = (title, small, inner, open) => `<details class="ag" ${open ? "open" : ""}><summary>${title}${small ? `<small>${small}</small>` : ""}</summary><div class="inner">${inner}</div></details>`;
+  const hist = I ? `<dl class="kv">
+      <dt>Independence</dt><dd>${esc(I.date)}</dd>
+      <dt>From</dt><dd style="white-space:normal">${esc(I.power)}</dd>
+      <dt>Colony known as</dt><dd style="white-space:normal">${esc(I.colonial_name)}</dd>
+      <dt>Name at independence</dt><dd style="white-space:normal">${esc(I.name_then)}</dd>
+      <dt>Path</dt><dd style="white-space:normal">${esc(I.via && I.via !== "–" ? I.via : "Negotiated transfer")}</dd>
+      <dt>First head of state</dt><dd style="white-space:normal">${esc(I.first_leader)}</dd></dl>
+      ${I.date_text && I.date_text !== I.date ? `<p class="note">Dates in the record: ${esc(I.date_text)}</p>` : ""}
+      ${(I.also || []).map(a => `<p class="note">Also: ${esc(a)}</p>`).join("")}`
+    : iso === "ETH" ? `<p>Ethiopia was never colonised. Italy occupied it from 1936 to 1941; it was a founding member of the League of Nations and the UN.</p><p class="note">Not in the decolonisation table; summarised from the standard historical record.</p>`
+    : iso === "ESH" ? `<p>Spain withdrew in 1976. Sovereignty is disputed between Morocco and the Sahrawi Arab Democratic Republic, an AU member since 1982.</p>`
+    : `<p class="note">No record in the decolonisation table.</p>`;
+  const lead = `${leaderList(A.heads_of_state)}${A.heads_of_government ? `<hr style="border:0;border-top:1px dashed var(--line);margin:4px 0">${leaderList(A.heads_of_government)}` : ""}
+    <p class="note">Every person Wikidata records as holding the office, including acting holders and pre-independence holders where the office existed. Counts are distinct people.</p>`;
+  const peoples = `${G ? `<div><b>${G.count}</b> politically relevant ethnic groups (EPR ${esc(G.period)})</div>
+      <table><thead><tr><th>Group</th><th>Share</th><th>Access to power</th></tr></thead><tbody>${G.list.map(g => `<tr><td style="white-space:normal">${esc(g.name)}</td><td class="n">${g.share == null ? "—" : g.share + "%"}</td><td><span class="status ${STATUS_CLS(g.status)}">${esc(g.status.toLowerCase())}</span></td></tr>`).join("")}</tbody></table>`
+      : `<p class="note">EPR codes no politically relevant ethnic cleavage here.</p>`}
+    ${Lg ? `<div><b>${fmt(Lg.count)}</b> living languages in ${Lg.families} families (Glottolog)${Lg.top_families.length ? ": " + Lg.top_families.filter(f => f[0] !== "Bookkeeping").map(f => `${esc(f[0])} ${f[1]}`).join(", ") : ""}</div>` : ""}
+    <p class="note">No dataset counts “tribes” or clans uniformly across Africa. EPR lists groups that matter politically (in Somalia these are clan families); language counts are the closest consistent measure of ethnolinguistic diversity.</p>`;
+  const gen = (A.genocides || []).length ? A.genocides.map(g => `<div class="geno"><b>${esc(g.event)}</b>
+      <span class="note">${esc(g.start)}${g.end && g.end !== g.start ? "–" + esc(g.end) : ""}${g.low || g.high ? ` · estimated deaths ${esc(g.low || "?")}${g.high && g.high !== g.low ? " – " + esc(g.high) : ""}` : ""}
+      ${g.tier === "wikidata" ? " · classified as genocide in Wikidata; not in the main list" : ""}</span></div>`).join("") + `<p class="note">Events located here in Wikipedia's List of genocides, plus events Wikidata classifies as genocide. Recognition by courts, governments and scholars varies by event.</p>`
+    : `<p class="note">No event located here in the List of genocides or classified as genocide in Wikidata. That is not proof none occurred; mass atrocities are often contested or unclassified.</p>`;
+  const yrs = ["2025", "2030", "2040", "2050"];
+  const proj = P ? `<div>Population ${people(P.pop_2025)} → <b>${people(P.pop_2050)}</b> by 2050 (${P.pop_change_pct > 0 ? "+" : ""}${P.pop_change_pct}%)</div>
+      ${sparkBars(yrs.map(y => P["pop_" + y]), yrs, v => people(v).replace(" ", ""), "#d9a441")}
+      <dl class="kv"><dt>Under-15 share</dt><dd>${P.young_2025?.toFixed(0)}% → ${P.young_2050?.toFixed(0)}%</dd>
+      <dt>Urban share</dt><dd>${P.urban_2025?.toFixed(0)}% → ${P.urban_2050?.toFixed(0)}%</dd></dl>
+      ${["2024", "2025", "2026", "2027", "2028"].some(y => P["growth_" + y] != null) ? `<div>Real GDP growth, actual and forecast (World Bank GEP)</div>${sparkBars(["2024", "2025", "2026", "2027", "2028"].map(y => P["growth_" + y]), ["2024", "2025", "2026f", "2027f", "2028f"], v => v.toFixed(1) + "%", "#3fa37a")}` : `<p class="note">No World Bank growth forecast published.</p>`}
+      <p class="note">Population: World Bank projections (UN WPP-based medium variant). Growth: World Bank Global Economic Prospects.</p>`
+    : `<p class="note">No projection published.</p>`;
+  const dmax = Dsp ? Math.max(...Dsp.top.map(t => t.n), 1) : 1;
+  const dia = Dsp ? `<div><b>${people(Dsp.emigrants_2024)}</b> people born here live abroad (2024), ${Dsp.pct_of_pop ?? "—"}% of the home population · ${Dsp.emigrants_1990 ? (Dsp.emigrants_2024 >= Dsp.emigrants_1990 ? "+" : "") + Math.round(100 * (Dsp.emigrants_2024 / Dsp.emigrants_1990 - 1)) + "% since 1990" : ""}</div>
+      <div>${Dsp.in_africa_pct ?? "—"}% of them live in another African country.</div>
+      <div class="sec" style="margin:4px 0 0">Top destinations</div>
+      ${Dsp.top.map(t => `<div class="dest"><span>${esc(t.country)}</span><div class="track"><div class="fill" style="width:${100 * t.n / dmax}%"></div></div><em>${people(t.n)}</em></div>`).join("")}
+      <dl class="kv"><dt>Remittances received</dt><dd>${c.remit_usd ? big(c.remit_usd) : "—"}${c.remit_gdp ? " · " + c.remit_gdp.toFixed(1) + "% of GDP" : ""}</dd></dl>
+      <p class="note">UN DESA counts first-generation migrants (foreign-born). Wider “diaspora” figures that include descendants are much larger and are not consistently measured.</p>`
+    : `<p class="note">No migrant-stock estimate.</p>`;
+  $("#almBody").innerHTML = `<div class="hero"><b>${esc(c.name)}</b><span class="sub">${esc(c.au_region)} Africa${I ? " · independent since " + esc(I.date) + " from " + esc(I.power) : ""}</span></div>
+    ${sec("History", I ? I.date.slice(-4) : "", hist, true)}
+    ${sec("Leaders", `${A.heads_of_state?.count ?? 0} heads of state${A.heads_of_government ? " · " + A.heads_of_government.count + " heads of govt" : ""}`, lead, false)}
+    ${sec("Peoples & languages", `${G ? G.count + " groups · " : ""}${Lg ? Lg.count + " languages" : ""}`, peoples, false)}
+    ${sec("Genocides", `${(A.genocides || []).length || "none listed"}`, gen, false)}
+    ${sec("Projections", P ? `${people(P.pop_2050)} in 2050` : "", proj, true)}
+    ${sec("Diaspora", Dsp ? people(Dsp.emigrants_2024) + " abroad" : "", dia, true)}`;
+}
 // explorer
 const EXP = {
   civs: { label: "Civs (55)", rows: () => CIVS, name: r => r.name, cols: {
@@ -815,7 +932,9 @@ const EXP = {
     urban_pct: "Urban %", agri_gdp: "Agriculture % GDP", manuf_gdp: "Manufacturing % GDP", resource_rents: "Resource rents % GDP",
     mil_gdp: "Military % GDP", works_2025: "Papers 2025", conflict_fatal: "Conflict deaths (12mo)", census_gap_pct: "Census vs UN %",
     power_mw_gppd: "Power plants MW", mines: "Major deposits", whs: "World Heritage", crop_pct: "Cropland %", desert_pct: "Desert %",
-    hiv_prev: "HIV prevalence %", tb_inc: "TB /100k", cholera_2020_24: "Cholera cases 2020–24", mpox_cases: "Mpox cases", ebola_outbreaks: "Ebola outbreaks", forest_cover_pct: "Forest cover %" },
+    hiv_prev: "HIV prevalence %", tb_inc: "TB /100k", cholera_2020_24: "Cholera cases 2020–24", mpox_cases: "Mpox cases", ebola_outbreaks: "Ebola outbreaks", forest_cover_pct: "Forest cover %",
+    indep_year: "Independence year", leaders_hos: "Heads of state (count)", epr_groups: "Ethnic groups (EPR)", languages: "Languages",
+    pop_2050: "Population 2050", pop_change_2050: "Pop. change to 2050 %", growth_fcst: "GDP growth forecast 2026–28", diaspora: "Diaspora (emigrants)", diaspora_pct: "Diaspora % of pop", remit_usd: "Remittances US$" },
   },
   regions: { label: "Regions (859)", rows: () => REGS, name: r => `${r.name}, ${civByIso[r.iso]?.name || r.iso}`, cols: {
     pop: "Population", density: "Density /km²", area_km2: "Area km²", gdp_musd: "Modelled GDP US$m", elev_m: "Elevation m",
@@ -985,6 +1104,10 @@ async function boot() {
   $("#openAdvisors").onclick = () => openAdvisors();
   $("#openWonders").onclick = openWonders;
   $("#openLand").onclick = openLand;
+  $("#almCiv").innerHTML = [...CIVS].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.iso}">${esc(c.name)}</option>`).join("");
+  $("#openAlmanac").onclick = () => $("#almanac").hidden ? openAlmanac() : ($("#almanac").hidden = true);
+  $("#closeAlmanac").onclick = () => $("#almanac").hidden = true;
+  $("#almCiv").onchange = e => { openAlmanac(e.target.value); expState.set = "civs"; const k = CIVS.findIndex(c => c.iso === e.target.value); let best = -1, bp = -1; for (let i = 0; i < N; i++) if (HEX.c[i] === k && HEX.p[i] > bp) { bp = HEX.p[i]; best = i; } if (best >= 0) { flyTo(HX[best], HY[best], 0.18); sel = best; draw(); } };
   $("#openExplorer").onclick = openExplorer;
   $("#openSources").onclick = openSources;
   $("#closeInspector").onclick = () => select(null);

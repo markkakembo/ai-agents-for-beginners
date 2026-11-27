@@ -122,6 +122,7 @@ WDI = {
     "GC.DOD.TOTL.GD.ZS": ("debt_gdp", "Central government debt, % GDP", "%"),
     "SH.DYN.AIDS.ZS": ("hiv_prev", "HIV prevalence, adults 15-49", "%"),
     "SH.TBS.INCD": ("tb_inc", "Tuberculosis incidence /100k", "per 100k"),
+    "BX.TRF.PWKR.CD.DT": ("remit_usd", "Personal remittances received", "US$"),
 }
 
 # IMF World Economic Outlook (DataMapper): code -> (key, label, unit)

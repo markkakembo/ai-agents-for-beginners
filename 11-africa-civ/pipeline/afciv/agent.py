@@ -107,7 +107,7 @@ def _cache_path(url: str, suffix: str = "") -> Path:
 
 
 def http_get(url: str, *, params: dict | None = None, as_json: bool = False,
-             retries: int = 4, timeout: int = 120, binary: bool = False):
+             retries: int = 4, timeout: int = 120, binary: bool = False, headers: dict | None = None):
     """Cached HTTP GET with retry/backoff. Raw responses land in .cache/raw."""
     full = url + ("?" + urllib.parse.urlencode(params) if params else "")
     path = _cache_path(full)
@@ -117,7 +117,7 @@ def http_get(url: str, *, params: dict | None = None, as_json: bool = False,
         last = None
         for i in range(retries):
             try:
-                r = requests.get(full, headers=UA, timeout=timeout)
+                r = requests.get(full, headers={**UA, **(headers or {})}, timeout=timeout)
                 if r.status_code == 200:
                     data = r.content
                     path.write_bytes(data)
